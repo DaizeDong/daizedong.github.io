@@ -20,7 +20,7 @@
   anchor with no accessible name. One DOM node, two WCAG failures (empty-heading
   and link-name), which is why an axe report shows identical counts for both on
   exactly the pages that loop over site.pages.
-  Guarding here rather than at each {% for %} is deliberate: every archive listing
+  Guarding here rather than at each for loop is deliberate: every archive listing
   on the site goes through this include, so a future archive page cannot reintroduce it.
 {% endcomment %}
 {% assign archive_title = title | strip %}
