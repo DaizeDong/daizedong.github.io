@@ -1,0 +1,5 @@
+<ul class="exp-list">
+{%- for e in site.data.experiences -%}
+<li class="exp"><span class="exp__head"><strong>{{ e.org }}</strong>, {{ e.role }}</span> <span class="exp__dates">{{ e.dates }}</span> <span class="exp__topics">{{ e.topics }}</span></li>
+{%- endfor -%}
+</ul>

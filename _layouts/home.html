@@ -1,0 +1,30 @@
+---
+layout: default
+---
+
+{% include base_path %}
+{% assign author = site.author %}
+{% assign cv_url = "" %}
+{% for link in site.data.navigation.main %}{% if link.title contains "CV" %}{% assign cv_url = link.url %}{% endif %}{% endfor %}
+
+<header class="hero">
+  <div class="hero__inner">
+    <img class="hero__avatar" src="{{ author.avatar | prepend: '/images/' | prepend: base_path }}" alt="Portrait of {{ author.name }}" width="168" height="168" fetchpriority="high">
+    <div class="hero__text">
+      <h1 class="hero__name">{{ author.name }}</h1>
+      {% for line in page.hero_lines %}<p class="hero__line">{{ line }}</p>{% endfor %}
+      <ul class="hero__links">
+        {% if author.email %}<li><a href="mailto:{{ author.email }}"><i class="fas fa-envelope" aria-hidden="true"></i> Email</a></li>{% endif %}
+        {% if author.googlescholar %}<li><a href="{{ author.googlescholar }}"><i class="ai ai-google-scholar" aria-hidden="true"></i> Google Scholar</a></li>{% endif %}
+        {% if author.github %}<li><a href="https://github.com/{{ author.github }}"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a></li>{% endif %}
+        {% if cv_url != "" %}<li><a href="{{ base_path }}{{ cv_url }}"><i class="fas fa-file-lines" aria-hidden="true"></i> CV</a></li>{% endif %}
+      </ul>
+    </div>
+  </div>
+</header>
+
+<div id="main" role="main" class="home">
+  <article class="home__content" itemscope itemtype="http://schema.org/Person">
+    {{ content }}
+  </article>
+</div>

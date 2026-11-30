@@ -1,0 +1,14 @@
+{%- comment -%}
+Renders _data/publications.yml. Pass selected=true for the home page list,
+or kind="preprint" / kind="publication" for one section of /publications/.
+{%- endcomment -%}
+<ol class="pub-list">
+{%- for p in site.data.publications -%}
+{%- if include.selected and p.selected != true -%}{%- continue -%}{%- endif -%}
+{%- if include.kind and p.kind != include.kind -%}{%- continue -%}{%- endif -%}
+<li class="pub"><span class="pub__title">{{ p.title }}</span> <span class="pub__authors">{{ p.authors | replace: "Daize Dong", "<strong>Daize Dong</strong>" }}</span> <span class="pub__venue">{{ p.venue }}</span> <span class="pub__meta">
+{%- for t in p.tags -%}<span class="pub__tag">{{ t }}</span>{%- endfor -%}
+{%- for l in p.links -%}<a class="pub__link" href="{{ l.url }}">{{ l.name }}<span class="sr-only">: {{ p.title }}</span></a>{%- endfor -%}
+</span></li>
+{%- endfor -%}
+</ol>
