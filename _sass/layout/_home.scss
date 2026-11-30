@@ -164,18 +164,25 @@
 /* Experience */
 
 .exp-list {
-  padding-left: 1.2em;
+  margin-left: 0;
+  padding-left: 0;
+  list-style: none;
 
   .exp {
-    margin-bottom: 0.7em;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    column-gap: 1em;
+    margin-bottom: 0.8em;
   }
 
   .exp__dates {
     font-style: italic;
+    white-space: nowrap;
   }
 
   .exp__topics {
-    display: block;
+    flex-basis: 100%;
     color: var(--global-text-color-light);
   }
 }
