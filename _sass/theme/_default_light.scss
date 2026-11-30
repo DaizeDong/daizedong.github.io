@@ -27,10 +27,9 @@ $sidebar-link-max-width     : 250px;
 $sidebar-screen-min-width   : 1024px;
 
 /* Default light theme for the site */
-// Every colour below is asserted by tools/check_contrast.py, which COMPILES this
-// file rather than reading it. That matters: mix() written outside #{} emits the
-// literal string "mix(...)" into the CSS, which is not a CSS function, so the
-// property is invalid and falls back silently while the source still looks right.
+// mix() must sit inside #{} here: written bare it emits the literal string
+// "mix(...)" into the CSS, which is not a CSS function, so the property is
+// invalid and falls back silently while the source still looks right.
 :root {
     --global-base-color                 : #{$primary-color};
     --global-bg-color                   : #fff;
