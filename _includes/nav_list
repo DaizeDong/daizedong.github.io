@@ -1,8 +1,8 @@
 {% include base_path %}
 {% assign navigation = site.data.navigation[include.nav] %}
 
-<nav class="nav__list">
-  {% if page.sidebar.title %}<header><h4 class="nav__title" style="padding: 0;">{{ page.sidebar.title }}</h4></header>{% endif %}
+<nav class="nav__list" aria-label="Sidebar">
+  {% if page.sidebar.title %}<header><h2 class="nav__title" style="padding: 0;">{{ page.sidebar.title }}</h2></header>{% endif %}
   <ul>
     {% for nav in navigation %}
       <li>

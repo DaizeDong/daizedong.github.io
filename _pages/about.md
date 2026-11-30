@@ -16,7 +16,7 @@ My research focuses on improving the efficiency of neural networks across algori
 3. Model Compression: Pruning, Quantization.
 4. High-Performance Computation: System Optimization, Efficient Kernels.
 
-### News
+## News
 
 - [2026/05] Our new preprint [PR2: Predictive Routing Replay for MoE-Based LLM Reinforcement Learning](https://arxiv.org/abs/2606.00395) is on arXiv!
 - [2026/05] Started a summer internship at [AMD](https://www.amd.com/), working on Agentic RL and Mixture of Experts!
