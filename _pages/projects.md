@@ -3,26 +3,21 @@ title: "Projects"
 permalink: /projects/
 ---
 
-You can find more of my projects on my [GitHub Page](https://github.com/DaizeDong).
+{% include base_path %}
 
-## Deep Learning
+More of my projects are on [GitHub](https://github.com/DaizeDong).
 
-* **LLaMA-MoE: Building Mixture-of-Experts from LLaMA with Continual Pre-training** [\[GitHub\]](https://github.com/pjlab-sys4nlp/llama-moe) \| [\[Paper\]](https://arxiv.org/abs/2406.16554)
+{% for g in site.data.projects %}
+## {{ g.group }}
 
-  A series of open-sourced Mixture-of-Expert (MoE) models based on LLaMA 2 and SlimPajama.
-
-
-* **LLaMA-MoE v2: Exploring Sparsity of LLaMA from Perspective of Mixture-of-Experts with Post-Training** [\[GitHub\]](https://github.com/OpenSparseLLMs/LLaMA-MoE-v2) \| [\[Paper\]](https://arxiv.org/abs/2411.15708)
-
-  A series of open-sourced Mixture-of-Expert (MoE) models based on LLaMA 3.
-
-## Other Stuff
-
-* **Daily ArXiv Assistant** [\[GitHub\]](https://github.com/DaizeDong/Daily-ArXiv-Assistant)
-
-  A ChatGPT/Gemini/DeepSeek based personalized arXiv paper assistant bot for automatic paper filtering.
-
-
-* **Easier PS and SoP** [\[GitHub\]](https://github.com/DaizeDong/Easier-PS-and-SoP)
-
-  A LaTeX template for writing Personal Statements (PS) and Statements of Purpose (SoP) for graduate school applications.
+<ul class="projects">
+{%- for p in g.items -%}
+<li class="project reveal">
+  <div class="project__title">{{ p.title }}</div>
+  <div class="project__meta">{% if p.venue %}<span class="project__venue">{{ p.venue }}</span>{% endif %}<span class="links">
+  {%- for l in p.links %}{% if l.url contains "://" %}{% assign u = l.url %}{% else %}{% assign u = l.url | prepend: base_path %}{% endif %}<a class="pub__link" href="{{ u }}">[{{ l.name }}<span class="sr-only">: {{ p.title }}</span>]</a>{% endfor %}</span></div>
+  <p class="project__desc">{{ p.desc }}</p>
+</li>
+{%- endfor -%}
+</ul>
+{% endfor %}

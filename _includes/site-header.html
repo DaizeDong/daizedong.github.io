@@ -1,8 +1,7 @@
 {% include base_path %}
 {% assign author = site.author %}
 {% assign profile = site.data.profile %}
-{% assign cv_url = "" %}
-{% for link in site.data.navigation.main %}{% if link.cv %}{% assign cv_url = link.url %}{% endif %}{% endfor %}
+{% assign cv_url = site.data.profile.cv_url | default: "" %}
 
 {%- capture nav_items -%}
 {%- for link in site.data.navigation.main -%}
@@ -48,20 +47,23 @@
   <ul>{{ nav_items }}</ul>
 </nav>
 
-<header class="hero" style="--hero-bg: url('{{ base_path }}/images/hero/hero-bg.jpg')">
+<header class="hero" style="--hero-bg: image-set(url('{{ base_path }}/images/hero/hero-bg.webp') type('image/webp'), url('{{ base_path }}/images/hero/hero-bg.jpg') type('image/jpeg')); --hero-bg-small: image-set(url('{{ base_path }}/images/hero/hero-bg-1000.webp') type('image/webp'), url('{{ base_path }}/images/hero/hero-bg-1000.jpg') type('image/jpeg'));">
   <div class="hero__inner">
     <div class="hero__id">
-      <img class="hero__avatar" src="{{ author.avatar | prepend: '/images/' | prepend: base_path }}" alt="Portrait of {{ author.name }}" width="140" height="140">
+      <picture>
+        <source srcset="{{ base_path }}/images/profile-280.webp" type="image/webp">
+        <img class="hero__avatar" src="{{ base_path }}/images/profile-280.jpg" alt="Portrait of {{ author.name }}" width="140" height="140" decoding="async">
+      </picture>
       <div class="hero__text">
         {%- capture hero_name -%}{{ author.name }}{% if author.name_zh %} <span class="hero__zh" lang="zh-Hans">({{ author.name_zh }})</span>{% endif %}{%- endcapture -%}
         {% if page.url == "/" %}<h1 class="hero__name">{{ hero_name }}</h1>{% else %}<p class="hero__name"><a href="{{ base_path }}/">{{ hero_name }}</a></p>{% endif %}
         {% for line in profile.hero_lines %}<p class="hero__line">{{ line }}</p>{% endfor %}
-        <p class="hero__links">
-          {%- if author.email -%}<a href="mailto:{{ author.email }}">Email</a>{%- endif -%}
-          {%- if author.googlescholar -%}<span class="hero__sep" aria-hidden="true">|</span><a href="{{ author.googlescholar }}">Google Scholar</a>{%- endif -%}
-          {%- if author.github -%}<span class="hero__sep" aria-hidden="true">|</span><a href="https://github.com/{{ author.github }}">GitHub</a>{%- endif -%}
-          {%- if cv_url != "" -%}<span class="hero__sep" aria-hidden="true">|</span><a href="{{ base_path }}{{ cv_url }}">CV</a>{%- endif -%}
-        </p>
+        <ul class="hero__links" aria-label="Contact">
+          {%- if author.email -%}<li><a href="mailto:{{ author.email }}"><i class="fas fa-envelope" aria-hidden="true"></i><span>{{ author.email }}</span></a></li>{%- endif -%}
+          {%- if author.googlescholar -%}<li><a href="{{ author.googlescholar }}"><i class="ai ai-google-scholar" aria-hidden="true"></i><span>Google Scholar</span></a></li>{%- endif -%}
+          {%- if author.github -%}<li><a href="https://github.com/{{ author.github }}"><i class="fab fa-github" aria-hidden="true"></i><span>GitHub</span></a></li>{%- endif -%}
+          {%- if cv_url != "" -%}<li><a href="{{ base_path }}{{ cv_url }}"><i class="fas fa-file-lines" aria-hidden="true"></i><span>CV</span></a></li>{%- endif -%}
+        </ul>
       </div>
     </div>
     <nav class="nav" aria-label="Main">

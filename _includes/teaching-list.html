@@ -3,6 +3,6 @@
 <h{{ hl }} class="subhead">Teaching Assistant</h{{ hl }}>
 <ul class="plain-list">
 {%- for t in site.teaching reversed -%}
-<li><a href="{{ base_path }}{{ t.url }}">{{ t.title | remove: " (TA)" }}</a>, {{ t.venue }}, {{ t.semester }}</li>
+<li><a href="{{ base_path }}{{ t.url }}">{% if t.code %}{{ t.code }} {% endif %}{{ t.title }}</a>, {{ t.venue }}, {{ t.semester }}</li>
 {%- endfor -%}
 </ul>

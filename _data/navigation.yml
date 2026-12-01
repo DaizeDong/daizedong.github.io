@@ -35,10 +35,3 @@ main:
   - title: "Service"
     url: /#service
     needs: service
-
-  - title: "CV"
-    url: /files/cv/Official__Daize_Dong_s_Curriculum_Vitae_20261126_full.pdf
-    cv: true
-
-  - title: "Contact"
-    url: /#contact

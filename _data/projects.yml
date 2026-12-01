@@ -1,0 +1,26 @@
+# Projects page, grouped. venue and links are optional.
+- group: "Mixture of Experts"
+  items:
+    - title: "LLaMA-MoE: Building Mixture-of-Experts from LLaMA with Continual Pre-training"
+      venue: "EMNLP 2024"
+      desc: "A series of open-source Mixture-of-Experts (MoE) models based on LLaMA 2 and SlimPajama."
+      links:
+        - { name: GitHub, url: "https://github.com/pjlab-sys4nlp/llama-moe" }
+        - { name: Paper, url: "https://arxiv.org/abs/2406.16554" }
+    - title: "LLaMA-MoE v2: Exploring Sparsity of LLaMA from Perspective of Mixture-of-Experts with Post-Training"
+      venue: "arXiv preprint"
+      desc: "A series of open-source Mixture-of-Experts (MoE) models based on LLaMA 3."
+      links:
+        - { name: GitHub, url: "https://github.com/OpenSparseLLMs/LLaMA-MoE-v2" }
+        - { name: Paper, url: "https://arxiv.org/abs/2411.15708" }
+- group: "Tools"
+  items:
+    - title: "Daily ArXiv Assistant"
+      desc: "A personalized arXiv assistant that filters new papers with ChatGPT, Gemini or DeepSeek."
+      links:
+        - { name: Live, url: "/Daily-ArXiv-Assistant/" }
+        - { name: GitHub, url: "https://github.com/DaizeDong/Daily-ArXiv-Assistant" }
+    - title: "Easier PS and SoP"
+      desc: "A LaTeX template for Personal Statements and Statements of Purpose in graduate applications."
+      links:
+        - { name: GitHub, url: "https://github.com/DaizeDong/Easier-PS-and-SoP" }

@@ -12,7 +12,7 @@ site_theme               : "default" # Currently available options are "default"
 title                    : "Daize Dong"
 title_separator          : "-"
 name                     : &name "Daize Dong"
-description              : &description "personal description"
+description              : &description "Ph.D. student in Computer Science at Rutgers University, working on efficient LLMs, Mixture of Experts and reinforcement learning."
 url                      : https://daizedong.github.io # the base hostname & protocol for your site e.g. "https://[your GitHub username].github.io" or if you already have some other page hosted on Github then use "https://[your GitHub username].github.io/[Your Repo Name]"
 
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
@@ -141,7 +141,7 @@ facebook:
   username               :
   app_id                 :
   publisher              :
-og_image                 :  # Social media default site image
+og_image                 : "profile-280.jpg" # Social media default site image
 og_description           :  # Social media default site image description
 # For specifying social profiles
 # - https://developers.google.com/structured-data/customize/social-profiles

@@ -1,5 +1,6 @@
 <footer class="site-footer">
-  <div class="wrap">
-    <p>Copyright &copy; {{ site.time | date: '%Y' }} {{ site.author.name }} · <a href="{{ base_path }}/sitemap/">Sitemap</a></p>
+  <div class="wrap site-footer__inner">
+    <p>{{ site.data.profile.contact_line }}</p>
+    <p>&copy; {{ site.time | date: '%Y' }} {{ site.author.name }} · <a href="{{ base_path }}/sitemap/">Sitemap</a></p>
   </div>
 </footer>

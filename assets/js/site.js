@@ -36,6 +36,7 @@
       root.classList.toggle('drawer-open', open);
       btn.setAttribute('aria-expanded', String(open));
       btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      if (open) { var first = drawer.querySelector('a'); if (first) window.setTimeout(function () { first.focus({ preventScroll: true }); }, 50); }
     };
     btn.addEventListener('click', function () { setOpen(!root.classList.contains('drawer-open')); });
     drawer.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
