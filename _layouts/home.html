@@ -5,26 +5,54 @@ layout: default
 {% include base_path %}
 {% assign author = site.author %}
 {% assign cv_url = "" %}
-{% for link in site.data.navigation.main %}{% if link.title contains "CV" %}{% assign cv_url = link.url %}{% endif %}{% endfor %}
+{% for link in site.data.navigation.main %}{% if link.cv %}{% assign cv_url = link.url %}{% endif %}{% endfor %}
 
-<header class="hero">
-  <div class="hero__inner">
-    <img class="hero__avatar" src="{{ author.avatar | prepend: '/images/' | prepend: base_path }}" alt="Portrait of {{ author.name }}" width="168" height="168" fetchpriority="high">
-    <div class="hero__text">
-      <h1 class="hero__name">{{ author.name }}</h1>
-      {% for line in page.hero_lines %}<p class="hero__line">{{ line }}</p>{% endfor %}
-      <ul class="hero__links">
-        {% if author.email %}<li><a href="mailto:{{ author.email }}"><i class="fas fa-envelope" aria-hidden="true"></i> Email</a></li>{% endif %}
-        {% if author.googlescholar %}<li><a href="{{ author.googlescholar }}"><i class="ai ai-google-scholar" aria-hidden="true"></i> Google Scholar</a></li>{% endif %}
-        {% if author.github %}<li><a href="https://github.com/{{ author.github }}"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a></li>{% endif %}
-        {% if cv_url != "" %}<li><a href="{{ base_path }}{{ cv_url }}"><i class="fas fa-file-lines" aria-hidden="true"></i> CV</a></li>{% endif %}
-      </ul>
+<section id="about" class="section section--tint" aria-labelledby="about-title">
+  <div class="wrap">
+    <h2 id="about-title" class="section__title">About Me</h2>
+    <div class="prose">
+      {{ content }}
     </div>
   </div>
-</header>
+</section>
 
-<div id="main" role="main" class="home">
-  <article class="home__content" itemscope itemtype="http://schema.org/Person">
-    {{ content }}
-  </article>
-</div>
+<section id="publications" class="section" aria-labelledby="publications-title">
+  <div class="wrap">
+    <h2 id="publications-title" class="section__title">Selected Publications</h2>
+    <div class="prose">
+      <p>Please see the <a href="{{ base_path }}/publications/">full publication list</a> or my <a href="{{ author.googlescholar }}">Google Scholar</a> profile.<br>* denotes equal contribution.</p>
+      {% include pub-list.html selected=true %}
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="section" aria-labelledby="experience-title">
+  <div class="wrap">
+    <h2 id="experience-title" class="section__title">Experience</h2>
+    <div class="prose">
+      {% include exp-list.html %}
+    </div>
+  </div>
+</section>
+
+<section id="teaching" class="section" aria-labelledby="teaching-title">
+  <div class="wrap">
+    <h2 id="teaching-title" class="section__title">Teaching</h2>
+    <div class="prose">
+      {% include teaching-list.html %}
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="section section--tint" aria-labelledby="contact-title">
+  <div class="wrap">
+    <h2 id="contact-title" class="section__title">Contact</h2>
+    <p class="contact__line">{{ site.data.profile.contact_line }}</p>
+    <ul class="contact">
+      {% if author.email %}<li><a href="mailto:{{ author.email }}"><span class="contact__icon" aria-hidden="true"><i class="fas fa-envelope"></i></span><span class="contact__label">{{ author.email }}</span></a></li>{% endif %}
+      {% if author.googlescholar %}<li><a href="{{ author.googlescholar }}"><span class="contact__icon" aria-hidden="true"><i class="ai ai-google-scholar"></i></span><span class="contact__label">Google Scholar</span></a></li>{% endif %}
+      {% if author.github %}<li><a href="https://github.com/{{ author.github }}"><span class="contact__icon" aria-hidden="true"><i class="fab fa-github"></i></span><span class="contact__label">GitHub</span></a></li>{% endif %}
+      {% if cv_url != "" %}<li><a href="{{ base_path }}{{ cv_url }}"><span class="contact__icon" aria-hidden="true"><i class="fas fa-file-lines"></i></span><span class="contact__label">CV</span></a></li>{% endif %}
+    </ul>
+  </div>
+</section>

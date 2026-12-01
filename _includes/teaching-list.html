@@ -1,0 +1,8 @@
+{% include base_path %}
+{%- assign hl = include.level | default: 3 -%}
+<h{{ hl }} class="subhead-plain">Teaching Assistant</h{{ hl }}>
+<ul>
+{%- for t in site.teaching reversed -%}
+<li><a href="{{ base_path }}{{ t.url }}">{{ t.title | remove: " (TA)" }}</a>, {{ t.venue }}, {{ t.semester }}</li>
+{%- endfor -%}
+</ul>

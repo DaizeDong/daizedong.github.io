@@ -1,14 +1,17 @@
 {%- comment -%}
-Renders _data/publications.yml. Pass selected=true for the home page list,
-or kind="preprint" / kind="publication" for one section of /publications/.
+Renders _data/publications.yml in "[n] authors, title, venue. [links]" form with
+colored topic tags. Pass selected=true for the home page, or kind="preprint" /
+kind="publication" for one group of /publications/.
 {%- endcomment -%}
-<ol class="pub-list">
+{%- assign n = 0 -%}
+<ol class="pubs">
 {%- for p in site.data.publications -%}
 {%- if include.selected and p.selected != true -%}{%- continue -%}{%- endif -%}
 {%- if include.kind and p.kind != include.kind -%}{%- continue -%}{%- endif -%}
-<li class="pub"><span class="pub__title">{{ p.title }}</span> <span class="pub__authors">{{ p.authors | replace: "Daize Dong", "<strong>Daize Dong</strong>" }}</span> <span class="pub__venue">{{ p.venue }}</span> <span class="pub__meta">
-{%- for t in p.tags -%}<span class="pub__tag">{{ t }}</span>{%- endfor -%}
-{%- for l in p.links -%}<a class="pub__link" href="{{ l.url }}">{{ l.name }}<span class="sr-only">: {{ p.title }}</span></a>{%- endfor -%}
-</span></li>
+{%- assign n = n | plus: 1 -%}
+<li class="pub"><span class="pub__num" aria-hidden="true">[{{ n }}]</span> {{ p.authors | replace: "Daize Dong", "<strong>Daize Dong</strong>" }}, <strong class="pub__title">{{ p.title }}</strong>, <em>{{ p.venue }}</em>.
+{%- for l in p.links %} [<a class="pub__link" href="{{ l.url }}">{{ l.name }}<span class="sr-only">: {{ p.title }}</span></a>]{% endfor %}
+{%- if p.tags %}<br><span class="pub__tags">{% for t in p.tags %}<span class="tag tag--{{ site.data.pub_tags[t] | default: 'blue' }}">[{{ t }}]</span> {% endfor %}</span>{% endif -%}
+</li>
 {%- endfor -%}
 </ol>

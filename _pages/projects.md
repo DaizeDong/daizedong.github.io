@@ -1,7 +1,6 @@
 ---
 title: "Projects"
 permalink: /projects/
-author_profile: true
 ---
 
 You can find more of my projects on my [GitHub Page](https://github.com/DaizeDong).

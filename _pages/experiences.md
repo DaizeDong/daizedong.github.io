@@ -1,7 +1,6 @@
 ---
-title: "Work Experiences"
+title: "Experience"
 permalink: /experiences/
-author_profile: true
 ---
 
 {% include exp-list.html %}

@@ -5,27 +5,37 @@ layout: compress
 {% include base_path %}
 
 <!doctype html>
-<html lang="{{ site.locale | slice: 0,2 }}" class="no-js"{% if site.site_theme == "dark" %} data-theme="dark"{% endif %}>
+<html lang="{{ site.locale | slice: 0,2 }}">
   <head>
-    {% include head.html %}
-    {% include head/custom.html %}
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% include seo.html %}
+    <link href="{% if site.atom_feed.path %}{{ site.atom_feed.path }}{% else %}{{ base_path }}/feed.xml{% endif %}" type="application/atom+xml" rel="alternate" title="{{ site.title }} Feed">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap">
+    <link rel="stylesheet" href="{{ base_path }}/assets/css/fontawesome.css">
+    <link rel="stylesheet" href="{{ base_path }}/assets/css/academicons.min.css">
+    <link rel="stylesheet" href="{{ base_path }}/assets/css/site.css">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ base_path }}/images/apple-touch-icon-180x180.png">
+    <link rel="icon" type="image/svg+xml" href="{{ base_path }}/images/favicon.svg">
+    <link rel="icon" type="image/png" href="{{ base_path }}/images/favicon-32x32.png" sizes="32x32">
+    <link rel="icon" type="image/png" href="{{ base_path }}/images/favicon-192x192.png" sizes="192x192">
+    <link rel="manifest" href="{{ base_path }}/images/manifest.json">
+    <link rel="icon" href="{{ base_path }}/images/favicon.ico">
+    <meta name="theme-color" content="#2b3138">
+    {% include analytics.html %}
   </head>
 
-  <body>
+  <body class="{% if page.url == '/' %}is-home{% else %}is-sub{% endif %}">
+    <a class="skip-link" href="#main">Skip to Main Content</a>
+    {% include site-header.html %}
 
-    {% include browser-upgrade.html %}
-    {% include masthead.html %}
+    <main id="main">
+      {{ content }}
+    </main>
 
-    {{ content }}
-
-    <div class="page__footer">
-      <footer>
-        {% include footer/custom.html %}
-        {% include footer.html %}
-      </footer>
-    </div>
-
-    {% include scripts.html %}
-
+    {% include site-footer.html %}
+    <script src="{{ base_path }}/assets/js/site.js" defer></script>
   </body>
 </html>

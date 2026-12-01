@@ -1,49 +1,39 @@
-# The following is the order of the links in the header of the website.
-#
-# Changing the order here will adjust the order and you can also add additional
-# links. Removing a link prevents it from showing in the header, but does not
-# prevent it from being included in the site.
-#
-# NOTE that only one of the CV options should be selected, the first is for the
-#      Markdown formatted page while the second is generated using JSON.
-
+# Header navigation, in display order. A link may carry `children` to become a
+# dropdown. "#section" links point at sections of the home page; `match` marks
+# the item as current on pages whose URL starts with it.
 main:
-   - title: "Publications"
-     url: /publications/
+  - title: "Home"
+    url: /
 
-   - title: "Projects"
-     url: /projects/
+  - title: "Publications"
+    match: /publications/
+    url: /#publications
+    children:
+      - title: "Selected"
+        url: /#publications
+      - title: "Full List"
+        url: /publications/
 
-   - title: "Experiences"
-     url: /experiences/
+  - title: "Experience"
+    match: /experiences/
+    url: /#experience
 
-#   - title: "Talks"
-#     url: /talks/
+  - title: "Projects"
+    match: /projects/
+    url: /projects/
+    children:
+      - title: "Overview"
+        url: /projects/
+      - title: "Daily arXiv"
+        url: /Daily-ArXiv-Assistant/
 
-   - title: "Teaching"
-     url: /teaching/
+  - title: "Teaching"
+    match: /teaching/
+    url: /#teaching
 
-#  - title: "Portfolio"
-#    url: /portfolio/
+  - title: "CV"
+    url: /files/cv/Official__Daize_Dong_s_Curriculum_Vitae_20261126_full.pdf
+    cv: true
 
-#   - title: "Blog Posts"
-#     url: /year-archive/
-
-   - title: "CV📑"
-     url: /files/cv/Official__Daize_Dong_s_Curriculum_Vitae_20261126_full.pdf
-#     url: /files/cv/Official__Daize_Dong_s_Curriculum_Vitae_20260601_full.pdf
-#     url: /files/cv/Official__Daize_Dong_s_Curriculum_Vitae_20260523_full.pdf
-#     url: /files/cv/Official__Daize_Dong_s_Curriculum_Vitae_20260509_full.pdf
-#     url: /files/cv/Official__Daize_Dong_s_Curriculum_Vitae_20250823.pdf
-
-#   - title: "CV"
-#     url: /cv-json/
-
-#  - title: "Guide"
-#    url: /markdown/
-
-   - title: '<span style="display:inline-flex;align-items:center;gap:.4em;padding:.2em .6em;border:1px solid currentColor;border-radius:999px;white-space:nowrap;">
-               <img src="/images/arxiv/daily_arxiv.svg" alt="Daily arXiv papers" style="height:1em;vertical-align:-0.15em">
-             </span>'
-     url: "/Daily-ArXiv-Assistant/"
-     description: "Daily · arXiv"
+  - title: "Contact"
+    url: /#contact
