@@ -846,6 +846,7 @@ strong { color: var(--ink); }
 }
 
 .chat__log {
+  position: relative;   /* offsetTop of messages is measured from here */
   flex: 1;
   overflow-y: auto;
   padding: 16px 22px;
