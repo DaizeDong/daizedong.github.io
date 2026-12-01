@@ -12,7 +12,7 @@ Most content lives in data files, so updating the site rarely means touching HTM
 | Header lines, CV link, footer address | `_data/profile.yml` |
 | Short bio and research interests | `_pages/about.md` |
 | News | `_data/news.yml` |
-| Publications (home shows entries with `selected: true`) | `_data/publications.yml` |
+| Publications (home shows entries with `selected: true`; `id` and `arxiv` enable Ask AI) | `_data/publications.yml` |
 | Topic tag colors | `_data/pub_tags.yml` |
 | Experience | `_data/experiences.yml` |
 | Projects | `_data/projects.yml` |
@@ -24,6 +24,10 @@ Most content lives in data files, so updating the site rarely means touching HTM
 
 To publish a new CV, add the PDF under `files/cv/` and point `cv_url` in `_data/profile.yml` at it.
 
+## Ask AI
+
+Each paper has an Ask AI button that opens a chat about it, answered from the paper's full text by a Cloudflare Worker and a bridge on the owner's machine. See `worker/README.md` for how it works, its limits and how to deploy it.
+
 ## Layout and Styles
 
 - `_layouts/default.html` is the page shell. Its inline script applies the saved or system color theme before first paint; keep it free of `//` comments because production HTML is minified onto one line.
@@ -31,6 +35,7 @@ To publish a new CV, add the PDF under `files/cv/` and point `cv_url` in `_data/
 - `_layouts/home.html` builds the home page sections; `_layouts/single.html` wraps every other page.
 - `assets/css/site.scss` holds all styles. Colors are tokens with a light and a dark set, chosen to meet WCAG 2.1 AA contrast.
 - `assets/js/site.js` handles the theme toggle, mobile drawer, dropdown keyboard support and scroll reveal. Motion is disabled when the visitor prefers reduced motion.
+- `_includes/paper-chat.html` and `assets/js/paper-chat.js` are the Ask AI dialog; it is included only on pages that list papers.
 
 ## Local Preview
 

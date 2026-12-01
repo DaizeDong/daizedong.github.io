@@ -1,0 +1,40 @@
+# Paper chat Worker. Deploy from this directory:
+#   python scripts/build_corpus.py   (from the repo root: python worker/scripts/build_corpus.py)
+#   npx wrangler deploy
+# The bridge token is a Worker secret: npx wrangler secret put BRIDGE_TOKEN
+name = "daize-paper-chat"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+ALLOWED_ORIGINS = "https://daizedong.github.io,http://127.0.0.1:4123,http://localhost:4000"
+DAILY_LIMIT = "150"
+PER_VISITOR_DAILY_LIMIT = "25"
+
+# Daily usage counters (global and per hashed visitor) in one SQLite Durable Object.
+[[durable_objects.bindings]]
+name = "USAGE"
+class_name = "UsageCounter"
+
+# Job queue between visitors and the bridge on the owner's machine.
+[[durable_objects.bindings]]
+name = "RELAY"
+class_name = "ChatRelay"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["UsageCounter"]
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["ChatRelay"]
+
+# Burst limit: 6 questions per minute per visitor.
+[[ratelimits]]
+name = "CHAT_LIMITER"
+namespace_id = "2401"
+simple = { limit = 6, period = 60 }
+
+[observability]
+enabled = true

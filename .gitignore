@@ -22,3 +22,9 @@ package-lock.json
 # Ignore files created by MacOS
 .DS_Store
 .idea/
+
+# Paper chat Worker: dependencies, build output and the arXiv corpus (regenerated at deploy)
+worker/node_modules/
+worker/.wrangler/
+worker/.cache/
+worker/src/papers.json

@@ -46,6 +46,7 @@ layout: compress
     </main>
 
     {% include site-footer.html %}
+    {% if content contains 'pub__ask' %}{% include paper-chat.html %}{% endif %}
     <script src="{{ base_path }}/assets/js/site.js" defer></script>
   </body>
 </html>

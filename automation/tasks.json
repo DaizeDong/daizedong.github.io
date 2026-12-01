@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "skill": "personal_page",
+  "tasks": [
+    {
+      "id": "personal_page/paperchatbridge",
+      "name": "PaperChatBridge",
+      "purpose": "登录后常驻，从主页论文对话取访客问题，用本机 cc 无工具模式回答后送回",
+      "enabled": true,
+      "trigger": {"type": "logon"},
+      "kind": "daemon",
+      "argv": [
+        "%LOCALAPPDATA%\\Programs\\credvault\\credvault-cli.exe",
+        "exec", "--env", "BRIDGE_TOKEN=cv://paper-chat-bridge/bridge_token", "--",
+        "%ProgramData%\\miniconda3\\pythonw.exe",
+        "${SKILL_ROOT}/worker/bridge/bridge.py"
+      ],
+      "cwd": "${SKILL_ROOT}",
+      "timeout_seconds": 0,
+      "checks": [
+        {
+          "id": "resident",
+          "required": true,
+          "health": {
+            "label": "Homepage paper-chat bridge (logon, resident)",
+            "max_age_hours": 100000,
+            "artifact_note": "Resident daemon with no output file; judged by State=Running only."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -15,7 +15,7 @@ kind="publication" for one group of /publications/.
   <div class="pub__body">
     <span class="pub__title">{{ p.title }}</span>
     <span class="pub__authors">{{ p.authors | replace: "Daize Dong", '<strong class="pub__me">Daize Dong</strong>' }}</span>
-    <span class="pub__venue"><span class="pub__venue-text">{{ venue }}</span><span class="links">{%- for l in p.links %}<a class="pub__link" href="{{ l.url }}">[{{ l.name }}<span class="sr-only">: {{ p.title }}</span>]</a>{% endfor %}</span></span>
+    <span class="pub__venue"><span class="pub__venue-text">{{ venue }}</span><span class="links">{%- for l in p.links %}<a class="pub__link" href="{{ l.url }}">[{{ l.name }}<span class="sr-only">: {{ p.title }}</span>]</a>{% endfor %}{% if p.id and site.data.profile.chat_endpoint %}<button class="pub__ask" type="button" data-paper="{{ p.id }}" data-title="{{ p.title | escape }}">{% include icon.html name="sparkle" %}<span>Ask AI</span><span class="sr-only">: {{ p.title }}</span></button>{% endif %}</span></span>
     {%- if p.tags %}
     <ul class="tags" aria-label="Topics">{% for t in p.tags %}<li class="tag tag--{{ site.data.pub_tags[t] | default: 'blue' }}">{{ t }}</li>{% endfor %}</ul>
     {%- endif %}

@@ -1,0 +1,61 @@
+{%- comment -%}
+"Ask AI" dialog for publications. Opened by .pub__ask buttons; talks to the
+Worker in worker/ through site.data.profile.chat_endpoint.
+{%- endcomment -%}
+{%- if site.data.profile.chat_endpoint -%}
+<dialog id="paper-chat" class="chat" aria-labelledby="chat-title" data-endpoint="{{ site.data.profile.chat_endpoint }}">
+  <div class="chat__panel">
+    <header class="chat__head">
+      <div class="chat__heading">
+        <p class="chat__kicker">{% include icon.html name="sparkle" %}<span>Ask AI About</span></p>
+        <h2 id="chat-title" class="chat__title"></h2>
+      </div>
+      <div class="chat__tools">
+        <button class="chat__icon-btn" type="button" data-chat="reset" aria-label="New Chat" title="New Chat">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 3.5v5.2h-5.2M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20.5v-5.2h5.2"/></svg>
+        </button>
+        <button class="chat__icon-btn" type="button" data-chat="close" aria-label="Close" title="Close">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="chat__modes" role="radiogroup" aria-label="Who Answers">
+      <button type="button" role="radio" class="chat__mode" data-mode="assistant" aria-checked="true">Research Assistant</button>
+      <button type="button" role="radio" class="chat__mode" data-mode="author" aria-checked="false">Talk to the Author</button>
+    </div>
+
+    <p class="chat__offline" role="status" hidden>The assistant is offline right now. It answers from the author's own machine, so please try again later.</p>
+
+    <div class="chat__log" role="log" aria-live="polite" aria-relevant="additions" tabindex="0" aria-label="Conversation">
+      <div class="chat__empty">
+        <p class="chat__hint" data-for="assistant">Ask anything about this paper. Answers are generated from the paper's full text.</p>
+        <p class="chat__hint" data-for="author" hidden>Chat with an AI simulation of Daize Dong about this work. It is not the real person.</p>
+        <div class="chat__chips" data-for="assistant">
+          <button type="button" class="chat__chip">Summarize the paper in three points</button>
+          <button type="button" class="chat__chip">What problem does it solve?</button>
+          <button type="button" class="chat__chip">Explain the key idea simply</button>
+          <button type="button" class="chat__chip">What are the main results?</button>
+        </div>
+        <div class="chat__chips" data-for="author" hidden>
+          <button type="button" class="chat__chip">What inspired this work?</button>
+          <button type="button" class="chat__chip">What was the hardest part?</button>
+          <button type="button" class="chat__chip">What are the limitations?</button>
+          <button type="button" class="chat__chip">What would you try next?</button>
+        </div>
+      </div>
+    </div>
+
+    <form class="chat__form">
+      <label class="sr-only" for="chat-input">Your Question</label>
+      <textarea id="chat-input" class="chat__input" rows="1" maxlength="2000" placeholder="Ask a question about this paper" autocomplete="off"></textarea>
+      <button class="chat__send" type="submit" aria-label="Send" title="Send">
+        <svg class="chat__send-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+        <svg class="chat__stop-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5"/></svg>
+      </button>
+    </form>
+    <p class="chat__note">AI-generated from the paper's text, so it can make mistakes. Check the paper for details.</p>
+  </div>
+</dialog>
+<script src="{{ base_path }}/assets/js/paper-chat.js" defer></script>
+{%- endif -%}

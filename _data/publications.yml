@@ -1,7 +1,10 @@
 # Single source for the home page (selected: true) and /publications/.
 # "*" in authors marks equal contribution. kind: preprint | publication.
 # venue_full is the citation line (Markdown); venue is the short form.
+# id names the paper for the "Ask AI" chat; arxiv is used to build its context.
 - title: "PR2: Predictive Routing Replay for MoE-Based LLM Reinforcement Learning"
+  id: pr2
+  arxiv: "2606.00395"
   authors: "Daize Dong, Junlin Chen, Haolong Jia, Jiawei Wu, Huanwei Di, Jiang Liu, Jialian Wu, Zhengzhong Liu, Zicheng Liu, Emad Barsoum, Dimitris N. Metaxas, Hongyi Wang"
   venue: "arXiv 2026"
   venue_full: "arXiv preprint, 2026"
@@ -12,6 +15,8 @@
     - { name: Paper, url: "https://arxiv.org/abs/2606.00395" }
 
 - title: "ExFusion: Efficient Transformer Training via Multi-Experts Fusion"
+  id: exfusion
+  arxiv: "2603.27965"
   authors: "Jiacheng Ruan, Daize Dong, Xiaoye Qu, Tong Zhu, Ting Liu, Yuzhuo Fu, Yu Cheng, Suncheng Xiang"
   venue: "IEEE TMM 2026"
   venue_full: "IEEE Transactions on Multimedia (**IEEE TMM**), 2026"
@@ -21,6 +26,8 @@
     - { name: Paper, url: "https://arxiv.org/abs/2603.27965" }
 
 - title: "Towards Efficient Mixture of Experts: A Holistic Study of Compression Techniques"
+  id: moe-compression
+  arxiv: "2406.02500"
   authors: "Shwai He*, Daize Dong*, Liang Ding, Ang Li"
   venue: "TMLR"
   venue_full: "Transactions on Machine Learning Research (**TMLR**)"
@@ -31,6 +38,8 @@
     - { name: Paper, url: "https://arxiv.org/abs/2406.02500" }
 
 - title: "DLO: Dynamic Layer Operation for Efficient Vertical Scaling of LLMs"
+  id: dlo
+  arxiv: "2407.11030"
   authors: "Zhen Tan*, Daize Dong*, Xinyu Zhao, Jie Peng, Yu Cheng, Tianlong Chen"
   venue: "ICLR 2025 SCOPE Workshop"
   venue_full: "First Workshop on Scalable Optimization for Efficient and Adaptive Foundation Models (**ICLR 2025 Workshop**)"
@@ -41,6 +50,8 @@
     - { name: Paper, url: "https://openreview.net/forum?id=E9Jw3IHuDH" }
 
 - title: "Dynamic Data Mixing Maximizes Instruction Tuning for Mixture-of-Experts"
+  id: dynamic-data-mixing
+  arxiv: "2406.11256"
   authors: "Tong Zhu, Daize Dong, Xiaoye Qu, Jiacheng Ruan, Wenliang Chen, Yu Cheng"
   venue: "NAACL 2025"
   venue_full: "Annual Conference of the North American Chapter of the Association for Computational Linguistics (**NAACL 2025**)"
@@ -51,6 +62,8 @@
     - { name: Paper, url: "https://arxiv.org/abs/2406.11256" }
 
 - title: "A Graph is Worth K Words: Euclideanizing Graph using Pure Transformer"
+  id: graph-k-words
+  arxiv: "2402.02464"
   authors: "Zhangyang Gao*, Daize Dong*, Cheng Tan, Jun Xia, Bozhen Hu, Stan Z. Li"
   venue: "ICML 2024"
   venue_full: "The 41st International Conference on Machine Learning (**ICML 2024**)"
@@ -61,6 +74,8 @@
     - { name: Paper, url: "https://arxiv.org/abs/2402.02464" }
 
 - title: "iDAT: inverse Distillation Adapter-Tuning"
+  id: idat
+  arxiv: "2403.15750"
   authors: "Jiacheng Ruan, Jingsheng Gao, Mingye Xie, Daize Dong, Suncheng Xiang, Ting Liu, Yuzhuo Fu"
   venue: "ICME 2024 (Oral)"
   venue_full: "IEEE International Conference on Multimedia and Expo (**ICME 2024**), Oral"
@@ -70,6 +85,8 @@
     - { name: Paper, url: "https://arxiv.org/abs/2403.15750" }
 
 - title: "PAD-Net: An Efficient Framework for Dynamic Networks"
+  id: pad-net
+  arxiv: "2211.05528"
   authors: "Shwai He, Liang Ding, Daize Dong, Boan Liu, Fuqiang Yu, Dacheng Tao"
   venue: "ACL 2023"
   venue_full: "The 61st Annual Meeting of the Association for Computational Linguistics (**ACL 2023**)"
@@ -79,6 +96,8 @@
     - { name: Paper, url: "https://aclanthology.org/2023.acl-long.803.pdf" }
 
 - title: "SD-Conv: Towards the Parameter-Efficiency of Dynamic Convolution"
+  id: sd-conv
+  arxiv: "2204.02227"
   authors: "Shwai He, Chenbo Jiang, Daize Dong, Liang Ding"
   venue: "WACV 2023"
   venue_full: "IEEE/CVF Winter Conference on Applications of Computer Vision (**WACV 2023**)"
@@ -88,6 +107,8 @@
     - { name: Paper, url: "https://openaccess.thecvf.com/content/WACV2023/papers/He_SD-Conv_Towards_the_Parameter-Efficiency_of_Dynamic_Convolution_WACV_2023_paper.pdf" }
 
 - title: "SparseAdapter: An Easy Approach for Improving the Parameter-Efficiency of Adapters"
+  id: sparseadapter
+  arxiv: "2210.04284"
   authors: "Shwai He, Liang Ding, Daize Dong, Miao Zhang, Dacheng Tao"
   venue: "EMNLP 2022"
   venue_full: "Findings of the Conference on Empirical Methods in Natural Language Processing (**EMNLP 2022**)"
