@@ -191,14 +191,7 @@ exclude:
   - tmp
   - vendor
   - AGENTS.md
-  - markdown_generator
-  - scripts
   - tools
-  - talkmap.py
-  - talkmap.ipynb
-  - talkmap_out.ipynb
-  - docker-compose.yaml
-  - _config_docker.yml
 keep_files:
   - .git
   - .svn

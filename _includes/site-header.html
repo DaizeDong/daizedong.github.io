@@ -16,7 +16,7 @@
   {%- if link.url contains "://" -%}{%- assign href = link.url -%}{%- else -%}{%- assign href = link.url | prepend: base_path -%}{%- endif -%}
   {%- if link.children -%}
   <li class="nav__item nav__item--has-sub{% if current %} is-current{% endif %}">
-    <a href="{{ href }}"{% if current %} aria-current="page"{% endif %}>{{ link.title }}<i class="fas fa-chevron-down nav__caret" aria-hidden="true"></i></a>
+    <a href="{{ href }}"{% if page.url == link.url %} aria-current="page"{% endif %}>{{ link.title }}<span class="nav__caret">{% include icon.html name="chevron" %}</span></a>
     <ul class="nav__sub">
       {%- for child in link.children -%}
       {%- if child.url contains "://" -%}{%- assign chref = child.url -%}{%- else -%}{%- assign chref = child.url | prepend: base_path -%}{%- endif -%}
@@ -25,20 +25,20 @@
     </ul>
   </li>
   {%- else -%}
-  <li class="nav__item{% if current %} is-current{% endif %}"><a href="{{ href }}"{% if current %} aria-current="page"{% endif %}>{{ link.title }}</a></li>
+  <li class="nav__item{% if current %} is-current{% endif %}"><a href="{{ href }}"{% if page.url == link.url %} aria-current="page"{% endif %}>{{ link.title }}</a></li>
   {%- endif -%}
 {%- endfor -%}
 {%- endcapture -%}
 
 {%- capture theme_button -%}
-<button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch theme">
+<button class="theme-toggle" type="button" aria-label="Switch to Dark Theme" title="Switch Theme">
   <svg class="theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
   <svg class="theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a8.4 8.4 0 1 0 10.8 10.8z"/></svg>
 </button>
 {%- endcapture -%}
 
 <div class="mobile-bar">
-  <button class="drawer-toggle" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Open menu">
+  <button class="drawer-toggle" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Open Menu">
     <span class="drawer-toggle__bar" aria-hidden="true"></span>
   </button>
   {{ theme_button }}
@@ -48,6 +48,7 @@
 </nav>
 
 <header class="hero" style="--hero-bg: image-set(url('{{ base_path }}/images/hero/hero-bg.webp') type('image/webp'), url('{{ base_path }}/images/hero/hero-bg.jpg') type('image/jpeg')); --hero-bg-small: image-set(url('{{ base_path }}/images/hero/hero-bg-1000.webp') type('image/webp'), url('{{ base_path }}/images/hero/hero-bg-1000.jpg') type('image/jpeg'));">
+  <div class="hero__bg" aria-hidden="true"></div>
   <div class="hero__inner">
     <div class="hero__id">
       <picture>
@@ -59,10 +60,10 @@
         {% if page.url == "/" %}<h1 class="hero__name">{{ hero_name }}</h1>{% else %}<p class="hero__name"><a href="{{ base_path }}/">{{ hero_name }}</a></p>{% endif %}
         {% for line in profile.hero_lines %}<p class="hero__line">{{ line }}</p>{% endfor %}
         <ul class="hero__links" aria-label="Contact">
-          {%- if author.email -%}<li><a href="mailto:{{ author.email }}"><i class="fas fa-envelope" aria-hidden="true"></i><span>{{ author.email }}</span></a></li>{%- endif -%}
-          {%- if author.googlescholar -%}<li><a href="{{ author.googlescholar }}"><i class="ai ai-google-scholar" aria-hidden="true"></i><span>Google Scholar</span></a></li>{%- endif -%}
-          {%- if author.github -%}<li><a href="https://github.com/{{ author.github }}"><i class="fab fa-github" aria-hidden="true"></i><span>GitHub</span></a></li>{%- endif -%}
-          {%- if cv_url != "" -%}<li><a href="{{ base_path }}{{ cv_url }}"><i class="fas fa-file-lines" aria-hidden="true"></i><span>CV</span></a></li>{%- endif -%}
+          {%- if author.email -%}<li><a href="mailto:{{ author.email }}">{% include icon.html name="envelope" %}<span>{{ author.email }}</span></a></li>{%- endif -%}
+          {%- if author.googlescholar -%}<li><a href="{{ author.googlescholar }}">{% include icon.html name="scholar" %}<span>Google Scholar</span></a></li>{%- endif -%}
+          {%- if author.github -%}<li><a href="https://github.com/{{ author.github }}">{% include icon.html name="github" %}<span>GitHub</span></a></li>{%- endif -%}
+          {%- if cv_url != "" -%}<li><a href="{{ base_path }}{{ cv_url }}">{% include icon.html name="file" %}<span>CV</span></a></li>{%- endif -%}
         </ul>
       </div>
     </div>

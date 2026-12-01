@@ -1,6 +1,6 @@
 # Topic tag -> color family used by pub-list.html (teal, plum, rust, blue).
 Reinforcement Learning: rust
-Mixture of Experts: teal
+Mixture-of-Experts: teal
 Efficient Training: blue
 Model Compression: plum
 Efficient Architectures: blue

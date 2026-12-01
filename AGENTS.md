@@ -1,7 +1,10 @@
-# Agent Guidelines for Academic Pages (academicpages.github.io, v.0.9.x)
+# Agent Guidelines
 
-**This file contains important information for coding agents working in this repo.**
+This repository is Daize Dong's personal homepage (Jekyll on GitHub Pages). It began as an Academic Pages fork but the theme layer has been replaced; do not reintroduce upstream template files or open pull requests against `academicpages/academicpages.github.io`.
 
-`academicpages.github.io` is a Jekyll theme for academic, professional, and personal portfolio-oriented websites. The the typical use pattern is to "Use this template" to "Create a new repository" (see [Creating a repository from a template](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template)) where the user will then make their own edits to customize the template to create their own personal GitHub pages website. 
-
-If a user has created a personal website, there is **no need** to create a pull request back to the `academicpages.github.io` repository.
+- Read `README.md` first: it maps every piece of content to its data file.
+- Edit content in `_data/*.yml`, `_pages/` and `_teaching/`; edit presentation only in `_layouts/`, `_includes/site-*.html`, `_includes/*-list.html`, `assets/css/site.scss` and `assets/js/site.js`.
+- Keep every text color pair at WCAG 2.1 AA in both the light and the dark theme, keep keyboard focus visible, and respect `prefers-reduced-motion`.
+- Inline scripts must not contain `//` comments; production HTML is minified onto one line.
+- Never change facts (paper titles, author lists, venues, dates) unless the owner supplies them.
+- Preview with `bundle exec jekyll serve`; check both themes and a phone-width viewport before pushing.

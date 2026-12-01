@@ -1,7 +1,7 @@
 # Home page "News" rows, newest first. text is Markdown.
 - date: "2026.05"
-  text: "Our new preprint [PR2: Predictive Routing Replay for MoE-Based LLM Reinforcement Learning](https://arxiv.org/abs/2606.00395) is on arXiv!"
+  text: "Our new preprint [PR2: Predictive Routing Replay for MoE-Based LLM Reinforcement Learning](https://arxiv.org/abs/2606.00395) is available on arXiv."
 - date: "2026.05"
-  text: "Started a summer internship at [AMD](https://www.amd.com/), working on Agentic RL and Mixture of Experts!"
+  text: "Started a summer internship at [AMD](https://www.amd.com/), working on agentic RL and Mixture-of-Experts (MoE)."
 - date: "2025.09"
-  text: "Joined [Rutgers University, New Brunswick](https://www.rutgers.edu/new-brunswick) as a Ph.D. student!"
+  text: "Joined [Rutgers University, New Brunswick](https://www.rutgers.edu/new-brunswick) as a Ph.D. student."

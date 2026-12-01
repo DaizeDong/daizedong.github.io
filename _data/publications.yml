@@ -7,7 +7,7 @@
   venue_full: "arXiv preprint, 2026"
   kind: preprint
   selected: true
-  tags: [Reinforcement Learning, Mixture of Experts]
+  tags: [Reinforcement Learning, Mixture-of-Experts]
   links:
     - { name: Paper, url: "https://arxiv.org/abs/2606.00395" }
 
@@ -16,7 +16,7 @@
   venue: "IEEE TMM 2026"
   venue_full: "IEEE Transactions on Multimedia (**IEEE TMM**), 2026"
   kind: publication
-  tags: [Mixture of Experts, Efficient Training]
+  tags: [Mixture-of-Experts, Efficient Training]
   links:
     - { name: Paper, url: "https://arxiv.org/abs/2603.27965" }
 
@@ -26,7 +26,7 @@
   venue_full: "Transactions on Machine Learning Research (**TMLR**)"
   kind: publication
   selected: true
-  tags: [Mixture of Experts, Model Compression]
+  tags: [Mixture-of-Experts, Model Compression]
   links:
     - { name: Paper, url: "https://arxiv.org/abs/2406.02500" }
 
@@ -46,7 +46,7 @@
   venue_full: "Annual Conference of the North American Chapter of the Association for Computational Linguistics (**NAACL 2025**)"
   kind: publication
   selected: true
-  tags: [Mixture of Experts, Instruction Tuning]
+  tags: [Mixture-of-Experts, Instruction Tuning]
   links:
     - { name: Paper, url: "https://arxiv.org/abs/2406.11256" }
 
