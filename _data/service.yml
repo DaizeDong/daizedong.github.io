@@ -1,0 +1,5 @@
+# Service groups. The home page shows the Service section only when a group
+# has items.
+- group: "Conference Reviewer"
+  items:
+    - "Annual Meeting of the Association for Computational Linguistics (ACL), 2024, 2025"

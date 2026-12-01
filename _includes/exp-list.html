@@ -1,5 +1,8 @@
 <ul class="entries">
 {%- for e in site.data.experiences -%}
-<li class="entry"><strong>{{ e.org }}</strong>, {{ e.role }}, <em>{{ e.dates }}</em><br><span class="entry__note">{{ e.topics }}</span></li>
+<li class="entry reveal">
+  <div class="entry__head"><span><strong class="entry__org">{{ e.org }}</strong>, {{ e.role }}</span> <span class="entry__dates">{{ e.dates }}</span></div>
+  <div class="entry__note">{{ e.topics }}</div>
+</li>
 {%- endfor -%}
 </ul>

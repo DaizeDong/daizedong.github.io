@@ -6,6 +6,11 @@
 
 {%- capture nav_items -%}
 {%- for link in site.data.navigation.main -%}
+  {%- if link.needs == "service" -%}
+    {%- assign has_service = false -%}
+    {%- for g in site.data.service -%}{%- if g.items.size > 0 -%}{%- assign has_service = true -%}{%- endif -%}{%- endfor -%}
+    {%- unless has_service -%}{%- continue -%}{%- endunless -%}
+  {%- endif -%}
   {%- assign current = false -%}
   {%- if link.url == "/" and page.url == "/" -%}{%- assign current = true -%}{%- endif -%}
   {%- if link.match and page.url contains link.match -%}{%- assign current = true -%}{%- endif -%}
@@ -26,9 +31,19 @@
 {%- endfor -%}
 {%- endcapture -%}
 
-<button class="drawer-toggle" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Open menu">
-  <span class="drawer-toggle__bar" aria-hidden="true"></span>
+{%- capture theme_button -%}
+<button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch theme">
+  <svg class="theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+  <svg class="theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a8.4 8.4 0 1 0 10.8 10.8z"/></svg>
 </button>
+{%- endcapture -%}
+
+<div class="mobile-bar">
+  <button class="drawer-toggle" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Open menu">
+    <span class="drawer-toggle__bar" aria-hidden="true"></span>
+  </button>
+  {{ theme_button }}
+</div>
 <nav id="drawer" class="drawer" aria-label="Mobile">
   <ul>{{ nav_items }}</ul>
 </nav>
@@ -36,20 +51,21 @@
 <header class="hero" style="--hero-bg: url('{{ base_path }}/images/hero/hero-bg.jpg')">
   <div class="hero__inner">
     <div class="hero__id">
-      <img class="hero__avatar" src="{{ author.avatar | prepend: '/images/' | prepend: base_path }}" alt="Portrait of {{ author.name }}" width="165" height="165">
+      <img class="hero__avatar" src="{{ author.avatar | prepend: '/images/' | prepend: base_path }}" alt="Portrait of {{ author.name }}" width="140" height="140">
       <div class="hero__text">
-        {% if page.url == "/" %}<h1 class="hero__name">{{ author.name }}</h1>{% else %}<p class="hero__name"><a href="{{ base_path }}/">{{ author.name }}</a></p>{% endif %}
+        {%- capture hero_name -%}{{ author.name }}{% if author.name_zh %} <span class="hero__zh" lang="zh-Hans">({{ author.name_zh }})</span>{% endif %}{%- endcapture -%}
+        {% if page.url == "/" %}<h1 class="hero__name">{{ hero_name }}</h1>{% else %}<p class="hero__name"><a href="{{ base_path }}/">{{ hero_name }}</a></p>{% endif %}
         {% for line in profile.hero_lines %}<p class="hero__line">{{ line }}</p>{% endfor %}
         <p class="hero__links">
           {%- if author.email -%}<a href="mailto:{{ author.email }}">Email</a>{%- endif -%}
-          {%- if author.googlescholar -%}<span aria-hidden="true"> | </span><a href="{{ author.googlescholar }}">Google Scholar</a>{%- endif -%}
-          {%- if author.github -%}<span aria-hidden="true"> | </span><a href="https://github.com/{{ author.github }}">GitHub</a>{%- endif -%}
-          {%- if cv_url != "" -%}<span aria-hidden="true"> | </span><a href="{{ base_path }}{{ cv_url }}">CV</a>{%- endif -%}
+          {%- if author.googlescholar -%}<span class="hero__sep" aria-hidden="true">|</span><a href="{{ author.googlescholar }}">Google Scholar</a>{%- endif -%}
+          {%- if author.github -%}<span class="hero__sep" aria-hidden="true">|</span><a href="https://github.com/{{ author.github }}">GitHub</a>{%- endif -%}
+          {%- if cv_url != "" -%}<span class="hero__sep" aria-hidden="true">|</span><a href="{{ base_path }}{{ cv_url }}">CV</a>{%- endif -%}
         </p>
       </div>
     </div>
     <nav class="nav" aria-label="Main">
-      <ul class="nav__list">{{ nav_items }}</ul>
+      <ul class="nav__list">{{ nav_items }}<li class="nav__item nav__item--theme">{{ theme_button }}</li></ul>
     </nav>
   </div>
 </header>

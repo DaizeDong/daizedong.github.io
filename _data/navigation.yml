@@ -1,6 +1,7 @@
 # Header navigation, in display order. A link may carry `children` to become a
 # dropdown. "#section" links point at sections of the home page; `match` marks
-# the item as current on pages whose URL starts with it.
+# the item as current on pages whose URL starts with it; `needs: service` hides
+# the item while _data/service.yml is empty.
 main:
   - title: "Home"
     url: /
@@ -30,6 +31,10 @@ main:
   - title: "Teaching"
     match: /teaching/
     url: /#teaching
+
+  - title: "Service"
+    url: /#service
+    needs: service
 
   - title: "CV"
     url: /files/cv/Official__Daize_Dong_s_Curriculum_Vitae_20261126_full.pdf

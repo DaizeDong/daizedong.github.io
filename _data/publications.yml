@@ -1,8 +1,10 @@
 # Single source for the home page (selected: true) and /publications/.
 # "*" in authors marks equal contribution. kind: preprint | publication.
+# venue_full is the citation line (Markdown); venue is the short form.
 - title: "PR2: Predictive Routing Replay for MoE-Based LLM Reinforcement Learning"
   authors: "Daize Dong, Junlin Chen, Haolong Jia, Jiawei Wu, Huanwei Di, Jiang Liu, Jialian Wu, Zhengzhong Liu, Zicheng Liu, Emad Barsoum, Dimitris N. Metaxas, Hongyi Wang"
   venue: "arXiv 2026"
+  venue_full: "arXiv preprint, 2026"
   kind: preprint
   selected: true
   tags: [Reinforcement Learning, Mixture of Experts]
@@ -12,6 +14,7 @@
 - title: "ExFusion: Efficient Transformer Training via Multi-Experts Fusion"
   authors: "Jiacheng Ruan, Daize Dong, Xiaoye Qu, Tong Zhu, Ting Liu, Yuzhuo Fu, Yu Cheng, Suncheng Xiang"
   venue: "IEEE TMM 2026"
+  venue_full: "IEEE Transactions on Multimedia (**IEEE TMM**), 2026"
   kind: publication
   tags: [Mixture of Experts, Efficient Training]
   links:
@@ -20,6 +23,7 @@
 - title: "Towards Efficient Mixture of Experts: A Holistic Study of Compression Techniques"
   authors: "Shwai He*, Daize Dong*, Liang Ding, Ang Li"
   venue: "TMLR"
+  venue_full: "Transactions on Machine Learning Research (**TMLR**)"
   kind: publication
   selected: true
   tags: [Mixture of Experts, Model Compression]
@@ -29,6 +33,7 @@
 - title: "DLO: Dynamic Layer Operation for Efficient Vertical Scaling of LLMs"
   authors: "Zhen Tan*, Daize Dong*, Xinyu Zhao, Jie Peng, Yu Cheng, Tianlong Chen"
   venue: "ICLR 2025 SCOPE Workshop"
+  venue_full: "First Workshop on Scalable Optimization for Efficient and Adaptive Foundation Models (**ICLR 2025 Workshop**)"
   kind: publication
   selected: true
   tags: [Efficient Architectures]
@@ -38,6 +43,7 @@
 - title: "Dynamic Data Mixing Maximizes Instruction Tuning for Mixture-of-Experts"
   authors: "Tong Zhu, Daize Dong, Xiaoye Qu, Jiacheng Ruan, Wenliang Chen, Yu Cheng"
   venue: "NAACL 2025"
+  venue_full: "Annual Conference of the North American Chapter of the Association for Computational Linguistics (**NAACL 2025**)"
   kind: publication
   selected: true
   tags: [Mixture of Experts, Instruction Tuning]
@@ -47,6 +53,7 @@
 - title: "A Graph is Worth K Words: Euclideanizing Graph using Pure Transformer"
   authors: "Zhangyang Gao*, Daize Dong*, Cheng Tan, Jun Xia, Bozhen Hu, Stan Z. Li"
   venue: "ICML 2024"
+  venue_full: "The 41st International Conference on Machine Learning (**ICML 2024**)"
   kind: publication
   selected: true
   tags: [Graph Learning]
@@ -56,6 +63,7 @@
 - title: "iDAT: inverse Distillation Adapter-Tuning"
   authors: "Jiacheng Ruan, Jingsheng Gao, Mingye Xie, Daize Dong, Suncheng Xiang, Ting Liu, Yuzhuo Fu"
   venue: "ICME 2024 (Oral)"
+  venue_full: "IEEE International Conference on Multimedia and Expo (**ICME 2024**), Oral"
   kind: publication
   tags: [Parameter-Efficient Tuning]
   links:
@@ -64,6 +72,7 @@
 - title: "PAD-Net: An Efficient Framework for Dynamic Networks"
   authors: "Shwai He, Liang Ding, Daize Dong, Boan Liu, Fuqiang Yu, Dacheng Tao"
   venue: "ACL 2023"
+  venue_full: "The 61st Annual Meeting of the Association for Computational Linguistics (**ACL 2023**)"
   kind: publication
   tags: [Efficient Architectures]
   links:
@@ -72,6 +81,7 @@
 - title: "SD-Conv: Towards the Parameter-Efficiency of Dynamic Convolution"
   authors: "Shwai He, Chenbo Jiang, Daize Dong, Liang Ding"
   venue: "WACV 2023"
+  venue_full: "IEEE/CVF Winter Conference on Applications of Computer Vision (**WACV 2023**)"
   kind: publication
   tags: [Parameter-Efficient Tuning]
   links:
@@ -80,6 +90,7 @@
 - title: "SparseAdapter: An Easy Approach for Improving the Parameter-Efficiency of Adapters"
   authors: "Shwai He, Liang Ding, Daize Dong, Miao Zhang, Dacheng Tao"
   venue: "EMNLP 2022"
+  venue_full: "Findings of the Conference on Empirical Methods in Natural Language Processing (**EMNLP 2022**)"
   kind: publication
   tags: [Parameter-Efficient Tuning]
   links:

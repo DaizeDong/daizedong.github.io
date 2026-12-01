@@ -9,11 +9,23 @@ layout: compress
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+      // Apply the saved or system theme before first paint; mark JS and motion support.
+      (function () {
+        var d = document.documentElement, t = null;
+        try { t = localStorage.getItem('theme'); } catch (e) {}
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        d.setAttribute('data-theme', t);
+        d.classList.add('js');
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('motion', 'intro');
+      })();
+    </script>
     {% include seo.html %}
     <link href="{% if site.atom_feed.path %}{{ site.atom_feed.path }}{% else %}{{ base_path }}/feed.xml{% endif %}" type="application/atom+xml" rel="alternate" title="{{ site.title }} Feed">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap">
+    {% if site.author.name_zh %}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400&text={{ site.author.name_zh | append: '()' | url_encode }}&display=swap">{% endif %}
     <link rel="stylesheet" href="{{ base_path }}/assets/css/fontawesome.css">
     <link rel="stylesheet" href="{{ base_path }}/assets/css/academicons.min.css">
     <link rel="stylesheet" href="{{ base_path }}/assets/css/site.css">
@@ -23,7 +35,7 @@ layout: compress
     <link rel="icon" type="image/png" href="{{ base_path }}/images/favicon-192x192.png" sizes="192x192">
     <link rel="manifest" href="{{ base_path }}/images/manifest.json">
     <link rel="icon" href="{{ base_path }}/images/favicon.ico">
-    <meta name="theme-color" content="#2b3138">
+    <meta name="theme-color" content="#11161b">
     {% include analytics.html %}
   </head>
 

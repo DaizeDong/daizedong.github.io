@@ -16,10 +16,3 @@ redirect_from:
 2. Efficient Architectures: Mixture of Experts, Sparse Activation Models.
 3. Model Compression: Pruning, Quantization.
 4. High-Performance Computation: System Optimization, Efficient Kernels.
-
-### News
-
-- [2026.05] Our new preprint [PR2: Predictive Routing Replay for MoE-Based LLM Reinforcement Learning](https://arxiv.org/abs/2606.00395) is on arXiv!
-- [2026.05] Started a summer internship at [AMD](https://www.amd.com/), working on Agentic RL and Mixture of Experts!
-- [2025.09] Joined [Rutgers University, New Brunswick](https://www.rutgers.edu/new-brunswick) as a Ph.D. student!
-{: .news}

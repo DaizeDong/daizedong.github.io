@@ -1,6 +1,6 @@
 {%- comment -%}
-Renders _data/publications.yml in "[n] authors, title, venue. [links]" form with
-colored topic tags. Pass selected=true for the home page, or kind="preprint" /
+Renders _data/publications.yml as "[n] authors, title, venue. [links]" with topic
+tags. Pass selected=true for the home page, or kind="preprint" /
 kind="publication" for one group of /publications/.
 {%- endcomment -%}
 {%- assign n = 0 -%}
@@ -9,9 +9,17 @@ kind="publication" for one group of /publications/.
 {%- if include.selected and p.selected != true -%}{%- continue -%}{%- endif -%}
 {%- if include.kind and p.kind != include.kind -%}{%- continue -%}{%- endif -%}
 {%- assign n = n | plus: 1 -%}
-<li class="pub"><span class="pub__num" aria-hidden="true">[{{ n }}]</span> {{ p.authors | replace: "Daize Dong", "<strong>Daize Dong</strong>" }}, <strong class="pub__title">{{ p.title }}</strong>, <em>{{ p.venue }}</em>.
-{%- for l in p.links %} [<a class="pub__link" href="{{ l.url }}">{{ l.name }}<span class="sr-only">: {{ p.title }}</span></a>]{% endfor %}
-{%- if p.tags %}<br><span class="pub__tags">{% for t in p.tags %}<span class="tag tag--{{ site.data.pub_tags[t] | default: 'blue' }}">[{{ t }}]</span> {% endfor %}</span>{% endif -%}
+{%- capture venue -%}{% if p.venue_full %}{{ p.venue_full | markdownify | remove: '<p>' | remove: '</p>' | strip }}{% else %}{{ p.venue }}{% endif %}{%- endcapture -%}
+<li class="pub reveal">
+  <span class="pub__num" aria-hidden="true">[{{ n }}]</span>
+  <div class="pub__body">
+    <span class="pub__authors">{{ p.authors | replace: "Daize Dong", '<strong class="pub__me">Daize Dong</strong>' }}</span><span class="pub__sep">, </span>
+    <span class="pub__title">{{ p.title }}</span><span class="pub__sep">, </span>
+    <span class="pub__venue">{{ venue }}.{%- for l in p.links %} <a class="pub__link" href="{{ l.url }}">[{{ l.name }}<span class="sr-only">: {{ p.title }}</span>]</a>{% endfor %}</span>
+    {%- if p.tags %}
+    <ul class="tags" aria-label="Topics">{% for t in p.tags %}<li class="tag tag--{{ site.data.pub_tags[t] | default: 'blue' }}">{{ t }}</li>{% endfor %}</ul>
+    {%- endif %}
+  </div>
 </li>
 {%- endfor -%}
 </ol>

@@ -25,6 +25,7 @@ author:
   # Biographic information
   avatar           : "profile.png"
   name             : "Daize Dong"
+  name_zh          : "董岱泽"
   pronouns         : # example: "she/her"
   bio              : "Second-year Ph.D. student"
   location         : "Piscataway, NJ"
@@ -228,15 +229,6 @@ kramdown:
 # These settings control the types of collections used by the template
 collections:
   teaching:
-    output: true
-    permalink: /:collection/:path/
-  publications:
-    output: true
-    permalink: /:collection/:path/
-  portfolio:
-    output: true
-    permalink: /:collection/:path/
-  talks:
     output: true
     permalink: /:collection/:path/
 

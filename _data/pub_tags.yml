@@ -1,9 +1,9 @@
-# Topic tag -> color class used by pub-list.html (see _sass/site/_content.scss).
-Reinforcement Learning: rose
-Mixture of Experts: orange
-Efficient Training: teal
-Model Compression: purple
+# Topic tag -> color family used by pub-list.html (teal, plum, rust, blue).
+Reinforcement Learning: rust
+Mixture of Experts: teal
+Efficient Training: blue
+Model Compression: plum
 Efficient Architectures: blue
-Instruction Tuning: amber
-Graph Learning: green
+Instruction Tuning: plum
+Graph Learning: rust
 Parameter-Efficient Tuning: teal

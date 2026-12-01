@@ -6,49 +6,83 @@ layout: default
 {% assign author = site.author %}
 {% assign cv_url = "" %}
 {% for link in site.data.navigation.main %}{% if link.cv %}{% assign cv_url = link.url %}{% endif %}{% endfor %}
+{% assign has_service = false %}
+{% for g in site.data.service %}{% if g.items.size > 0 %}{% assign has_service = true %}{% endif %}{% endfor %}
 
-<section id="about" class="section section--tint" aria-labelledby="about-title">
+<section id="about" class="section" aria-labelledby="about-title">
   <div class="wrap">
     <h2 id="about-title" class="section__title">About Me</h2>
-    <div class="prose">
+    <div class="prose prose--measure reveal">
       {{ content }}
     </div>
+
+    {% if site.data.news.size > 0 %}
+    <div class="reveal">
+      <h3 class="subhead">News</h3>
+      <ul class="news">
+        {%- for n in site.data.news -%}
+        <li><span class="news__date">[{{ n.date }}]</span> <span class="news__text">{{ n.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span></li>
+        {%- endfor -%}
+      </ul>
+    </div>
+    {% endif %}
+
+    {% if site.data.honors.size > 0 %}
+    <div class="reveal">
+      <h3 class="subhead">Honors &amp; Awards</h3>
+      <ul class="plain-list">
+        {%- for h in site.data.honors -%}
+        <li>{{ h.name }}{% if h.year %}, {{ h.year }}{% endif %}</li>
+        {%- endfor -%}
+      </ul>
+    </div>
+    {% endif %}
   </div>
 </section>
 
 <section id="publications" class="section" aria-labelledby="publications-title">
   <div class="wrap">
     <h2 id="publications-title" class="section__title">Selected Publications</h2>
-    <div class="prose">
-      <p>Please see the <a href="{{ base_path }}/publications/">full publication list</a> or my <a href="{{ author.googlescholar }}">Google Scholar</a> profile.<br>* denotes equal contribution.</p>
-      {% include pub-list.html selected=true %}
-    </div>
+    <p class="section__intro reveal">Please see the <a href="{{ base_path }}/publications/">full publication list</a> or my <a href="{{ author.googlescholar }}">Google Scholar</a> profile. * denotes equal contribution.</p>
+    {% include pub-list.html selected=true %}
   </div>
 </section>
 
 <section id="experience" class="section" aria-labelledby="experience-title">
   <div class="wrap">
     <h2 id="experience-title" class="section__title">Experience</h2>
-    <div class="prose">
-      {% include exp-list.html %}
-    </div>
+    {% include exp-list.html %}
   </div>
 </section>
 
-<section id="teaching" class="section" aria-labelledby="teaching-title">
+<section id="teaching" class="section section--compact" aria-labelledby="teaching-title">
   <div class="wrap">
     <h2 id="teaching-title" class="section__title">Teaching</h2>
-    <div class="prose">
-      {% include teaching-list.html %}
-    </div>
+    <div class="reveal">{% include teaching-list.html %}</div>
   </div>
 </section>
 
-<section id="contact" class="section section--tint" aria-labelledby="contact-title">
+{% if has_service %}
+<section id="service" class="section section--compact" aria-labelledby="service-title">
+  <div class="wrap">
+    <h2 id="service-title" class="section__title">Service</h2>
+    {% for g in site.data.service %}{% if g.items.size > 0 %}
+    <div class="reveal">
+      <h3 class="subhead">{{ g.group }}</h3>
+      <ul class="plain-list">
+        {%- for item in g.items -%}<li>{{ item }}</li>{%- endfor -%}
+      </ul>
+    </div>
+    {% endif %}{% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section id="contact" class="section" aria-labelledby="contact-title">
   <div class="wrap">
     <h2 id="contact-title" class="section__title">Contact</h2>
-    <p class="contact__line">{{ site.data.profile.contact_line }}</p>
-    <ul class="contact">
+    <p class="contact__line reveal">{{ site.data.profile.contact_line }}</p>
+    <ul class="contact reveal">
       {% if author.email %}<li><a href="mailto:{{ author.email }}"><span class="contact__icon" aria-hidden="true"><i class="fas fa-envelope"></i></span><span class="contact__label">{{ author.email }}</span></a></li>{% endif %}
       {% if author.googlescholar %}<li><a href="{{ author.googlescholar }}"><span class="contact__icon" aria-hidden="true"><i class="ai ai-google-scholar"></i></span><span class="contact__label">Google Scholar</span></a></li>{% endif %}
       {% if author.github %}<li><a href="https://github.com/{{ author.github }}"><span class="contact__icon" aria-hidden="true"><i class="fab fa-github"></i></span><span class="contact__label">GitHub</span></a></li>{% endif %}
