@@ -1,5 +1,6 @@
 (function () {
   var root = document.documentElement;
+  var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   window.setTimeout(function () { root.classList.remove('intro'); }, 1800);
 
   /* Theme toggle: explicit choice is saved; otherwise the system setting wins. */
@@ -7,6 +8,8 @@
   var chosenTheme = null;
   try { chosenTheme = localStorage.getItem('theme'); } catch (e) {}
   function currentTheme() { return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; }
+  var desiredTheme = currentTheme();
+  var themeTransition = null;
   function labelToggles() {
     var next = currentTheme() === 'dark' ? 'Light' : 'Dark';
     toggles.forEach(function (b) {
@@ -15,17 +18,28 @@
     });
   }
   function setTheme(t, save) {
-    root.classList.add('theme-switching');
-    root.setAttribute('data-theme', t);
+    desiredTheme = t;
     if (save) {
       chosenTheme = t;
       try { localStorage.setItem('theme', t); } catch (e) {}
     }
-    labelToggles();
-    window.setTimeout(function () { root.classList.remove('theme-switching'); }, 400);
+    function applyTheme() {
+      root.setAttribute('data-theme', desiredTheme);
+      labelToggles();
+    }
+    if (themeTransition) {
+      themeTransition.skipTransition();
+      applyTheme();
+    } else if (document.startViewTransition && !motion.matches) {
+      var transition = document.startViewTransition(applyTheme);
+      themeTransition = transition;
+      /* Skipping a snapshot rejects ready, but still runs the update callback. */
+      transition.ready.catch(function () {});
+      transition.finished.finally(function () { themeTransition = null; });
+    } else applyTheme();
   }
   toggles.forEach(function (b) {
-    b.addEventListener('click', function () { setTheme(currentTheme() === 'dark' ? 'light' : 'dark', true); });
+    b.addEventListener('click', function () { setTheme(desiredTheme === 'dark' ? 'light' : 'dark', true); });
   });
   labelToggles();
   var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
@@ -39,17 +53,19 @@
   var btn = document.querySelector('.drawer-toggle');
   var drawer = document.getElementById('drawer');
   if (btn && drawer) {
+    var phone = window.matchMedia('(max-width: 767px)');
+    drawer.inert = true;
     var setOpen = function (open) {
+      var returnFocus = !open && drawer.contains(document.activeElement);
       root.classList.toggle('drawer-open', open);
       btn.setAttribute('aria-expanded', String(open));
       btn.setAttribute('aria-label', open ? 'Close Menu' : 'Open Menu');
+      drawer.inert = !open;
       if (open) {
-        window.setTimeout(function () {
-          var first = drawer.querySelector('a');
-          if (first && root.classList.contains('drawer-open')) first.focus({ preventScroll: true });
-        }, 50);
-      } else if (drawer.contains(document.activeElement)) {
-        var returnTo = window.innerWidth <= 767 ? btn : document.querySelector('.nav a');
+        var first = drawer.querySelector('a');
+        if (first) first.focus({ preventScroll: true });
+      } else if (returnFocus) {
+        var returnTo = phone.matches ? btn : document.querySelector('.nav a');
         if (returnTo) returnTo.focus({ preventScroll: true });
       }
     };
@@ -66,8 +82,8 @@
         if (!drawer.contains(document.activeElement) && document.activeElement !== btn) setOpen(false);
       }, 0);
     });
-    window.addEventListener('resize', function () {
-      if (window.innerWidth > 767 && root.classList.contains('drawer-open')) setOpen(false);
+    phone.addEventListener('change', function (e) {
+      if (!e.matches && root.classList.contains('drawer-open')) setOpen(false);
     });
   }
 
@@ -88,14 +104,32 @@
     item.addEventListener('focusout', function (e) { if (!item.contains(e.relatedTarget)) item.classList.remove('is-closed'); });
   });
 
-  /* Reveal interactive controls only once their handlers are installed. */
+  /* Also enable controls when this script is used without the pre-paint script. */
   root.classList.add('js');
+
+  motion.addEventListener('change', function () {
+    root.classList.toggle('motion', !motion.matches);
+    root.classList.remove('intro');
+    if (motion.matches) {
+      if (themeTransition) themeTransition.skipTransition();
+      showAll();
+    }
+  });
+
+  function showAll() {
+    if (!targets) return;
+    io.disconnect();
+    targets.forEach(function (el) { el.classList.remove('is-pending'); });
+  }
 
   /* Scroll reveal. Only elements that start below the first screen are hidden,
      so everything visible on load stays fully opaque. */
   if (!root.classList.contains('motion') || !('IntersectionObserver' in window)) return;
   var targets = Array.prototype.slice.call(document.querySelectorAll('.reveal, .section__title'));
   var fold = window.innerHeight;
+  /* Read positions together, before changing any styles. */
+  targets = targets.filter(function (el) { return el.getBoundingClientRect().top >= fold; });
+  var remaining = targets.length;
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (en) {
       if (!en.isIntersecting) return;
@@ -103,11 +137,11 @@
       el.classList.remove('is-pending');
       el.classList.add('is-shown');
       io.unobserve(el);
+      if (!--remaining) io.disconnect();
     });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  }, { threshold: 0 });
   var lastParent = null, step = 0;
   targets.forEach(function (el) {
-    if (el.getBoundingClientRect().top < fold) return;
     var parent = el.closest('.section');
     step = parent === lastParent ? step + 1 : 0;
     lastParent = parent;
@@ -115,7 +149,5 @@
     el.classList.add('is-pending');
     io.observe(el);
   });
-  window.addEventListener('beforeprint', function () {
-    targets.forEach(function (el) { el.classList.remove('is-pending'); el.classList.add('is-shown'); });
-  });
+  window.addEventListener('beforeprint', showAll);
 })();

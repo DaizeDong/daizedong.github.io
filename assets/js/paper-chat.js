@@ -17,15 +17,17 @@
   var send = dialog.querySelector('.chat__send');
   var modeButtons = dialog.querySelectorAll('.chat__mode');
 
-  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   var statusUrl = endpoint.replace(/\/chat$/, '/status');
   var offlineNote = dialog.querySelector('.chat__offline');
-  var online = true;
   var paper = null;          // current paper id
   var mode = 'assistant';
   var sessions = {};         // "paper|mode" -> [{role, content}]
   var controller = null;     // AbortController of the running request
   var opener = null;
+  var view = 0;
+  var closeTimer = 0;
+  var pinned = true;
 
   function key() { return paper + '|' + mode; }
   function history() { return sessions[key()] || (sessions[key()] = []); }
@@ -70,12 +72,45 @@
     return body;
   }
 
-  function scrollDown() { log.scrollTop = log.scrollHeight; }
-
-  /* Follow a growing answer, but once it is taller than the view keep its first line in sight. */
+  function scrollDown() { pinned = true; log.scrollTop = log.scrollHeight; }
   function follow(msg) {
-    var top = msg.offsetTop - 12;
-    log.scrollTop = msg.offsetHeight > log.clientHeight - 24 ? top : log.scrollHeight;
+    if (!pinned) return;
+    var bottom = log.scrollHeight - log.clientHeight;
+    if (!msg) { log.scrollTop = bottom; return; }
+    var start = msg.getBoundingClientRect().top - log.getBoundingClientRect().top + log.scrollTop - 12;
+    log.scrollTop = Math.min(bottom, Math.max(0, start));
+  }
+  log.addEventListener('scroll', function () {
+    pinned = log.scrollHeight - log.scrollTop - log.clientHeight < 48;
+  }, { passive: true });
+
+  /* Completed lines keep their DOM. Only the unfinished line is parsed again. */
+  function streamRenderer(body) {
+    body.textContent = '';
+    var scratch = document.createElement('div');
+    var pending = '', list = null, active = null;
+    function line(text, complete) {
+      if (active) active.remove();
+      scratch.innerHTML = render(text);
+      active = scratch.firstElementChild;
+      if (active) {
+        if (list && active.tagName === list.tagName) {
+          active = active.firstElementChild;
+          list.appendChild(active);
+        } else body.appendChild(active);
+      }
+      if (complete) {
+        if (!active || active.tagName === 'P') list = null;
+        else if (active.tagName !== 'LI') list = active;
+        active = null;
+      }
+    }
+    return function (text) {
+      var lines = (pending + text).split('\n');
+      pending = lines.pop();
+      lines.forEach(function (text) { line(text, true); });
+      line(pending, false);
+    };
   }
 
   function redraw() {
@@ -107,7 +142,8 @@
 
   async function ask(text) {
     text = text.trim();
-    if (!text || controller) return;
+    if (!text || controller || !dialog.open || dialog.classList.contains('is-closing')) return;
+    var requestView = view;
     var msgs = history();
     msgs.push({ role: 'user', content: text });
     empty.hidden = true;
@@ -124,25 +160,34 @@
     log.appendChild(wrap);
     scrollDown();
 
-    controller = new AbortController();
+    var request = new AbortController();
+    controller = request;
     setBusy(true);
-    var answer = '', shown = 0, failed = null, frame = 0, settle = null;
-    // Reveal the answer progressively (about 1.5s whatever its length) so it reads like typing.
+    var answer = '', shown = 0, failed = null, timer = 0, settle = null, append = null;
+    /* Batch updates at 20 Hz, independent of the display's refresh rate. */
     var paint = function () {
-      frame = 0;
-      if (reduceMotion) shown = answer.length;
-      else shown = Math.min(answer.length, shown + Math.max(3, Math.ceil(answer.length / 90)));
-      body.innerHTML = render(answer.slice(0, shown)) || '';
-      follow(wrap);
-      if (shown < answer.length) frame = window.requestAnimationFrame(paint);
+      timer = 0;
+      if (request.signal.aborted || requestView !== view) return;
+      var next = motion.matches ? answer.length : Math.min(answer.length, shown + Math.max(12, Math.ceil(answer.length / 30)));
+      if (next > shown) {
+        if (!append) append = streamRenderer(body);
+        append(answer.slice(shown, next));
+        shown = next;
+        follow(wrap);
+      }
+      if (shown < answer.length) timer = window.setTimeout(paint, 50);
       else if (settle) settle();
     };
+    request.signal.addEventListener('abort', function () {
+      window.clearTimeout(timer);
+      if (settle) settle();
+    }, { once: true });
     try {
       var res = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ paper: paper, mode: mode, messages: msgs.slice(-12) }),
-        signal: controller.signal
+        signal: request.signal
       });
       if (!res.ok || !res.body) {
         var info = {};
@@ -164,26 +209,31 @@
           var data;
           try { data = JSON.parse(ev.slice(6)); } catch (e) { return; }
           if (data.type === 'text') {
-            if (!answer) { wrap.classList.remove('is-pending'); wrap.classList.add('is-streaming'); }
+            if (!answer) wrap.classList.remove('is-pending');
             answer += data.text;
-            if (!frame) frame = window.requestAnimationFrame(paint);
+            if (!timer && !request.signal.aborted) timer = window.setTimeout(paint, 50);
           } else if (data.type === 'error') {
             failed = data.message;
           }
         });
       }
-      if (answer && shown < answer.length) await new Promise(function (r) { settle = r; });
+      if (answer && shown < answer.length && !request.signal.aborted) await new Promise(function (r) { settle = r; });
     } catch (err) {
       if (err.name !== 'AbortError') failed = err.message || 'Network error. Please try again.';
     }
-    if (frame) window.cancelAnimationFrame(frame);
-    wrap.classList.remove('is-pending', 'is-streaming');
+    window.clearTimeout(timer);
+    if (answer) msgs.push({ role: 'assistant', content: answer });
+    else msgs.pop();
+    controller = null;
+    if (requestView !== view) {
+      if (dialog.open && !dialog.classList.contains('is-closing')) redraw();
+      setBusy(false);
+      return;
+    }
+    wrap.classList.remove('is-pending');
     if (answer) {
       body.innerHTML = render(answer);
-      follow(wrap);
-      msgs.push({ role: 'assistant', content: answer });
     } else {
-      msgs.pop();          // drop the unanswered question so the history stays valid
       wrap.classList.add('chat__msg--error');
       body.textContent = failed || 'Stopped.';
       if (failed) input.value = text;
@@ -194,14 +244,12 @@
       note.textContent = failed;
       body.appendChild(note);
     }
-    controller = null;
+    follow(answer ? wrap : null);
     setBusy(false);
-    if (!answer) scrollDown();
-    input.focus({ preventScroll: true });
+    if (dialog.open && !dialog.classList.contains('is-closing') && document.activeElement === send) input.focus({ preventScroll: true });
   }
 
   function setOnline(on) {
-    online = on;
     offlineNote.hidden = on;
     input.disabled = !on;
     send.disabled = !on;
@@ -216,6 +264,10 @@
   }
 
   function open(btn) {
+    view++;
+    window.clearTimeout(closeTimer);
+    dialog.classList.remove('is-closing');
+    dialog.querySelector('.chat__panel').inert = false;
     checkStatus();
     opener = btn;
     paper = btn.getAttribute('data-paper');
@@ -223,19 +275,40 @@
     redraw();
     dialog.showModal();
     document.documentElement.classList.add('chat-open');
-    window.setTimeout(function () { input.focus(); }, 60);
+    scrollDown();
+    input.focus({ preventScroll: true });
+  }
+
+  function finishClose() {
+    window.clearTimeout(closeTimer);
+    dialog.close();
+    dialog.classList.remove('is-closing');
   }
 
   function close() {
+    if (!dialog.open || dialog.classList.contains('is-closing')) return;
+    view++;
     if (controller) controller.abort();
-    dialog.close();
+    if (motion.matches) { finishClose(); return; }
+    dialog.classList.add('is-closing');
+    dialog.querySelector('.chat__panel').inert = true;
+    /* Keep the dialog in the top layer until its exit finishes. */
+    closeTimer = window.setTimeout(finishClose, 280);
   }
 
   buttons.forEach(function (b) { b.addEventListener('click', function () { open(b); }); });
 
   dialog.addEventListener('close', function () {
+    if (controller) controller.abort();
     document.documentElement.classList.remove('chat-open');
-    if (opener) opener.focus();
+    if (opener) opener.focus({ preventScroll: true });
+  });
+  dialog.addEventListener('cancel', function (e) { e.preventDefault(); close(); });
+  dialog.addEventListener('animationend', function (e) {
+    if (e.target === dialog && e.animationName === 'chat-out') finishClose();
+  });
+  motion.addEventListener('change', function () {
+    if (motion.matches && dialog.classList.contains('is-closing')) finishClose();
   });
   dialog.addEventListener('click', function (e) {
     if (e.target === dialog) close();               // click on the backdrop
