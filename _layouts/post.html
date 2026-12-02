@@ -1,0 +1,95 @@
+---
+layout: default
+---
+{% include base_path %}
+{%- comment -%}
+Blog post. Front matter: title, date, and optionally subtitle, authors (list of names),
+affiliation, tags (list), math (true loads KaTeX), toc (false hides the contents list),
+citation (false hides the BibTeX block), image (social card, path under /).
+{%- endcomment -%}
+{%- assign words = content | strip_html | number_of_words -%}
+{%- assign minutes = words | divided_by: 220 | plus: 1 -%}
+{%- assign authors = page.authors | default: site.author.name -%}
+{%- comment -%} kramdown marks footnotes with roles that are deprecated or not allowed on sup. {%- endcomment -%}
+{%- assign body = content | replace: ' role="doc-noteref"', '' | replace: ' role="doc-endnotes"', '' | replace: ' role="doc-endnote"', '' -%}
+{%- assign toc_count = 0 -%}
+{%- capture toc_items -%}
+{%- unless page.toc == false -%}
+{%- assign chunks = body | split: '<h' -%}
+{%- for chunk in chunks offset: 1 -%}
+  {%- assign level = chunk | slice: 0 -%}
+  {%- unless level == '2' or level == '3' -%}{%- continue -%}{%- endunless -%}
+  {%- unless chunk contains ' id="' -%}{%- continue -%}{%- endunless -%}
+  {%- assign head_html = chunk | split: '</h' | first -%}
+  {%- assign hid = head_html | split: 'id="' | last | split: '"' | first -%}
+  {%- assign open_tag = head_html | split: '>' | first | append: '>' -%}
+  {%- assign label = head_html | remove_first: open_tag | strip_html | strip -%}
+  {%- assign toc_count = toc_count | plus: 1 -%}
+  <li class="toc__item toc__item--h{{ level }}"><a href="#{{ hid }}">{{ label }}</a></li>
+{%- endfor -%}
+{%- endunless -%}
+{%- endcapture -%}
+
+<div class="read-progress" aria-hidden="true"></div>
+
+<article class="post{% if toc_count >= 3 %} has-toc{% endif %}" itemscope itemtype="https://schema.org/BlogPosting">
+  <header class="post__head">
+    <p class="post__meta">
+      <a href="{{ base_path }}/blog/">Blog</a>
+      <span aria-hidden="true">/</span>
+      <time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: "%B %-d, %Y" }}</time>
+      <span aria-hidden="true">/</span>
+      <span>{{ minutes }} min read</span>
+    </p>
+    <h1 class="post__title" itemprop="headline">{{ page.title }}</h1>
+    {% if page.subtitle %}<p class="post__subtitle">{{ page.subtitle }}</p>{% endif %}
+    <p class="post__byline">
+      <span itemprop="author">{% if authors.first %}{{ authors | join: ", " }}{% else %}{{ authors }}{% endif %}</span>{% if page.affiliation %}<span class="post__affil">{{ page.affiliation }}</span>{% endif %}
+    </p>
+    {% if page.tags.size > 0 %}<ul class="tags post__tags" aria-label="Topics">{% for t in page.tags %}<li class="tag tag--{{ site.data.pub_tags[t] | default: 'blue' }}">{{ t }}</li>{% endfor %}</ul>{% endif %}
+  </header>
+
+  <div class="post__layout">
+    {% if toc_count >= 3 %}
+    <nav class="toc" aria-label="Contents">
+      <p class="toc__title">Contents</p>
+      <ol class="toc__list">{{ toc_items }}</ol>
+    </nav>
+    {% endif %}
+    <div class="post__body prose" itemprop="articleBody">
+      {{ body }}
+    </div>
+  </div>
+
+  <footer class="post__foot">
+    {% unless page.citation == false %}
+    {%- assign first_author = authors | first | default: authors -%}
+    {%- assign surname = first_author | split: " " | last | downcase -%}
+    {%- assign first_word = page.title | split: " " | first | downcase | remove: ":" | remove: "," -%}
+    <section class="cite" aria-labelledby="cite-title">
+      <h2 id="cite-title" class="cite__title">Cite This Post</h2>
+      <div class="cite__box">
+        <pre class="cite__bib"><code>@misc{ {{- surname }}{{ page.date | date: "%Y" }}{{ first_word }},
+  title  = { {{- page.title -}} },
+  author = { {%- if authors.first -%}{{ authors | join: " and " }}{%- else -%}{{ authors }}{%- endif -%} },
+  year   = { {{- page.date | date: "%Y" -}} },
+  month  = { {{- page.date | date: "%b" -}} },
+  url    = { {{- page.url | absolute_url -}} }
+}</code></pre>
+        <button class="cite__copy" type="button">Copy</button>
+      </div>
+    </section>
+    {% endunless %}
+
+    <nav class="post__nav" aria-label="More Posts">
+      {% if page.previous %}<a class="post__nav-link" href="{{ base_path }}{{ page.previous.url }}" rel="prev"><span class="post__nav-label">Previous</span><span class="post__nav-title">{{ page.previous.title }}</span></a>{% else %}<span></span>{% endif %}
+      {% if page.next %}<a class="post__nav-link post__nav-link--next" href="{{ base_path }}{{ page.next.url }}" rel="next"><span class="post__nav-label">Next</span><span class="post__nav-title">{{ page.next.title }}</span></a>{% endif %}
+    </nav>
+  </footer>
+</article>
+
+{% if page.math %}
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+{% endif %}
+<script src="{{ base_path }}/assets/js/post.js" defer></script>

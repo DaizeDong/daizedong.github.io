@@ -10,6 +10,7 @@
     {%- for g in site.data.service -%}{%- if g.items.size > 0 -%}{%- assign has_service = true -%}{%- endif -%}{%- endfor -%}
     {%- unless has_service -%}{%- continue -%}{%- endunless -%}
   {%- endif -%}
+  {%- if link.needs == "posts" and site.posts.size == 0 -%}{%- continue -%}{%- endif -%}
   {%- assign current = false -%}
   {%- if link.url == "/" and page.url == "/" -%}{%- assign current = true -%}{%- endif -%}
   {%- if link.match and page.url contains link.match -%}{%- assign current = true -%}{%- endif -%}
@@ -47,13 +48,14 @@
   <ul>{{ nav_items }}</ul>
 </nav>
 
-<header class="hero" style="--hero-bg: image-set(url('{{ base_path }}/images/hero/hero-bg.webp') type('image/webp'), url('{{ base_path }}/images/hero/hero-bg.jpg') type('image/jpeg')); --hero-bg-small: image-set(url('{{ base_path }}/images/hero/hero-bg-1000.webp') type('image/webp'), url('{{ base_path }}/images/hero/hero-bg-1000.jpg') type('image/jpeg'));">
+<header class="hero{% if page.layout == 'post' %} hero--compact{% endif %}" style="--hero-bg: image-set(url('{{ base_path }}/images/hero/hero-bg.webp') type('image/webp'), url('{{ base_path }}/images/hero/hero-bg.jpg') type('image/jpeg')); --hero-bg-small: image-set(url('{{ base_path }}/images/hero/hero-bg-1000.webp') type('image/webp'), url('{{ base_path }}/images/hero/hero-bg-1000.jpg') type('image/jpeg'));">
   <div class="hero__bg" aria-hidden="true"></div>
   <div class="hero__inner">
+    {% if page.layout == 'post' %}<p class="hero__brand"><a href="{{ base_path }}/">{{ author.name }}{% if author.name_zh %} <span class="hero__zh" lang="zh-Hans">({{ author.name_zh }})</span>{% endif %}</a></p>{% else %}
     <div class="hero__id">
       <picture>
-        <source srcset="{{ base_path }}/images/profile-280.webp" type="image/webp">
-        <img class="hero__avatar" src="{{ base_path }}/images/profile-280.jpg" alt="Portrait of {{ author.name }}" width="140" height="140" decoding="async">
+        <source srcset="{{ base_path }}/images/profile-140.webp 1x, {{ base_path }}/images/profile-280.webp 2x" type="image/webp">
+        <img class="hero__avatar" src="{{ base_path }}/images/profile-280.jpg" srcset="{{ base_path }}/images/profile-140.jpg 1x, {{ base_path }}/images/profile-280.jpg 2x" alt="Portrait of {{ author.name }}" width="140" height="140" decoding="async">
       </picture>
       <div class="hero__text">
         {%- capture hero_name -%}{{ author.name }}{% if author.name_zh %} <span class="hero__zh" lang="zh-Hans">({{ author.name_zh }})</span>{% endif %}{%- endcapture -%}
@@ -67,6 +69,7 @@
         </ul>
       </div>
     </div>
+    {% endif %}
     <nav class="nav" aria-label="Main">
       <ul class="nav__list">{{ nav_items }}<li class="nav__item nav__item--theme">{{ theme_button }}</li></ul>
     </nav>

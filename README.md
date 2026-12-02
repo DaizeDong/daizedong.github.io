@@ -24,6 +24,23 @@ Most content lives in data files, so updating the site rarely means touching HTM
 
 To publish a new CV, add the PDF under `files/cv/` and point `cv_url` in `_data/profile.yml` at it.
 
+## Blog
+
+Posts live in `_posts/` as `YYYY-MM-DD-slug.md` and appear at `/blog/<year>/<slug>/`. The Blog menu item and page fill in automatically once the first post exists, and posts are included in `feed.xml`.
+
+```yaml
+---
+title: "How Predictable Is MoE Routing?"
+subtitle: "One line under the title."
+authors: ["Daize Dong", "Jiang Liu"]
+affiliation: "AMD"
+tags: [Mixture-of-Experts]
+math: true          # render $$...$$ math with KaTeX
+---
+```
+
+Write math as `$$...$$` (inline or on its own lines). Use `<figure>` with an SVG and a `<figcaption>` for figures; add `{: .wide}` after a figure for full width. A contents list is built from the `##` and `###` headings when there are at least three, and every post ends with a BibTeX block (`citation: false` hides it, `toc: false` hides the contents list). Drafts go in `_drafts/` and only render with `jekyll serve --drafts`.
+
 ## Ask AI
 
 Each paper has an Ask AI button that opens a chat about it, answered from the paper's full text by a Cloudflare Worker and a bridge on the owner's machine. See `worker/README.md` for how it works, its limits and how to deploy it.

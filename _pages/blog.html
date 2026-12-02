@@ -1,0 +1,25 @@
+---
+title: "Blog"
+permalink: /blog/
+---
+
+{% include base_path %}
+
+{% if site.posts.size > 0 %}
+<p class="section__intro">Notes on research. <a href="{{ base_path }}/feed.xml">RSS feed</a>.</p>
+<ol class="post-list">
+  {%- for post in site.posts -%}
+  {%- assign words = post.content | strip_html | number_of_words -%}
+  <li class="post-item reveal">
+    <a class="post-item__link" href="{{ base_path }}{{ post.url }}">
+      <span class="post-item__meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time> / {{ words | divided_by: 220 | plus: 1 }} min read</span>
+      <span class="post-item__title">{{ post.title }}</span>
+      {% if post.subtitle %}<span class="post-item__summary">{{ post.subtitle }}</span>{% endif %}
+    </a>
+    {% if post.tags.size > 0 %}<ul class="tags" aria-label="Topics">{% for t in post.tags %}<li class="tag tag--{{ site.data.pub_tags[t] | default: 'blue' }}">{{ t }}</li>{% endfor %}</ul>{% endif %}
+  </li>
+  {%- endfor -%}
+</ol>
+{% else %}
+<p>No posts yet.</p>
+{% endif %}

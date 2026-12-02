@@ -211,6 +211,7 @@ incremental: false
 # Markdown Processing
 kramdown:
   input: GFM
+  math_engine: mathjax   # emits \( \) and \[ \] that KaTeX renders on posts with math: true
   hard_wrap: false
   auto_ids: true
   footnote_nr: 1
@@ -234,12 +235,8 @@ defaults:
       path: ""
       type: posts
     values:
-      layout: single
-      author_profile: true
-      read_time: true
-      comments: true
-      share: true
-      related: true
+      layout: post
+      permalink: /blog/:year/:title/
   # _pages
   - scope:
       path: ""
