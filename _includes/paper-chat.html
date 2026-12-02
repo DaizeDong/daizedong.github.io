@@ -7,7 +7,7 @@ Worker in worker/ through site.data.profile.chat_endpoint.
   <div class="chat__panel">
     <header class="chat__head">
       <div class="chat__heading">
-        <p class="chat__kicker">{% include icon.html name="sparkle" %}<span>Ask AI About</span></p>
+        <p class="chat__kicker">{% include icon.html name="sparkle" %}<span>Ask AI</span></p>
         <h2 id="chat-title" class="chat__title"></h2>
       </div>
       <div class="chat__tools">
@@ -25,12 +25,12 @@ Worker in worker/ through site.data.profile.chat_endpoint.
       <button type="button" role="radio" class="chat__mode" data-mode="author" aria-checked="false">Talk to the Author</button>
     </div>
 
-    <p class="chat__offline" role="status" hidden>The assistant is offline right now. It answers from the author's own machine, so please try again later.</p>
+    <p class="chat__offline" role="status" hidden>Offline right now. Try again later.</p>
 
     <div class="chat__log" role="log" aria-live="polite" aria-relevant="additions" tabindex="0" aria-label="Conversation">
       <div class="chat__empty">
-        <p class="chat__hint" data-for="assistant">Ask anything about this paper. Answers are generated from the paper's full text.</p>
-        <p class="chat__hint" data-for="author" hidden>Chat with an AI simulation of Daize Dong about this work. It is not the real person.</p>
+        <p class="chat__hint" data-for="assistant">Ask anything about this paper.</p>
+        <p class="chat__hint" data-for="author" hidden>Chat with an AI version of the author.</p>
         <div class="chat__chips" data-for="assistant">
           <button type="button" class="chat__chip">Summarize the paper in three points</button>
           <button type="button" class="chat__chip">What problem does it solve?</button>
@@ -54,7 +54,7 @@ Worker in worker/ through site.data.profile.chat_endpoint.
         <svg class="chat__stop-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5"/></svg>
       </button>
     </form>
-    <p class="chat__note">AI-generated from the paper's text, so it can make mistakes. Check the paper for details.</p>
+    <p class="chat__note">AI-generated answers.</p>
   </div>
 </dialog>
 <script src="{{ base_path }}/assets/js/paper-chat.js" defer></script>
