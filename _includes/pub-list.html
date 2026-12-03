@@ -1,21 +1,34 @@
 {%- comment -%}
-Renders _data/publications.yml as "[n] authors, title, venue. [links]" with topic
-tags. Pass selected=true for the home page, or kind="preprint" /
-kind="publication" for one group of /publications/.
+Renders _data/publications.yml as cards: overview figure (images/papers/<id>.webp when present),
+title, authors, venue badge, links and topic tags. Pass selected=true for the home page, or
+kind="preprint" / kind="publication" for one group of /publications/.
 {%- endcomment -%}
-{%- assign n = 0 -%}
+{% include base_path %}
 <ol class="pubs">
 {%- for p in site.data.publications -%}
 {%- if include.selected and p.selected != true -%}{%- continue -%}{%- endif -%}
 {%- if include.kind and p.kind != include.kind -%}{%- continue -%}{%- endif -%}
-{%- assign n = n | plus: 1 -%}
+{%- assign m = site.data.paper_meta.papers[p.id] -%}
+{%- assign thumb_path = "/images/papers/" | append: p.id | append: ".webp" -%}
+{%- assign thumb = site.static_files | where: "path", thumb_path | first -%}
 {%- capture venue -%}{% if p.venue_full %}{{ p.venue_full | markdownify | remove: '<p>' | remove: '</p>' | strip }}{% else %}{{ p.venue }}{% endif %}{%- endcapture -%}
-<li class="pub reveal">
-  <span class="pub__num" aria-hidden="true">[{{ n }}]</span>
+{%- capture page_url -%}{% if m %}{{ base_path }}/papers/{{ p.id }}/{% endif %}{%- endcapture -%}
+<li class="pub reveal{% if thumb %} pub--thumb{% endif %}">
+  {%- if thumb %}
+  <a class="pub__thumb" href="{% if page_url != '' %}{{ page_url }}{% else %}{{ p.links[0].url }}{% endif %}" tabindex="-1" aria-hidden="true"><img src="{{ base_path }}{{ thumb_path }}" alt="" width="640" height="400" loading="lazy" decoding="async"></a>
+  {%- endif %}
   <div class="pub__body">
-    {% if p.id and site.data.paper_meta.papers[p.id] %}<a class="pub__title" href="{{ base_path }}/papers/{{ p.id }}/">{{ p.title }}</a>{% else %}<span class="pub__title">{{ p.title }}</span>{% endif %}
+    <div class="pub__badges">
+      <span class="pub__venue-badge{% if p.kind == 'preprint' %} pub__venue-badge--pre{% endif %}">{{ p.venue }}</span>
+      {%- if m.citations and m.citations >= 10 %}<span class="pub__cites">{{ m.citations }} citations</span>{% endif %}
+    </div>
+    {% if page_url != '' %}<a class="pub__title" href="{{ page_url }}">{{ p.title }}</a>{% else %}<span class="pub__title">{{ p.title }}</span>{% endif %}
     <span class="pub__authors">{{ p.authors | replace: "Daize Dong", '<strong class="pub__me">Daize Dong</strong>' }}</span>
-    <span class="pub__venue"><span class="pub__venue-text">{{ venue }}</span><span class="links">{%- for l in p.links %}<a class="pub__link" href="{{ l.url }}">[{{ l.name }}<span class="sr-only">: {{ p.title }}</span>]</a>{% endfor %}{% if p.id and site.data.profile.chat_endpoint %}<button class="pub__ask" type="button" data-paper="{{ p.id }}" data-title="{{ p.title | escape }}">{% include icon.html name="sparkle" %}<span>Ask AI</span><span class="sr-only">: {{ p.title }}</span></button>{% endif %}</span></span>
+    <span class="pub__venue"><span class="pub__venue-text">{{ venue }}</span></span>
+    <span class="pub__actions">
+      {%- for l in p.links %}<a class="pub__btn" href="{{ l.url }}">{% if l.name == 'Code' %}{% include icon.html name="github" %}{% else %}{% include icon.html name="file" %}{% endif %}<span>{{ l.name }}</span><span class="sr-only">: {{ p.title }}</span></a>{% endfor -%}
+      {%- if p.id and site.data.profile.chat_endpoint %}<button class="pub__btn pub__ask" type="button" data-paper="{{ p.id }}" data-title="{{ p.title | escape }}">{% include icon.html name="sparkle" %}<span>Ask AI</span><span class="sr-only">: {{ p.title }}</span></button>{% endif -%}
+    </span>
     {%- if p.tags %}
     <ul class="tags" aria-label="Topics">{% for t in p.tags %}<li class="tag tag--{{ site.data.pub_tags[t] | default: 'blue' }}">{{ t }}</li>{% endfor %}</ul>
     {%- endif %}

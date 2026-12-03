@@ -1,8 +1,12 @@
 {% include base_path %}
-{%- assign hl = include.level | default: 3 -%}
-<h{{ hl }} class="subhead">Teaching Assistant</h{{ hl }}>
-<ul class="plain-list">
+<ol class="timeline">
 {%- for t in site.teaching reversed -%}
-<li><a href="{{ base_path }}{{ t.url }}">{% if t.code %}{{ t.code }} {% endif %}{{ t.title }}</a>, {{ t.venue }}, {{ t.semester }}</li>
+<li class="timeline__item">
+  <span class="timeline__mark tag--blue" aria-hidden="true">TA</span>
+  <div class="timeline__body">
+    <div class="entry__head"><span><a class="entry__org" href="{{ base_path }}{{ t.url }}">{% if t.code %}{{ t.code }} {% endif %}{{ t.title }}</a><span class="timeline__role">Teaching Assistant</span></span> <span class="entry__dates">{{ t.semester }}</span></div>
+    <div class="entry__note">{{ t.venue }}</div>
+  </div>
+</li>
 {%- endfor -%}
-</ul>
+</ol>

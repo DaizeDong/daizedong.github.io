@@ -1,8 +1,12 @@
-<ul class="entries">
+<ol class="timeline">
 {%- for e in site.data.experiences -%}
-<li class="entry reveal">
-  <div class="entry__head"><span><strong class="entry__org">{{ e.org }}</strong>, {{ e.role }}</span> <span class="entry__dates">{{ e.dates }}</span></div>
-  <div class="entry__note">{{ e.topics }}</div>
+{%- assign mark = e.mark -%}{%- unless mark -%}{%- assign mark = e.org | slice: 0, 2 -%}{%- endunless -%}
+<li class="timeline__item reveal">
+  <span class="timeline__mark tag--{{ e.color | default: 'teal' }}" aria-hidden="true">{{ mark }}</span>
+  <div class="timeline__body">
+    <div class="entry__head"><span><strong class="entry__org">{{ e.org }}</strong><span class="timeline__role">{{ e.role }}</span></span> <span class="entry__dates">{{ e.dates }}</span></div>
+    <ul class="tags timeline__topics" aria-label="Topics">{% assign topics = e.topics | split: ", " %}{% for t in topics %}<li class="timeline__topic">{{ t }}</li>{% endfor %}</ul>
+  </div>
 </li>
 {%- endfor -%}
-</ul>
+</ol>

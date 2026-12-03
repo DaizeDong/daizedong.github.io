@@ -19,7 +19,7 @@ layout: default
       <h3 class="subhead">News</h3>
       <ul class="news">
         {%- for n in site.data.news -%}
-        <li><span class="news__date">[{{ n.date }}]</span> <span class="news__text">{{ n.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span></li>
+        <li><span class="news__date">{{ n.date }}</span> <span class="news__text">{{ n.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span></li>
         {%- endfor -%}
       </ul>
     </div>
@@ -67,8 +67,11 @@ layout: default
     {% for g in site.data.service %}{% if g.items.size > 0 %}
     <div class="reveal">
       <h3 class="subhead">{{ g.group }}</h3>
-      <ul class="plain-list">
-        {%- for item in g.items -%}<li>{{ item }}</li>{%- endfor -%}
+      {% if g.summary %}<p class="service__summary">{{ g.summary }}</p>{% endif %}
+      <ul class="venues">
+        {%- for item in g.items -%}
+        <li class="venue" title="{{ item.full }}"><span class="venue__name">{{ item.venue }}</span><span class="venue__years">{{ item.years }}</span>{% if item.note %}<span class="venue__note">{{ item.note }}</span>{% endif %}<span class="sr-only">: {{ item.full }}</span></li>
+        {%- endfor -%}
       </ul>
     </div>
     {% endif %}{% endfor %}

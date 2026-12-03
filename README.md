@@ -32,6 +32,8 @@ Every entry in `_data/publications.yml` with an `id` and an `arxiv` field gets a
 python scripts/update_papers.py
 ```
 
+A paper gets a figure in the lists when `images/papers/<id>.webp` exists (640x400, white background; the overview figure from the arXiv source works well).
+
 It fetches abstracts from arXiv and citation counts from Semantic Scholar into `_data/paper_meta.json`, builds BibTeX from the entry's venue, and writes the page stubs in `_papers/`. Rerun it now and then to refresh citation counts. Mark the home page selection with `selected: true`.
 
 The same script refreshes GitHub star counts for `/projects/`, which renders `_data/projects.yml` as cards. Each item has a `repo` (owner/name, for the Code link, language and stars from `_data/repo_meta.json`), a one-line `tagline` saying what it does, a `desc`, a `kind` badge and an `icon` from `_includes/project-icon.html`. A group that lists `areas` gets filter buttons, and each item's `area` picks its filter and colour.

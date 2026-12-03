@@ -1,5 +1,11 @@
-# Service groups. The home page shows the Service section only when a group
-# has items.
-- group: "Conference Reviewer"
+# Service groups. The home page shows the Service section only when a group has items.
+# Each item: venue (short badge), years, full (name shown on hover and to screen readers),
+# note (optional). Counts come from OpenReview review-received confirmations.
+- group: "Reviewer"
+  summary: "30 reviews submitted since 2024, mostly on Mixture-of-Experts and efficient LLMs."
   items:
-    - "Annual Meeting of the Association for Computational Linguistics (ACL), 2024, 2025"
+    - { venue: "ICLR", years: "2027", full: "International Conference on Learning Representations" }
+    - { venue: "NeurIPS", years: "2026", full: "Conference on Neural Information Processing Systems" }
+    - { venue: "CVPR", years: "2026", full: "IEEE/CVF Conference on Computer Vision and Pattern Recognition" }
+    - { venue: "ACL Rolling Review", years: "2024–2026", full: "ACL Rolling Review, reviewing for ACL, NAACL and EMNLP" }
+    - { venue: "SCALE @ ICML", years: "2026", full: "SCALE Workshop at the International Conference on Machine Learning", note: "Workshop" }

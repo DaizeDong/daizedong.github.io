@@ -602,13 +602,25 @@ strong { color: var(--ink); }
 
 .news { margin: 0; padding: 0; list-style: none; }
 .news li {
+  position: relative;
   display: grid;
-  grid-template-columns: 5.6em 1fr;
-  gap: 0 0.6em;
-  margin-bottom: 0.45em;
-  max-width: 76ch;
+  grid-template-columns: 5.4em 1fr;
+  gap: 0 1em;
+  padding: 0 0 0.6em;
+  max-width: 78ch;
 }
-.news__date { color: var(--muted); font-variant-numeric: tabular-nums; }
+.news li::before {
+  content: ""; position: absolute; left: calc(5.4em + 0.5em - 3px); top: 0.62em;
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--bronze);
+}
+.news li::after {
+  content: ""; position: absolute; left: calc(5.4em + 0.5em - 0.5px); top: 1.2em; bottom: -0.1em; width: 1px;
+  background: var(--rule);
+}
+.news li:last-child::after { display: none; }
+.news__date { color: var(--bronze); font-weight: 700; font-size: 0.92em; font-variant-numeric: tabular-nums; padding-top: 0.08em; }
+.news__text { padding-left: 0.6em; }
 
 /* Publications ------------------------------------------------------------- */
 
@@ -616,10 +628,48 @@ strong { color: var(--ink); }
 
 .pub, .prose .pub {
   display: grid;
-  grid-template-columns: 26px minmax(0, 1fr);
-  column-gap: 12px;
-  margin: 0 0 24px;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 22px;
+  margin: 0 0 26px;
   line-height: 1.6;
+}
+.pub--thumb, .prose .pub--thumb { grid-template-columns: 220px minmax(0, 1fr); }
+.pub__thumb {
+  display: block;
+  align-self: start;
+  margin-top: 4px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: contain; transition: transform 0.4s var(--ease-out); }
+}
+.pub:hover .pub__thumb { border-color: color-mix(in srgb, var(--lake) 45%, var(--rule)); box-shadow: 0 8px 22px -14px color-mix(in srgb, var(--lake) 60%, transparent); }
+.pub:hover .pub__thumb img { transform: scale(1.035); }
+[data-theme="dark"] .pub__thumb img { filter: brightness(0.92); }
+.pub__badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 2px; }
+.pub__venue-badge {
+  padding: 1px 9px; border-radius: 5px;
+  background: var(--ink); color: var(--paper);
+  font-size: 12.5px; font-weight: 700; letter-spacing: 0.02em; line-height: 1.6;
+}
+.pub__venue-badge--pre { background: transparent; color: var(--muted); box-shadow: inset 0 0 0 1px var(--rule); }
+.pub__cites { color: var(--bronze); font-size: 13px; font-weight: 700; }
+.pub__actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.pub__btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  margin: 0; padding: 2px 11px;
+  border: 1px solid var(--rule); border-radius: 999px;
+  background: transparent; color: var(--ink);
+  font: 700 13.5px/1.6 var(--font); text-decoration: none; cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  .icon, svg { width: 13px; height: 13px; fill: currentColor; }
+  &:hover { border-color: var(--lake); background: color-mix(in srgb, var(--lake) 9%, transparent); }
+}
+@media (max-width: 767px) {
+  .pub--thumb, .prose .pub--thumb { grid-template-columns: minmax(0, 1fr); }
+  .pub__thumb { max-width: 340px; margin: 0 0 10px; }
 }
 
 .pub__num { color: var(--muted); font-variant-numeric: tabular-nums; line-height: 1.45; font-size: 15px; padding-top: 1px; }
@@ -1437,3 +1487,52 @@ h2:hover > .heading-anchor, h3:hover > .heading-anchor, .heading-anchor:focus-vi
 @media (prefers-reduced-motion: reduce) {
   .card, .card:hover, .card:focus-within { transform: none; transition: none; }
 }
+.pub__btn.pub__ask { margin-left: 0; padding: 2px 11px; color: var(--lake); border-color: color-mix(in srgb, var(--lake) 45%, transparent); }
+
+
+/* Experience timeline ------------------------------------------------------- */
+
+.timeline, .prose .timeline { position: relative; margin: 0; padding: 0; list-style: none; }
+.timeline::before {
+  content: ""; position: absolute; left: 21px; top: 10px; bottom: 10px; width: 2px;
+  background: linear-gradient(var(--rule), var(--rule)) no-repeat;
+  border-radius: 2px;
+}
+.timeline__item, .prose .timeline__item { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; margin: 0 0 22px; }
+.timeline__item:last-child { margin-bottom: 0; }
+.timeline__mark {
+  position: relative; z-index: 1;
+  display: grid; place-items: center;
+  width: 44px; height: 44px; border-radius: 12px;
+  box-shadow: 0 0 0 4px var(--paper);
+  font-size: 13px; font-weight: 700; letter-spacing: 0.01em;
+  transition: transform 0.25s var(--ease-out);
+}
+.timeline__item:hover .timeline__mark { transform: scale(1.06); }
+.timeline__body { padding-top: 2px; }
+.timeline__role { margin-left: 8px; color: var(--body); }
+.timeline__role::before { content: "/"; margin-right: 8px; color: var(--rule); }
+.timeline__topics { margin-top: 6px; }
+.timeline__topic, .prose .timeline__topic {
+  margin: 0; padding: 1px 9px;
+  border: 1px solid var(--rule); border-radius: 999px;
+  color: var(--muted); font-size: 13px; line-height: 1.6;
+}
+@media (prefers-reduced-motion: reduce) { .timeline__item:hover .timeline__mark { transform: none; } }
+
+/* Service venues ------------------------------------------------------------ */
+
+.service__summary { margin: 0 0 12px; max-width: 70ch; }
+.venues { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.venue {
+  display: inline-flex; align-items: stretch;
+  border: 1px solid var(--rule); border-radius: 10px; overflow: hidden;
+  font-size: 14.5px; line-height: 1.2;
+  transition: border-color 0.2s ease, transform 0.2s var(--ease-out);
+  &:hover { border-color: var(--lake); transform: translateY(-1px); }
+}
+.venue__name { padding: 8px 12px; background: var(--mist); color: var(--ink); font-weight: 700; }
+.venue__years { padding: 8px 12px; color: var(--body); font-variant-numeric: tabular-nums; }
+.venue__note { align-self: center; margin-right: 10px; padding: 1px 7px; border-radius: 999px; background: var(--tag-plum-bg); color: var(--tag-plum-ink); font-size: 12px; font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .venue:hover { transform: none; } }
+
