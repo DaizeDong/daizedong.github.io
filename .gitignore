@@ -28,3 +28,4 @@ worker/node_modules/
 worker/.wrangler/
 worker/.cache/
 worker/src/papers.json
+__pycache__/

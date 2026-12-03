@@ -625,6 +625,8 @@ strong { color: var(--ink); }
 .pub__num { color: var(--muted); font-variant-numeric: tabular-nums; line-height: 1.45; font-size: 15px; padding-top: 1px; }
 .pub__body { display: flex; flex-direction: column; gap: 3px; }
 .pub__title { color: var(--ink); font-weight: 700; font-size: 17px; line-height: 1.45; }
+a.pub__title { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.25s ease; }
+a.pub__title:hover, a.pub__title:focus-visible { background-size: 100% 1px; }
 .pub__authors { font-size: 15px; line-height: 1.5; }
 .pub__me { color: var(--ink); }
 .pub__venue { font-size: 15px; line-height: 1.5; }
@@ -1302,3 +1304,31 @@ h2:hover > .heading-anchor, h3:hover > .heading-anchor, .heading-anchor:focus-vi
 @media (prefers-reduced-motion: reduce) {
   .read-progress { display: none; }
 }
+
+/* Paper pages */
+.paper .post__head { margin-bottom: 28px; }
+.paper__title { font-size: clamp(26px, 3.4vw, 36px); }
+.paper__authors { margin: 18px 0 0; color: var(--body); font-size: 16px; line-height: 1.55; }
+.paper__venue { margin: 6px 0 0; color: var(--muted); font-size: 15px; font-style: italic; strong { font-style: normal; color: var(--body); } }
+.paper__actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; }
+.paper__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  padding: 7px 15px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 700 14px/1.2 var(--font);
+  text-decoration: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+  svg { width: 14px; height: 14px; flex: none; }
+  &:hover { border-color: var(--lake); transform: translateY(-1px); }
+}
+.paper__btn--primary { border-color: var(--lake); background: var(--lake); color: var(--paper); &:hover { background: var(--lake-hover); border-color: var(--lake-hover); } }
+.paper__abstract { max-width: 720px; margin: 0 auto; p { margin: 0; text-align: justify; hyphens: auto; } }
+.post__body.paper__abstract h2.cite__title { margin: 0 0 12px; font: 700 14px/1.2 var(--font); letter-spacing: 0.08em; color: var(--bronze); }
+@media (prefers-reduced-motion: reduce) { .paper__btn:hover { transform: none; } }
+

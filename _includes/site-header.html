@@ -48,10 +48,10 @@
   <ul>{{ nav_items }}</ul>
 </nav>
 
-<header class="hero{% if page.layout == 'post' %} hero--compact{% endif %}" style="--hero-bg: image-set(url('{{ base_path }}/images/hero/hero-bg.webp') type('image/webp'), url('{{ base_path }}/images/hero/hero-bg.jpg') type('image/jpeg')); --hero-bg-small: image-set(url('{{ base_path }}/images/hero/hero-bg-1000.webp') type('image/webp'), url('{{ base_path }}/images/hero/hero-bg-1000.jpg') type('image/jpeg'));">
+<header class="hero{% if page.layout == 'post' or page.layout == 'paper' %} hero--compact{% endif %}" style="--hero-bg: image-set(url('{{ base_path }}/images/hero/hero-bg.webp') type('image/webp'), url('{{ base_path }}/images/hero/hero-bg.jpg') type('image/jpeg')); --hero-bg-small: image-set(url('{{ base_path }}/images/hero/hero-bg-1000.webp') type('image/webp'), url('{{ base_path }}/images/hero/hero-bg-1000.jpg') type('image/jpeg'));">
   <div class="hero__bg" aria-hidden="true"></div>
   <div class="hero__inner">
-    {% if page.layout == 'post' %}<p class="hero__brand"><a href="{{ base_path }}/">{{ author.name }}{% if author.name_zh %} <span class="hero__zh" lang="zh-Hans">({{ author.name_zh }})</span>{% endif %}</a></p>{% else %}
+    {% if page.layout == 'post' or page.layout == 'paper' %}<p class="hero__brand"><a href="{{ base_path }}/">{{ author.name }}{% if author.name_zh %} <span class="hero__zh" lang="zh-Hans">({{ author.name_zh }})</span>{% endif %}</a></p>{% else %}
     <div class="hero__id">
       <picture>
         <source srcset="{{ base_path }}/images/profile-140.webp 1x, {{ base_path }}/images/profile-280.webp 2x" type="image/webp">

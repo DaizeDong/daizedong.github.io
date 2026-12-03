@@ -41,7 +41,7 @@
 
   /* Heading anchors and the contents list. */
   var heads = Array.prototype.filter.call(body.querySelectorAll('h2[id], h3[id]'), function (h) {
-    return !h.closest('.footnotes');
+    return !h.closest('.footnotes') && !h.classList.contains('cite__title');
   });
   heads.forEach(function (h) {
     var a = document.createElement('a');

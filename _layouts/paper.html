@@ -1,0 +1,56 @@
+---
+layout: default
+---
+{% include base_path %}
+{%- comment -%}
+Paper page, generated per entry of _data/publications.yml by scripts/update_papers.py.
+The stub in _papers/ only names the entry; everything shown comes from the data files.
+{%- endcomment -%}
+{%- assign p = site.data.publications | where: "id", page.paper | first -%}
+{%- assign m = site.data.paper_meta.papers[page.paper] -%}
+{%- capture venue -%}{% if p.venue_full %}{{ p.venue_full | markdownify | remove: '<p>' | remove: '</p>' | strip }}{% else %}{{ p.venue }}{% endif %}{%- endcapture -%}
+
+<article class="post paper" itemscope itemtype="https://schema.org/ScholarlyArticle">
+  <header class="post__head">
+    <p class="post__meta">
+      <a href="{{ base_path }}/publications/">Publications</a>
+      <span aria-hidden="true">/</span>
+      <span>{{ p.venue }}</span>
+      {% if m.citations and m.citations > 0 %}<span aria-hidden="true">/</span>
+      <span>{{ m.citations }} citation{% if m.citations != 1 %}s{% endif %}</span>{% endif %}
+    </p>
+    <h1 class="post__title paper__title" itemprop="headline">{{ p.title }}</h1>
+    <p class="paper__authors" itemprop="author">{{ p.authors | replace: "Daize Dong", '<strong class="pub__me">Daize Dong</strong>' }}</p>
+    <p class="paper__venue">{{ venue }}</p>
+    <p class="paper__actions">
+      {%- for l in p.links %}
+      <a class="paper__btn{% if forloop.first %} paper__btn--primary{% endif %}" href="{{ l.url }}">{% if l.name == 'Code' %}{% include icon.html name="github" %}{% else %}{% include icon.html name="file" %}{% endif %}<span>{{ l.name }}</span></a>
+      {%- endfor %}
+      {%- if site.data.profile.chat_endpoint %}
+      <button class="paper__btn pub__ask" type="button" data-paper="{{ p.id }}" data-title="{{ p.title | escape }}">{% include icon.html name="sparkle" %}<span>Ask AI</span></button>
+      {%- endif %}
+    </p>
+    {% if p.tags %}<ul class="tags post__tags" aria-label="Topics">{% for t in p.tags %}<li class="tag tag--{{ site.data.pub_tags[t] | default: 'blue' }}">{{ t }}</li>{% endfor %}</ul>{% endif %}
+  </header>
+
+  {% if m.abstract and m.abstract != "" %}
+  <section class="post__body prose paper__abstract" aria-labelledby="abstract-title">
+    <h2 id="abstract-title" class="cite__title">Abstract</h2>
+    <p itemprop="abstract">{{ m.abstract }}</p>
+  </section>
+  {% endif %}
+
+  <footer class="post__foot">
+    {% if m.bibtex %}
+    <section class="cite" aria-labelledby="cite-title">
+      <h2 id="cite-title" class="cite__title">Citation</h2>
+      <div class="cite__box">
+        <pre class="cite__bib" tabindex="0" aria-label="BibTeX"><code>{{ m.bibtex | escape }}</code></pre>
+        <button class="cite__copy" type="button">Copy</button>
+      </div>
+    </section>
+    {% endif %}
+  </footer>
+</article>
+
+<script src="{{ base_path }}/assets/js/post.js" defer></script>

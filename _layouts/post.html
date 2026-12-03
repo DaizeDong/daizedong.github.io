@@ -69,7 +69,7 @@ citation (false hides the BibTeX block), image (social card, path under /).
     <section class="cite" aria-labelledby="cite-title">
       <h2 id="cite-title" class="cite__title">Cite This Post</h2>
       <div class="cite__box">
-        <pre class="cite__bib"><code>@misc{ {{- surname }}{{ page.date | date: "%Y" }}{{ first_word }},
+        <pre class="cite__bib" tabindex="0" aria-label="BibTeX"><code>@misc{ {{- surname }}{{ page.date | date: "%Y" }}{{ first_word }},
   title  = { {{- page.title -}} },
   author = { {%- if authors.first -%}{{ authors | join: " and " }}{%- else -%}{{ authors }}{%- endif -%} },
   year   = { {{- page.date | date: "%Y" -}} },

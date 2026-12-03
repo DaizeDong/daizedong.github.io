@@ -2,6 +2,7 @@
 # "*" in authors marks equal contribution. kind: preprint | publication.
 # venue_full is the citation line (Markdown); venue is the short form.
 # id names the paper for the "Ask AI" chat; arxiv is used to build its context.
+
 - title: "PR2: Predictive Routing Replay for MoE-Based LLM Reinforcement Learning"
   id: pr2
   arxiv: "2606.00395"
@@ -13,6 +14,18 @@
   tags: [Reinforcement Learning, Mixture-of-Experts]
   links:
     - { name: Paper, url: "https://arxiv.org/abs/2606.00395" }
+
+- title: "LLaMA-MoE v2: Exploring Sparsity of LLaMA from Perspective of Mixture-of-Experts with Post-Training"
+  id: llama-moe-v2
+  arxiv: "2411.15708"
+  authors: "Xiaoye Qu, Daize Dong, Xuyang Hu, Tong Zhu, Weigao Sun, Yu Cheng"
+  venue: "arXiv 2024"
+  venue_full: "arXiv preprint, 2024"
+  kind: preprint
+  tags: [Mixture-of-Experts, Instruction Tuning]
+  links:
+    - { name: Paper, url: "https://arxiv.org/abs/2411.15708" }
+    - { name: Code, url: "https://github.com/OpenSparseLLMs/LLaMA-MoE-v2" }
 
 - title: "ExFusion: Efficient Transformer Training via Multi-Experts Fusion"
   id: exfusion
@@ -36,6 +49,7 @@
   tags: [Mixture-of-Experts, Model Compression]
   links:
     - { name: Paper, url: "https://arxiv.org/abs/2406.02500" }
+    - { name: Code, url: "https://github.com/CASE-Lab-UMD/Unified-MoE-Compression" }
 
 - title: "DLO: Dynamic Layer Operation for Efficient Vertical Scaling of LLMs"
   id: dlo
@@ -44,10 +58,10 @@
   venue: "ICLR 2025 SCOPE Workshop"
   venue_full: "First Workshop on Scalable Optimization for Efficient and Adaptive Foundation Models (**ICLR 2025 Workshop**)"
   kind: publication
-  selected: true
   tags: [Efficient Architectures]
   links:
     - { name: Paper, url: "https://openreview.net/forum?id=E9Jw3IHuDH" }
+    - { name: Code, url: "https://github.com/DaizeDong/LLaMA-DLO" }
 
 - title: "Dynamic Data Mixing Maximizes Instruction Tuning for Mixture-of-Experts"
   id: dynamic-data-mixing
@@ -60,6 +74,20 @@
   tags: [Mixture-of-Experts, Instruction Tuning]
   links:
     - { name: Paper, url: "https://arxiv.org/abs/2406.11256" }
+    - { name: Code, url: "https://github.com/Spico197/MoE-SFT" }
+
+- title: "LLaMA-MoE: Building Mixture-of-Experts from LLaMA with Continual Pre-training"
+  id: llama-moe
+  arxiv: "2406.16554"
+  authors: "Tong Zhu, Xiaoye Qu, Daize Dong, Jiacheng Ruan, Jingqi Tong, Conghui He, Yu Cheng"
+  venue: "EMNLP 2024"
+  venue_full: "Conference on Empirical Methods in Natural Language Processing (**EMNLP 2024**)"
+  kind: publication
+  selected: true
+  tags: [Mixture-of-Experts, Continual Pre-training]
+  links:
+    - { name: Paper, url: "https://arxiv.org/abs/2406.16554" }
+    - { name: Code, url: "https://github.com/pjlab-sys4nlp/llama-moe" }
 
 - title: "A Graph is Worth K Words: Euclideanizing Graph using Pure Transformer"
   id: graph-k-words
@@ -72,6 +100,7 @@
   tags: [Graph Learning]
   links:
     - { name: Paper, url: "https://arxiv.org/abs/2402.02464" }
+    - { name: Code, url: "https://github.com/A4Bio/GraphsGPT" }
 
 - title: "iDAT: inverse Distillation Adapter-Tuning"
   id: idat
@@ -83,6 +112,7 @@
   tags: [Parameter-Efficient Tuning]
   links:
     - { name: Paper, url: "https://arxiv.org/abs/2403.15750" }
+    - { name: Code, url: "https://github.com/JCruan519/iDAT" }
 
 - title: "PAD-Net: An Efficient Framework for Dynamic Networks"
   id: pad-net
@@ -91,9 +121,11 @@
   venue: "ACL 2023"
   venue_full: "The 61st Annual Meeting of the Association for Computational Linguistics (**ACL 2023**)"
   kind: publication
+  selected: true
   tags: [Efficient Architectures]
   links:
     - { name: Paper, url: "https://aclanthology.org/2023.acl-long.803.pdf" }
+    - { name: Code, url: "https://github.com/Shwai-He/PAD-Net" }
 
 - title: "SD-Conv: Towards the Parameter-Efficiency of Dynamic Convolution"
   id: sd-conv
@@ -113,6 +145,8 @@
   venue: "EMNLP 2022"
   venue_full: "Findings of the Conference on Empirical Methods in Natural Language Processing (**EMNLP 2022**)"
   kind: publication
+  selected: true
   tags: [Parameter-Efficient Tuning]
   links:
     - { name: Paper, url: "https://aclanthology.org/2022.findings-emnlp.160.pdf" }
+    - { name: Code, url: "https://github.com/Shwai-He/SparseAdapter" }

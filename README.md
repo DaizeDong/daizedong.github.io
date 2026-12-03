@@ -24,6 +24,16 @@ Most content lives in data files, so updating the site rarely means touching HTM
 
 To publish a new CV, add the PDF under `files/cv/` and point `cv_url` in `_data/profile.yml` at it.
 
+## Paper Pages
+
+Every entry in `_data/publications.yml` with an `id` and an `arxiv` field gets a page at `/papers/<id>/` with the abstract, links, citation count and BibTeX, and its title links there from the publication lists. After adding or editing a paper, run:
+
+```sh
+python scripts/update_papers.py
+```
+
+It fetches abstracts from arXiv and citation counts from Semantic Scholar into `_data/paper_meta.json`, builds BibTeX from the entry's venue, and writes the page stubs in `_papers/`. Rerun it now and then to refresh citation counts. Mark the home page selection with `selected: true`.
+
 ## Blog
 
 Posts live in `_posts/` as `YYYY-MM-DD-slug.md` and appear at `/blog/<year>/<slug>/`. The Blog menu item and page fill in automatically once the first post exists, and posts are included in `feed.xml`.

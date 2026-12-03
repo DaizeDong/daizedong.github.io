@@ -226,10 +226,19 @@ collections:
   teaching:
     output: true
     permalink: /:collection/:path/
+  papers:
+    output: true
+    permalink: /papers/:name/
 
 
 # These settings control how pages and collections are included in the site
 defaults:
+  # _papers (stubs written by scripts/update_papers.py)
+  - scope:
+      path: ""
+      type: papers
+    values:
+      layout: paper
   # _posts
   - scope:
       path: ""
