@@ -1,0 +1,92 @@
+{%- comment -%}
+Machine-readable page data for search engines, Google Scholar and AI answer engines:
+Open Graph image and summary card on every page, a Person record on the home page, Scholar
+citation_* tags and a ScholarlyArticle record on paper pages, and the project list as
+SoftwareSourceCode records on /projects/.
+{%- endcomment -%}
+{%- assign a = site.author -%}
+{%- assign home = site.url | append: site.baseurl -%}
+{%- assign person_id = home | append: "/#person" -%}
+<meta property="og:image" content="{{ home }}/images/profile-280.jpg">
+<meta property="og:image:alt" content="{{ a.name }}">
+<meta name="twitter:card" content="summary">
+{%- unless page.date %}<meta property="og:type" content="{% if page.url == '/' %}profile{% else %}website{% endif %}">{% endunless %}
+{%- unless page.excerpt %}<meta property="og:description" content="{{ page.description | default: site.description | strip_html | strip_newlines | escape_once }}">{% endunless %}
+{%- if page.url == '/' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": {{ home | append: "/" | jsonify }},
+  "mainEntity": {
+    "@type": "Person",
+    "@id": {{ person_id | jsonify }},
+    "name": {{ a.name | jsonify }},
+    "alternateName": {{ a.name_zh | jsonify }},
+    "url": {{ home | append: "/" | jsonify }},
+    "image": {{ home | append: "/images/profile-280.jpg" | jsonify }},
+    "email": {{ a.email | prepend: "mailto:" | jsonify }},
+    "jobTitle": "Ph.D. Student in Computer Science",
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "Rutgers University, New Brunswick", "url": "https://www.rutgers.edu/" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Electronic Science and Technology of China" },
+    "knowsAbout": ["Mixture-of-Experts", "Large Language Models", "Reinforcement Learning for LLMs", "Model Compression", "Efficient Machine Learning Systems"],
+    "sameAs": {{ site.data.profile.same_as | jsonify }}
+  }
+}
+</script>
+{%- endif %}
+{%- if page.layout == 'paper' %}
+{%- assign p = site.data.publications | where: "id", page.paper | first -%}
+{%- assign m = site.data.paper_meta.papers[page.paper] -%}
+{%- assign authors = p.authors | remove: "*" | split: ", " -%}
+{%- assign year = m.year -%}
+{%- assign pdf = "https://arxiv.org/pdf/" | append: p.arxiv -%}
+<meta name="citation_title" content="{{ p.title | escape }}">
+{%- for au in authors %}
+<meta name="citation_author" content="{{ au | strip | escape }}">
+{%- endfor %}
+<meta name="citation_publication_date" content="{{ year }}">
+{%- if p.kind == 'preprint' %}
+<meta name="citation_arxiv_id" content="{{ p.arxiv }}">
+{%- elsif m.journal %}
+<meta name="citation_journal_title" content="{{ m.journal | escape }}">
+{%- elsif m.booktitle %}
+<meta name="citation_conference_title" content="{{ m.booktitle | escape }}">
+{%- endif %}
+<meta name="citation_pdf_url" content="{{ pdf }}">
+<meta name="citation_abstract_html_url" content="{{ page.url | prepend: home }}">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": {{ p.title | jsonify }},
+  "name": {{ p.title | jsonify }},
+  "abstract": {{ m.abstract | jsonify }},
+  "datePublished": {{ year | jsonify }},
+  "url": {{ page.url | prepend: home | jsonify }},
+  "sameAs": {{ "https://arxiv.org/abs/" | append: p.arxiv | jsonify }},
+  "isPartOf": {{ p.venue | jsonify }},
+  "keywords": {{ p.tags | jsonify }},
+  {%- if m.citations %}"interactionStatistic": { "@type": "InteractionCounter", "interactionType": "https://schema.org/CiteAction", "userInteractionCount": {{ m.citations }} },{% endif %}
+  {%- assign code = p.links | where: "name", "Code" | first %}{% if code %}"workExample": { "@type": "SoftwareSourceCode", "codeRepository": {{ code.url | jsonify }} },{% endif %}
+  "author": [{% for au in authors %}{% assign n = au | strip %}{% if n == a.name %}{ "@type": "Person", "@id": {{ person_id | jsonify }}, "name": {{ n | jsonify }} }{% else %}{ "@type": "Person", "name": {{ n | jsonify }} }{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}]
+}
+</script>
+{%- endif %}
+{%- if page.url == '/projects/' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Projects by {{ a.name }}",
+  "itemListElement": [
+    {%- assign i = 0 -%}
+    {%- for g in site.data.projects -%}{%- for pr in g.items -%}{%- if pr.repo -%}
+    {%- assign i = i | plus: 1 -%}
+    {%- unless i == 1 %},{% endunless %}
+    { "@type": "ListItem", "position": {{ i }}, "item": { "@type": "SoftwareSourceCode", "name": {{ pr.title | jsonify }}, "description": {{ pr.desc | jsonify }}, "codeRepository": {{ "https://github.com/" | append: pr.repo | jsonify }}{% if site.data.repo_meta[pr.repo].language %}, "programmingLanguage": {{ site.data.repo_meta[pr.repo].language | jsonify }}{% endif %}{% if pr.repo contains 'DaizeDong/' %}, "author": { "@id": {{ person_id | jsonify }} }{% endif %} } }
+    {%- endif -%}{%- endfor -%}{%- endfor %}
+  ]
+}
+</script>
+{%- endif %}

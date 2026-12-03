@@ -1,26 +1,148 @@
-# Projects page, grouped. venue and links are optional.
+# Projects page, grouped. repo (owner/name) adds a GitHub link plus the star count and
+# language from _data/repo_meta.json (refreshed by scripts/update_papers.py).
+# venue and links are optional.
 - group: "Mixture-of-Experts"
   items:
     - title: "LLaMA-MoE: Building Mixture-of-Experts from LLaMA with Continual Pre-training"
+      repo: pjlab-sys4nlp/llama-moe
       venue: "EMNLP 2024"
-      desc: "A series of open-source Mixture-of-Experts (MoE) models based on LLaMA 2 and SlimPajama."
+      desc: "Open-source Mixture-of-Experts (MoE) models built from LLaMA 2 by splitting its feed-forward layers into experts and continuing pre-training on SlimPajama."
       links:
-        - { name: GitHub, url: "https://github.com/pjlab-sys4nlp/llama-moe" }
-        - { name: Paper, url: "https://arxiv.org/abs/2406.16554" }
+        - { name: Paper, url: "/papers/llama-moe/" }
     - title: "LLaMA-MoE v2: Exploring Sparsity of LLaMA from Perspective of Mixture-of-Experts with Post-Training"
-      venue: "arXiv preprint"
-      desc: "A series of open-source Mixture-of-Experts (MoE) models based on LLaMA 3."
+      repo: OpenSparseLLMs/LLaMA-MoE-v2
+      venue: "arXiv 2024"
+      desc: "MoE models built from LLaMA 3 with post-training, with experts in both the attention and MLP modules."
       links:
-        - { name: GitHub, url: "https://github.com/OpenSparseLLMs/LLaMA-MoE-v2" }
-        - { name: Paper, url: "https://arxiv.org/abs/2411.15708" }
-- group: "Tools"
+        - { name: Paper, url: "/papers/llama-moe-v2/" }
+    - title: "Unified MoE Compression"
+      repo: CASE-Lab-UMD/Unified-MoE-Compression
+      venue: "TMLR 2025"
+      desc: "A unified framework for expert slimming and expert trimming that compresses MoE models while keeping their quality."
+      links:
+        - { name: Paper, url: "/papers/moe-compression/" }
+    - title: "DLO: Dynamic Layer Operation"
+      repo: DaizeDong/LLaMA-DLO
+      venue: "ICLR 2025 Workshop"
+      desc: "Vertical scaling for LLMs that expands, activates and skips layers based on layerwise feature similarity."
+      links:
+        - { name: Paper, url: "/papers/dlo/" }
+
+- group: "Building Reliable Agents"
+  items:
+    - title: "Self-Evolve"
+      repo: DaizeDong/self-evolve
+      desc: "A methodology and deterministic evaluation tools for improving agent skills and repositories through isolated proposals and evidence-based acceptance."
+    - title: "Skill Smith"
+      repo: DaizeDong/skill-smith
+      desc: "Scaffolding, validation and a shared catalog for building agent skills, with one real use as the acceptance test."
+    - title: "Agent Conversation History"
+      repo: DaizeDong/agent-conversation-history
+      desc: "Rebuilds, exports and forks the conversation that a Claude Code session actually held, from its raw transcript."
+    - title: "Claude-Codex Memory Sync"
+      repo: DaizeDong/claude-codex-memory-sync
+      desc: "Bridges Claude Code skills, instructions, MCP settings, hooks and project memory into Codex on the same machine, with preview, backup and rollback."
+    - title: "Background Task Core"
+      repo: DaizeDong/background-task-core
+      desc: "One registration authority and a local web console for the scheduled tasks of a Windows machine, with before-images and receipts for every change."
+    - title: "Fleet Guards"
+      repo: DaizeDong/fleet-guards
+      desc: "Pre-commit and pre-push guards that keep credentials and private data out of public repositories, and block when a required check cannot run."
+    - title: "Fleet Style"
+      repo: DaizeDong/fleet-style
+      desc: "House-style checks for published prose and for the size of always-loaded agent instructions."
+
+- group: "Agent Skills"
+  items:
+    - title: "Buy Me a Car"
+      repo: DaizeDong/buy-me-a-car
+      desc: "Sixteen skills that run a US car purchase end to end, with verified out-the-door price calculations and constrained dealer drafts."
+    - title: "Shopping Aggregator"
+      repo: DaizeDong/shopping-aggregator
+      desc: "Compares what a purchase actually costs at checkout across stores, with live, dated prices, price history and stacked coupons."
+    - title: "Market Intel"
+      repo: DaizeDong/market-intel
+      desc: "Routes market research questions across fifteen data domains, from social media and e-commerce to finance and SEO."
+    - title: "Small-Cap Deep Dive"
+      repo: DaizeDong/small-cap-deepdive
+      desc: "Researches neglected US small caps from SEC filings: builds a universe by theme, screens filing risks mechanically and drafts falsifiable reports."
+    - title: "Email Monitor"
+      repo: DaizeDong/email-monitor
+      desc: "Incremental Gmail triage over read-only IMAP, with importance classification, redacted alerts and review-only reply drafts."
+    - title: "Schedule Reminder"
+      repo: DaizeDong/schedule-reminder
+      desc: "A crash-safe store for todos, events and progress that fires due reminders, with a stable CLI and JSON API for other skills."
+    - title: "Screen Vision"
+      repo: DaizeDong/screen-vision
+      desc: "Reads on-screen UI elements with pixel coordinates from the accessibility tree and OCR, so agents can operate desktop apps."
+
+- group: "Product and Community Skills"
+  items:
+    - title: "Auto Support"
+      repo: DaizeDong/auto-support
+      desc: "Drafts cited answers to a product's Discord questions from its public docs only, and escalates anything the docs cannot support."
+    - title: "Demand Mining"
+      repo: DaizeDong/demand-mining
+      desc: "Turns community feedback on a shipped product into ranked iteration suggestions with RICE, WSJF and Kano scoring."
+    - title: "Daily Hotspots"
+      repo: DaizeDong/daily-hotspots
+      desc: "A daily opportunity radar that collects evidence from many sources, ranks corroborated opportunities and sends one digest."
+    - title: "Promotion Assistant"
+      repo: DaizeDong/promotion-assistant
+      desc: "Plans multi-channel product promotion, reviews every destination before sending, and learns from funnel feedback with a Thompson-sampling bandit."
+
+- group: "Chat History Export"
+  items:
+    - title: "QQ History Recovery"
+      repo: DaizeDong/qq-history-recovery
+      desc: "Recovers your own QQ chat history from all three Tencent stores into structured JSON, with the full reverse-engineering notes."
+    - title: "QQ History Export"
+      repo: DaizeDong/qq-history-export
+      desc: "Exports classic mobile QQ history from a rooted Android device, verifying the decoding key before any archive is replaced."
+    - title: "Telegram History Export"
+      repo: DaizeDong/telegram-history-export
+      desc: "Exports your own Telegram history with context into structured JSON through Telegram's official takeout API."
+    - title: "Discord History Export"
+      repo: DaizeDong/discord-history-export
+      desc: "Exports an authorized Discord server or channel, threads included, into verified HTML and JSON archives."
+
+- group: "Research Tools"
   items:
     - title: "Daily arXiv Assistant"
-      desc: "A personalized arXiv assistant that filters new papers with ChatGPT, Gemini, or DeepSeek."
+      repo: DaizeDong/Daily-ArXiv-Assistant
+      desc: "A personalized daily arXiv digest that filters new papers with LLMs and publishes them as a static site."
       links:
         - { name: Live, url: "/Daily-ArXiv-Assistant/" }
-        - { name: GitHub, url: "https://github.com/DaizeDong/Daily-ArXiv-Assistant" }
+    - title: "Project Utopia"
+      repo: DaizeDong/Project-Utopia
+      desc: "A deterministic multi-resource simulation for evaluating LLMs on long-horizon planning and resource allocation."
     - title: "Easier PS and SoP"
-      desc: "A LaTeX template for personal statements and statements of purpose for graduate applications."
-      links:
-        - { name: GitHub, url: "https://github.com/DaizeDong/Easier-PS-and-SoP" }
+      repo: DaizeDong/Easier-PS-and-SoP
+      desc: "A LaTeX framework for writing personal statements and statements of purpose for many graduate programs from one source."
+    - title: "Analysis Utils"
+      repo: DaizeDong/AnalysisUtils
+      desc: "Plug-and-play utilities for model analysis."
+    - title: "Basic Utils"
+      repo: DaizeDong/BasicUtils
+      desc: "Common helper functions for deep learning code."
+
+- group: "Course Notes and Projects"
+  items:
+    - title: "Stanford CS231n (2021 and 2022)"
+      repo: DaizeDong/Stanford-CS231n-2021-and-2022
+      desc: "Merged English notes and slides for Stanford CS231n: Deep Learning for Computer Vision."
+    - title: "Optimization: Modeling, Algorithm and Theory"
+      repo: DaizeDong/Optimization-Modeling-Algorithm-and-Theory
+      desc: "Study notes for the Chinese optimization textbook, with the original and an annotated PDF."
+    - title: "Introduction to Causal Inference"
+      repo: DaizeDong/Introduction-to-Causal-Inference
+      desc: "Notes and slides for Brady Neal's Introduction to Causal Inference course."
+    - title: "Coursera Machine Learning"
+      repo: DaizeDong/Coursera-Machine-Learning
+      desc: "Notes and exercises for Andrew Ng's Machine Learning course."
+    - title: "Recommender Systems (Rutgers CS550)"
+      repo: DaizeDong/CS550-Massive-Data-Mining
+      desc: "Recommender baselines through LightGCN on one shared split, with matched evaluation and a fairness audit."
+    - title: "Minimal Network Element Design (UESTC)"
+      repo: DaizeDong/UESTC-Mini-Network-Entity-Design
+      desc: "A course project on layered design of a minimal network element in C++."

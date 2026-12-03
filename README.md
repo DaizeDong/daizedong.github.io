@@ -34,6 +34,12 @@ python scripts/update_papers.py
 
 It fetches abstracts from arXiv and citation counts from Semantic Scholar into `_data/paper_meta.json`, builds BibTeX from the entry's venue, and writes the page stubs in `_papers/`. Rerun it now and then to refresh citation counts. Mark the home page selection with `selected: true`.
 
+The same script refreshes GitHub star counts for `/projects/`: each item in `_data/projects.yml` with a `repo: owner/name` field gets a Code link, its language and stars from `_data/repo_meta.json`.
+
+## Search and AI Discovery
+
+`_includes/structured-data.html` adds schema.org data (a Person on the home page, a ScholarlyArticle per paper page, SoftwareSourceCode records on `/projects/`) and Google Scholar `citation_*` tags on paper pages. `robots.txt` points crawlers at `sitemap.xml`, and `llms.txt` is a plain-text summary of the profile, papers and projects for AI answer engines; all three are generated from the `_data/` files, so they stay current. Profiles listed under `same_as` in `_data/profile.yml` tell search engines which accounts are the same person.
+
 ## Blog
 
 Posts live in `_posts/` as `YYYY-MM-DD-slug.md` and appear at `/blog/<year>/<slug>/`. The Blog menu item and page fill in automatically once the first post exists, and posts are included in `feed.xml`.

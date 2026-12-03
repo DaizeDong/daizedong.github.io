@@ -1,0 +1,57 @@
+---
+layout: null
+permalink: /llms.txt
+sitemap: false
+---
+{%- assign a = site.author -%}
+{%- assign home = site.url | append: site.baseurl -%}
+# {{ a.name }} ({{ a.name_zh }})
+
+> {{ a.name }} is a Ph.D. student in Computer Science at Rutgers University, New Brunswick, advised by Prof. Hongyi Wang. The research focuses on efficient large language models: Mixture-of-Experts (MoE) architectures, reinforcement learning (RL) for LLMs, and model compression.
+
+Daize Dong received a B.E. in Computer Science and Mathematics from the University of Electronic Science and Technology of China (UESTC). Contact: {{ a.email }}.
+
+## Profiles
+
+- [Homepage]({{ home }}/)
+{%- for u in site.data.profile.same_as %}
+- {{ u }}
+{%- endfor %}
+- [CV]({{ home }}{{ site.data.profile.cv_url }})
+
+## Research Interests
+
+- Reinforcement learning for LLMs: agentic RL and RL for MoE models
+- Efficient architectures: Mixture-of-Experts and sparse activation
+- Model compression: pruning and quantization
+- High-performance computing: system optimization and efficient kernels
+
+## Experience
+{% for e in site.data.experiences %}
+- {{ e.org }}, {{ e.role }} ({{ e.dates }}): {{ e.topics }}
+{%- endfor %}
+
+## Publications
+{% for p in site.data.publications %}
+{%- assign m = site.data.paper_meta.papers[p.id] %}
+- [{{ p.title }}]({% if m %}{{ home }}/papers/{{ p.id }}/{% else %}{{ p.links[0].url }}{% endif %}). {{ p.authors | remove: "*" }}. {{ p.venue }}.{% if m.citations and m.citations > 0 %} Cited {{ m.citations }} times.{% endif %}{% for l in p.links %}{% if l.name == "Code" %} Code: {{ l.url }}{% endif %}{% endfor %}
+{%- endfor %}
+
+## Open-Source Projects
+{% for g in site.data.projects %}
+### {{ g.group }}
+{% for pr in g.items %}
+- [{{ pr.title }}]({% if pr.repo %}https://github.com/{{ pr.repo }}{% else %}{{ home }}/projects/{% endif %}): {{ pr.desc }}
+{%- endfor %}
+{% endfor %}
+{%- if site.posts.size > 0 %}
+## Blog
+{% for post in site.posts %}
+- [{{ post.title }}]({{ home }}{{ post.url }}) ({{ post.date | date: "%Y-%m-%d" }}){% if post.subtitle %}: {{ post.subtitle }}{% endif %}
+{%- endfor %}
+{% endif %}
+## Optional
+
+- [Full publication list]({{ home }}/publications/)
+- [Projects]({{ home }}/projects/)
+- [Sitemap]({{ home }}/sitemap.xml)

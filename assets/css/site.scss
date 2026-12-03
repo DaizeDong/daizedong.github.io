@@ -658,6 +658,13 @@ a.pub__title:hover, a.pub__title:focus-visible { background-size: 100% 1px; }
 .project__title { color: var(--ink); font-weight: 700; font-size: 17px; line-height: 1.45; }
 .project__meta { display: flex; flex-wrap: wrap; gap: 0 8px; margin-top: 3px; font-size: 15px; }
 .project__venue { font-style: italic; }
+.project__title a { color: inherit; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.25s ease; }
+.project__title a:hover, .project__title a:focus-visible { background-size: 100% 1px; }
+.project__stat { display: inline-flex; gap: 10px; color: var(--muted); font-size: 14px; }
+.project__stars { color: var(--bronze); font-weight: 700; }
+.jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 8px; }
+.jump a { padding: 4px 12px; border: 1px solid var(--rule); border-radius: 999px; color: var(--ink); font-size: 14px; text-decoration: none; transition: border-color 0.2s ease; }
+.jump a:hover, .jump a:focus-visible { border-color: var(--lake); }
 .prose .project__desc { margin: 3px 0 0; color: var(--muted); font-size: 15px; }
 
 /* Experience ---------------------------------------------------------------- */

@@ -42,8 +42,8 @@
   id: moe-compression
   arxiv: "2406.02500"
   authors: "Shwai He*, Daize Dong*, Liang Ding, Ang Li"
-  venue: "TMLR"
-  venue_full: "Transactions on Machine Learning Research (**TMLR**)"
+  venue: "TMLR 2025"
+  venue_full: "Transactions on Machine Learning Research (**TMLR**), 2025"
   kind: publication
   selected: true
   tags: [Mixture-of-Experts, Model Compression]

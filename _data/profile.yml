@@ -5,4 +5,11 @@ hero_lines:
 cv_url: "/files/cv/Official__Daize_Dong_s_Curriculum_Vitae_20261126_full.pdf"
 # Paper chat backend (worker/); remove to hide the "Ask AI" buttons.
 chat_endpoint: "https://daize-paper-chat.trxabe9a453.workers.dev/chat"
+# Profiles that are the same person, for search engines (schema.org sameAs).
+same_as:
+  - "https://scholar.google.com/citations?user=WESZ8YkAAAAJ"
+  - "https://github.com/DaizeDong"
+  - "https://orcid.org/0000-0003-4633-0382"
+  - "https://huggingface.co/DaizeDong"
+  - "https://x.com/DaizeDongCS"
 contact_line: "Department of Computer Science, Rutgers University, New Brunswick, NJ"

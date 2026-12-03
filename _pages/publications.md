@@ -1,4 +1,5 @@
 ---
+description: "Full publication list of Daize Dong: Mixture-of-Experts, efficient large language models, reinforcement learning for LLMs and model compression, with papers, code and BibTeX."
 title: "Full Publication List"
 permalink: /publications/
 ---

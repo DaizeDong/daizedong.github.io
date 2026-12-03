@@ -1,0 +1,187 @@
+{
+ "CASE-Lab-UMD/Unified-MoE-Compression": {
+  "stars": 93,
+  "language": "Python",
+  "pushed": "2026-10-02"
+ },
+ "DaizeDong/AnalysisUtils": {
+  "stars": 2,
+  "language": "Python",
+  "pushed": "2026-10-14"
+ },
+ "DaizeDong/BasicUtils": {
+  "stars": 2,
+  "language": "Python",
+  "pushed": "2026-07-24"
+ },
+ "DaizeDong/CS550-Massive-Data-Mining": {
+  "stars": 0,
+  "language": "Python",
+  "pushed": "2026-07-24"
+ },
+ "DaizeDong/Coursera-Machine-Learning": {
+  "stars": 1,
+  "language": "MATLAB",
+  "pushed": "2026-08-29"
+ },
+ "DaizeDong/Daily-ArXiv-Assistant": {
+  "stars": 8,
+  "language": "Python",
+  "pushed": "2026-11-30"
+ },
+ "DaizeDong/Easier-PS-and-SoP": {
+  "stars": 53,
+  "language": "TeX",
+  "pushed": "2026-10-14"
+ },
+ "DaizeDong/Introduction-to-Causal-Inference": {
+  "stars": 7,
+  "language": null,
+  "pushed": "2026-08-29"
+ },
+ "DaizeDong/LLaMA-DLO": {
+  "stars": 3,
+  "language": "Python",
+  "pushed": "2026-10-14"
+ },
+ "DaizeDong/Optimization-Modeling-Algorithm-and-Theory": {
+  "stars": 19,
+  "language": null,
+  "pushed": "2026-08-29"
+ },
+ "DaizeDong/Project-Utopia": {
+  "stars": 0,
+  "language": "Python",
+  "pushed": "2026-12-01"
+ },
+ "DaizeDong/Stanford-CS231n-2021-and-2022": {
+  "stars": 26,
+  "language": null,
+  "pushed": "2026-08-29"
+ },
+ "DaizeDong/UESTC-Mini-Network-Entity-Design": {
+  "stars": 3,
+  "language": "C++",
+  "pushed": "2026-07-24"
+ },
+ "DaizeDong/agent-conversation-history": {
+  "stars": 0,
+  "language": "Python",
+  "pushed": "2026-11-13"
+ },
+ "DaizeDong/auto-support": {
+  "stars": 0,
+  "language": "Python",
+  "pushed": "2026-12-03"
+ },
+ "DaizeDong/background-task-core": {
+  "stars": 0,
+  "language": "Python",
+  "pushed": "2026-12-03"
+ },
+ "DaizeDong/buy-me-a-car": {
+  "stars": 14,
+  "language": "Python",
+  "pushed": "2026-12-03"
+ },
+ "DaizeDong/claude-codex-memory-sync": {
+  "stars": 1,
+  "language": "Python",
+  "pushed": "2026-12-02"
+ },
+ "DaizeDong/daily-hotspots": {
+  "stars": 0,
+  "language": "Python",
+  "pushed": "2026-12-03"
+ },
+ "DaizeDong/demand-mining": {
+  "stars": 1,
+  "language": "Python",
+  "pushed": "2026-12-03"
+ },
+ "DaizeDong/discord-history-export": {
+  "stars": 0,
+  "language": "Python",
+  "pushed": "2026-12-03"
+ },
+ "DaizeDong/email-monitor": {
+  "stars": 0,
+  "language": "Python",
+  "pushed": "2026-12-03"
+ },
+ "DaizeDong/fleet-guards": {
+  "stars": 0,
+  "language": "Python",
+  "pushed": "2026-12-02"
+ },
+ "DaizeDong/fleet-style": {
+  "stars": 0,
+  "language": "Python",
+  "pushed": "2026-12-02"
+ },
+ "DaizeDong/market-intel": {
+  "stars": 5,
+  "language": "Python",
+  "pushed": "2026-12-03"
+ },
+ "DaizeDong/promotion-assistant": {
+  "stars": 2,
+  "language": "Python",
+  "pushed": "2026-12-03"
+ },
+ "DaizeDong/qq-history-export": {
+  "stars": 0,
+  "language": "Python",
+  "pushed": "2026-12-03"
+ },
+ "DaizeDong/qq-history-recovery": {
+  "stars": 3,
+  "language": "Python",
+  "pushed": "2026-10-21"
+ },
+ "DaizeDong/schedule-reminder": {
+  "stars": 0,
+  "language": "Python",
+  "pushed": "2026-12-03"
+ },
+ "DaizeDong/screen-vision": {
+  "stars": 0,
+  "language": "Python",
+  "pushed": "2026-12-03"
+ },
+ "DaizeDong/self-evolve": {
+  "stars": 27,
+  "language": "Python",
+  "pushed": "2026-12-03"
+ },
+ "DaizeDong/shopping-aggregator": {
+  "stars": 9,
+  "language": "Python",
+  "pushed": "2026-12-03"
+ },
+ "DaizeDong/skill-smith": {
+  "stars": 1,
+  "language": "Python",
+  "pushed": "2026-12-03"
+ },
+ "DaizeDong/small-cap-deepdive": {
+  "stars": 0,
+  "language": "Python",
+  "pushed": "2026-12-03"
+ },
+ "DaizeDong/telegram-history-export": {
+  "stars": 0,
+  "language": "Python",
+  "pushed": "2026-10-27"
+ },
+ "OpenSparseLLMs/LLaMA-MoE-v2": {
+  "stars": 93,
+  "language": "Python",
+  "pushed": "2024-12-03"
+ },
+ "pjlab-sys4nlp/llama-moe": {
+  "stars": 1004,
+  "language": "Python",
+  "pushed": "2024-12-06"
+ }
+}

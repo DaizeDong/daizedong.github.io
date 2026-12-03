@@ -3,12 +3,16 @@
 For every entry with an `id` and an `arxiv` field this fetches the abstract (arXiv), citation
 counts (Semantic Scholar) and builds a BibTeX record from the entry's own venue fields, writes them
 to _data/paper_meta.json, and creates the page stub _papers/<id>.md that renders the paper page.
-Run it after adding a paper, or now and then to refresh citation counts:
+It also refreshes star counts and languages of the repos named in _data/projects.yml into
+_data/repo_meta.json. Run it after adding a paper or project, or now and then:
 
     python scripts/update_papers.py
 """
 
 import datetime
+import os
+import shutil
+import subprocess
 import json
 import pathlib
 import re
@@ -67,6 +71,7 @@ def bibtex(p):
     fields = [("title", "{" + p["title"] + "}"), ("author", authors)]
     name = re.sub(r"\s*\([^)]*\)", "", venue).strip(" ,")
     name = re.sub(r",?\s*(19|20)\d\d$", "", name).strip(" ,")
+    name = re.sub(r",?\s*(Oral|Spotlight|Poster)", "", name).strip(" ,")
     if p.get("kind") == "preprint" or venue.lower().startswith("arxiv"):
         kind, fields = "misc", fields + [("eprint", p["arxiv"]), ("archivePrefix", "arXiv")]
     elif any(w in venue for w in JOURNALS):
@@ -79,6 +84,43 @@ def bibtex(p):
     width = max(len(k) for k, _ in fields)
     body = ",\n".join(f"  {k.ljust(width)} = {{{v}}}" for k, v in fields)
     return f"@{kind}{{{surname}{year}{word},\n{body}\n}}"
+
+
+def short(text, limit=155):
+    text = " ".join(text.split())
+    if len(text) <= limit:
+        return text
+    return text[:limit].rsplit(" ", 1)[0].rstrip(",;:") + "..."
+
+
+def refresh_repos():
+    groups = yaml.safe_load((ROOT / "_data" / "projects.yml").read_text(encoding="utf-8"))
+    repos = sorted({i["repo"] for g in groups for i in g["items"] if i.get("repo")})
+    path = ROOT / "_data" / "repo_meta.json"
+    old = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    out = {}
+    headers = {"Accept": "application/vnd.github+json"}
+    token = os.environ.get("GITHUB_TOKEN")
+    if not token and shutil.which("gh"):  # optional: lifts the 60 requests/hour anonymous limit
+        token = subprocess.run(["gh", "auth", "token"], capture_output=True, text=True).stdout.strip()
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    for r in repos:
+        try:
+            d = json.loads(get(f"https://api.github.com/repos/{r}", headers=headers))
+            out[r] = {"stars": d["stargazers_count"], "language": d.get("language"), "pushed": d["pushed_at"][:10]}
+        except Exception as e:  # rate limited or offline: keep what we had
+            print(f"{r}: {e}; keeping previous values")
+            if r in old:
+                out[r] = old[r]
+    path.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
+    print(f"wrote _data/repo_meta.json ({len(out)} repos)")
+
+
+def bib_fields(bib):
+    """Year and venue name for the Scholar citation_* tags."""
+    get_field = lambda k: (re.search(r"^\s*" + k + r"\s*=\s*\{(.*)\},?$", bib, re.M) or [None, None])[1]
+    return {"year": get_field("year"), "journal": get_field("journal"), "booktitle": get_field("booktitle")}
 
 
 def main():
@@ -102,9 +144,11 @@ def main():
             "citations": rec.get("citationCount", old.get(p["id"], {}).get("citations")),
             "influential": rec.get("influentialCitationCount", old.get(p["id"], {}).get("influential")),
             "bibtex": bibtex(p),
+            **bib_fields(bibtex(p)),
         }
         stub = stubs / f"{p['id']}.md"
-        content = f'---\npaper: {p["id"]}\ntitle: "{p["title"]}"\n---\n'
+        desc = short(meta[p["id"]]["abstract"]).replace('"', "'")
+        content = f'---\npaper: {p["id"]}\ntitle: "{p["title"]}"\ndescription: "{desc}"\n---\n'
         if not stub.exists() or stub.read_text(encoding="utf-8") != content:
             stub.write_text(content, encoding="utf-8", newline="\n")
         print(f"{p['id']:22s} cites={meta[p['id']]['citations']!s:>4}")
@@ -115,6 +159,7 @@ def main():
     doc = {"updated": datetime.date.today().isoformat(), "papers": meta}
     (ROOT / "_data" / "paper_meta.json").write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"wrote _data/paper_meta.json and {len(papers)} page stubs")
+    refresh_repos()
 
 
 if __name__ == "__main__":
