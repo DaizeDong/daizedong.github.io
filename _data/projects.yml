@@ -1,148 +1,248 @@
-# Projects page, grouped. repo (owner/name) adds a GitHub link plus the star count and
-# language from _data/repo_meta.json (refreshed by scripts/update_papers.py).
-# venue and links are optional.
-- group: "Mixture-of-Experts"
-  items:
-    - title: "LLaMA-MoE: Building Mixture-of-Experts from LLaMA with Continual Pre-training"
-      repo: pjlab-sys4nlp/llama-moe
-      venue: "EMNLP 2024"
-      desc: "Open-source Mixture-of-Experts (MoE) models built from LLaMA 2 by splitting its feed-forward layers into experts and continuing pre-training on SlimPajama."
-      links:
-        - { name: Paper, url: "/papers/llama-moe/" }
-    - title: "LLaMA-MoE v2: Exploring Sparsity of LLaMA from Perspective of Mixture-of-Experts with Post-Training"
-      repo: OpenSparseLLMs/LLaMA-MoE-v2
-      venue: "arXiv 2024"
-      desc: "MoE models built from LLaMA 3 with post-training, with experts in both the attention and MLP modules."
-      links:
-        - { name: Paper, url: "/papers/llama-moe-v2/" }
-    - title: "Unified MoE Compression"
-      repo: CASE-Lab-UMD/Unified-MoE-Compression
-      venue: "TMLR 2025"
-      desc: "A unified framework for expert slimming and expert trimming that compresses MoE models while keeping their quality."
-      links:
-        - { name: Paper, url: "/papers/moe-compression/" }
-    - title: "DLO: Dynamic Layer Operation"
-      repo: DaizeDong/LLaMA-DLO
-      venue: "ICLR 2025 Workshop"
-      desc: "Vertical scaling for LLMs that expands, activates and skips layers based on layerwise feature similarity."
-      links:
-        - { name: Paper, url: "/papers/dlo/" }
-
-- group: "Building Reliable Agents"
+# Projects page. Each group renders as a grid of cards.
+#   repo     owner/name; adds the Code link, language and stars (from _data/repo_meta.json,
+#            refreshed by scripts/update_papers.py)
+#   tagline  what it does, in one short line
+#   desc     one or two sentences of detail
+#   kind     Skill | Skill Pack | Plugin | Tool | Library | Notes | Course Project
+#   area     filter key inside a group that defines `areas` (also picks the icon colour);
+#            a group without areas uses its own `color`
+#   icon     name from _includes/project-icon.html
+- group: "Claude Code Skills and Tools"
+  intro: "Skills, plugins and tools I built for Claude Code and other coding agents, from the machinery that keeps agents reliable to skills that run real errands."
+  areas:
+    - { key: agents, label: "Agent Engineering", color: teal }
+    - { key: life, label: "Everyday Errands", color: rust }
+    - { key: research, label: "Research and Markets", color: blue }
+    - { key: product, label: "Product and Community", color: plum }
+    - { key: export, label: "Chat History Export", color: teal }
   items:
     - title: "Self-Evolve"
       repo: DaizeDong/self-evolve
-      desc: "A methodology and deterministic evaluation tools for improving agent skills and repositories through isolated proposals and evidence-based acceptance."
+      kind: Skill
+      area: agents
+      icon: loop
+      tagline: "Improves a skill or repo only when evidence says the change is better."
+      desc: "Each proposal runs in isolation, is scored by deterministic evaluations and is accepted on evidence, so self-improvement cannot fool itself."
     - title: "Skill Smith"
       repo: DaizeDong/skill-smith
-      desc: "Scaffolding, validation and a shared catalog for building agent skills, with one real use as the acceptance test."
+      kind: Skill
+      area: agents
+      icon: hammer
+      tagline: "Builds new agent skills from research to first real use."
+      desc: "Researches the job, scaffolds only the files the skill needs, validates it, and counts one real run as the acceptance test."
     - title: "Agent Conversation History"
       repo: DaizeDong/agent-conversation-history
-      desc: "Rebuilds, exports and forks the conversation that a Claude Code session actually held, from its raw transcript."
+      kind: Library
+      area: agents
+      icon: history
+      tagline: "Shows what a Claude Code session really saw, and lets you fork it."
+      desc: "Rebuilds the conversation the model actually held from a raw transcript, including compactions, then exports or forks it."
     - title: "Claude-Codex Memory Sync"
       repo: DaizeDong/claude-codex-memory-sync
-      desc: "Bridges Claude Code skills, instructions, MCP settings, hooks and project memory into Codex on the same machine, with preview, backup and rollback."
+      kind: Tool
+      area: agents
+      icon: sync
+      tagline: "Carries Claude Code skills, settings and memory over to Codex."
+      desc: "Bridges skills, instructions, MCP settings, hooks and project memory on the same machine, with preview, backup and rollback."
     - title: "Background Task Core"
       repo: DaizeDong/background-task-core
-      desc: "One registration authority and a local web console for the scheduled tasks of a Windows machine, with before-images and receipts for every change."
+      kind: Tool
+      area: agents
+      icon: clock
+      tagline: "One place to declare, run and watch an agent's scheduled jobs."
+      desc: "A registration authority and local web console for Windows scheduled tasks that records a before-image and receipt for every change."
     - title: "Fleet Guards"
       repo: DaizeDong/fleet-guards
-      desc: "Pre-commit and pre-push guards that keep credentials and private data out of public repositories, and block when a required check cannot run."
+      kind: Tool
+      area: agents
+      icon: shield
+      tagline: "Stops credentials and private data from reaching public repos."
+      desc: "Pre-commit and pre-push hooks with nine detection rules and a data boundary, which block when a required check cannot run."
     - title: "Fleet Style"
       repo: DaizeDong/fleet-style
-      desc: "House-style checks for published prose and for the size of always-loaded agent instructions."
-
-- group: "Agent Skills"
-  items:
+      kind: Tool
+      area: agents
+      icon: ruler
+      tagline: "Keeps published prose and agent instructions tidy and small."
+      desc: "House-style checks for published writing and a budget for the instructions an agent always loads."
     - title: "Buy Me a Car"
       repo: DaizeDong/buy-me-a-car
-      desc: "Sixteen skills that run a US car purchase end to end, with verified out-the-door price calculations and constrained dealer drafts."
+      kind: Skill Pack
+      area: life
+      icon: car
+      tagline: "Runs a US car purchase from requirements to closing."
+      desc: "Sixteen skills for research, verified out-the-door price math, constrained dealer drafts and a durable record of every quote."
     - title: "Shopping Aggregator"
       repo: DaizeDong/shopping-aggregator
-      desc: "Compares what a purchase actually costs at checkout across stores, with live, dated prices, price history and stacked coupons."
-    - title: "Market Intel"
-      repo: DaizeDong/market-intel
-      desc: "Routes market research questions across fifteen data domains, from social media and e-commerce to finance and SEO."
-    - title: "Small-Cap Deep Dive"
-      repo: DaizeDong/small-cap-deepdive
-      desc: "Researches neglected US small caps from SEC filings: builds a universe by theme, screens filing risks mechanically and drafts falsifiable reports."
+      kind: Skill
+      area: life
+      icon: cart
+      tagline: "Finds what you would really pay at checkout, across stores."
+      desc: "Live, dated prices from US and Chinese stores, price history and stacked coupons, and it buys only on your explicit instruction."
     - title: "Email Monitor"
       repo: DaizeDong/email-monitor
-      desc: "Incremental Gmail triage over read-only IMAP, with importance classification, redacted alerts and review-only reply drafts."
+      kind: Skill
+      area: life
+      icon: mail
+      tagline: "Triages Gmail and alerts you only to what matters."
+      desc: "Read-only IMAP every few minutes, importance classification, redacted alerts, optional labels and reply drafts for review."
     - title: "Schedule Reminder"
       repo: DaizeDong/schedule-reminder
-      desc: "A crash-safe store for todos, events and progress that fires due reminders, with a stable CLI and JSON API for other skills."
+      kind: Skill
+      area: life
+      icon: bell
+      tagline: "A todo and reminder store that other skills can build on."
+      desc: "Crash-safe storage for todos, events and progress that fires due reminders, behind a stable CLI and JSON API."
     - title: "Screen Vision"
       repo: DaizeDong/screen-vision
-      desc: "Reads on-screen UI elements with pixel coordinates from the accessibility tree and OCR, so agents can operate desktop apps."
-
-- group: "Product and Community Skills"
-  items:
+      kind: Skill
+      area: life
+      icon: eye
+      tagline: "Lets an agent see and click buttons in any desktop app."
+      desc: "Reads on-screen UI elements with pixel coordinates from the accessibility tree and OCR, with optional clicking."
+    - title: "Market Intel"
+      repo: DaizeDong/market-intel
+      kind: Skill
+      area: research
+      icon: chart
+      tagline: "Answers market questions by picking the right data source."
+      desc: "Routes research across fifteen data domains, from X and e-commerce to finance, SEO and news, and cross-checks the results."
+    - title: "Small-Cap Deep Dive"
+      repo: DaizeDong/small-cap-deepdive
+      kind: Skill
+      area: research
+      icon: search
+      tagline: "Researches overlooked US small caps from SEC filings."
+      desc: "Builds a universe by theme or ticker, screens filing risks mechanically and drafts falsifiable reports for human due diligence."
     - title: "Auto Support"
       repo: DaizeDong/auto-support
-      desc: "Drafts cited answers to a product's Discord questions from its public docs only, and escalates anything the docs cannot support."
+      kind: Plugin
+      area: product
+      icon: chat
+      tagline: "Answers product questions on Discord from public docs only."
+      desc: "Every answer cites the docs, leak checks run outside the model, and anything the docs cannot support goes to a human."
     - title: "Demand Mining"
       repo: DaizeDong/demand-mining
-      desc: "Turns community feedback on a shipped product into ranked iteration suggestions with RICE, WSJF and Kano scoring."
+      kind: Skill
+      area: product
+      icon: target
+      tagline: "Turns user feedback into a ranked list of what to build next."
+      desc: "Collects community feedback daily and scores iteration ideas with RICE, Opportunity, WSJF and Kano."
     - title: "Daily Hotspots"
       repo: DaizeDong/daily-hotspots
-      desc: "A daily opportunity radar that collects evidence from many sources, ranks corroborated opportunities and sends one digest."
+      kind: Skill
+      area: product
+      icon: radar
+      tagline: "A daily radar for new business opportunities."
+      desc: "Collects evidence from many sources, keeps only corroborated opportunities and sends one ranked digest a day."
     - title: "Promotion Assistant"
       repo: DaizeDong/promotion-assistant
-      desc: "Plans multi-channel product promotion, reviews every destination before sending, and learns from funnel feedback with a Thompson-sampling bandit."
-
-- group: "Chat History Export"
-  items:
+      kind: Skill
+      area: product
+      icon: megaphone
+      tagline: "Plans product promotion and learns which channels work."
+      desc: "Drafts email, posts, forum replies and DMs, reviews every destination first, and tunes channels with a Thompson-sampling bandit."
     - title: "QQ History Recovery"
       repo: DaizeDong/qq-history-recovery
-      desc: "Recovers your own QQ chat history from all three Tencent stores into structured JSON, with the full reverse-engineering notes."
+      kind: Tool
+      area: export
+      icon: archive
+      tagline: "Recovers your own QQ chats from every place Tencent stores them."
+      desc: "Decodes the mobile, classic desktop and QQNT stores into structured JSON, with the full reverse-engineering notes."
     - title: "QQ History Export"
       repo: DaizeDong/qq-history-export
-      desc: "Exports classic mobile QQ history from a rooted Android device, verifying the decoding key before any archive is replaced."
+      kind: Skill
+      area: export
+      icon: archive
+      tagline: "Exports classic mobile QQ history into private JSON."
+      desc: "Works on a rooted Android device and verifies the decoding key against independent evidence before replacing any archive."
     - title: "Telegram History Export"
       repo: DaizeDong/telegram-history-export
-      desc: "Exports your own Telegram history with context into structured JSON through Telegram's official takeout API."
+      kind: Tool
+      area: export
+      icon: archive
+      tagline: "Exports your Telegram history with context."
+      desc: "Uses Telegram's official takeout API and writes structured JSON in the same shape as the other exporters."
     - title: "Discord History Export"
       repo: DaizeDong/discord-history-export
-      desc: "Exports an authorized Discord server or channel, threads included, into verified HTML and JSON archives."
+      kind: Skill
+      area: export
+      icon: archive
+      tagline: "Archives a Discord server or channel, threads included."
+      desc: "Drives DiscordChatExporter for an authorized server and writes verified HTML and JSON archives."
 
 - group: "Research Tools"
+  color: blue
   items:
     - title: "Daily arXiv Assistant"
       repo: DaizeDong/Daily-ArXiv-Assistant
-      desc: "A personalized daily arXiv digest that filters new papers with LLMs and publishes them as a static site."
+      kind: Tool
+      icon: paper
+      tagline: "A personal arXiv digest, filtered by LLMs every day."
+      desc: "Scores new papers against your interests and publishes the picks as a static site."
       links:
         - { name: Live, url: "/Daily-ArXiv-Assistant/" }
     - title: "Project Utopia"
       repo: DaizeDong/Project-Utopia
-      desc: "A deterministic multi-resource simulation for evaluating LLMs on long-horizon planning and resource allocation."
+      kind: Tool
+      icon: grid
+      tagline: "A simulation for testing LLMs on long-horizon planning."
+      desc: "A deterministic multi-resource world where LLM decision channels plan and allocate resources over long horizons."
     - title: "Easier PS and SoP"
       repo: DaizeDong/Easier-PS-and-SoP
-      desc: "A LaTeX framework for writing personal statements and statements of purpose for many graduate programs from one source."
+      kind: Tool
+      icon: pen
+      tagline: "Write one statement, tailor it for every graduate program."
+      desc: "A LaTeX framework that builds personal statements and statements of purpose for many universities from one source."
     - title: "Analysis Utils"
       repo: DaizeDong/AnalysisUtils
-      desc: "Plug-and-play utilities for model analysis."
+      kind: Library
+      icon: chart
+      tagline: "Plug-and-play helpers for analyzing models."
+      desc: "Small utilities for inspecting and plotting what a model does."
     - title: "Basic Utils"
       repo: DaizeDong/BasicUtils
-      desc: "Common helper functions for deep learning code."
+      kind: Library
+      icon: wrench
+      tagline: "Everyday helpers for deep learning code."
+      desc: "Common functions that save boilerplate in training and evaluation scripts."
 
 - group: "Course Notes and Projects"
+  color: plum
   items:
     - title: "Stanford CS231n (2021 and 2022)"
       repo: DaizeDong/Stanford-CS231n-2021-and-2022
-      desc: "Merged English notes and slides for Stanford CS231n: Deep Learning for Computer Vision."
+      kind: Notes
+      icon: book
+      tagline: "Deep learning for computer vision, two years merged."
+      desc: "English notes and slides for Stanford CS231n, combining the 2021 and 2022 offerings."
     - title: "Optimization: Modeling, Algorithm and Theory"
       repo: DaizeDong/Optimization-Modeling-Algorithm-and-Theory
-      desc: "Study notes for the Chinese optimization textbook, with the original and an annotated PDF."
+      kind: Notes
+      icon: book
+      tagline: "Study notes for a classic optimization textbook."
+      desc: "Notes for the Chinese textbook, with the original and an annotated PDF."
     - title: "Introduction to Causal Inference"
       repo: DaizeDong/Introduction-to-Causal-Inference
-      desc: "Notes and slides for Brady Neal's Introduction to Causal Inference course."
+      kind: Notes
+      icon: book
+      tagline: "Notes on Brady Neal's causal inference course."
+      desc: "English notes and slides that follow the course lecture by lecture."
     - title: "Coursera Machine Learning"
       repo: DaizeDong/Coursera-Machine-Learning
-      desc: "Notes and exercises for Andrew Ng's Machine Learning course."
+      kind: Notes
+      icon: book
+      tagline: "Notes and exercises for Andrew Ng's course."
+      desc: "Lecture notes and the programming exercises in MATLAB."
     - title: "Recommender Systems (Rutgers CS550)"
       repo: DaizeDong/CS550-Massive-Data-Mining
-      desc: "Recommender baselines through LightGCN on one shared split, with matched evaluation and a fairness audit."
+      kind: Course Project
+      icon: grid
+      tagline: "Recommender baselines up to LightGCN, compared fairly."
+      desc: "Every model on one shared split with matched evaluation, plus a fairness audit."
     - title: "Minimal Network Element Design (UESTC)"
       repo: DaizeDong/UESTC-Mini-Network-Entity-Design
-      desc: "A course project on layered design of a minimal network element in C++."
+      kind: Course Project
+      icon: network
+      tagline: "A layered design of a minimal network element."
+      desc: "A course project in C++ for computer networks."

@@ -34,7 +34,7 @@ python scripts/update_papers.py
 
 It fetches abstracts from arXiv and citation counts from Semantic Scholar into `_data/paper_meta.json`, builds BibTeX from the entry's venue, and writes the page stubs in `_papers/`. Rerun it now and then to refresh citation counts. Mark the home page selection with `selected: true`.
 
-The same script refreshes GitHub star counts for `/projects/`: each item in `_data/projects.yml` with a `repo: owner/name` field gets a Code link, its language and stars from `_data/repo_meta.json`.
+The same script refreshes GitHub star counts for `/projects/`, which renders `_data/projects.yml` as cards. Each item has a `repo` (owner/name, for the Code link, language and stars from `_data/repo_meta.json`), a one-line `tagline` saying what it does, a `desc`, a `kind` badge and an `icon` from `_includes/project-icon.html`. A group that lists `areas` gets filter buttons, and each item's `area` picks its filter and colour.
 
 ## Search and AI Discovery
 

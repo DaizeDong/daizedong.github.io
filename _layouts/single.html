@@ -3,7 +3,7 @@ layout: default
 ---
 
 <section class="section" aria-labelledby="page-title">
-  <div class="wrap">
+  <div class="wrap{% if page.wide %} wrap--wide{% endif %}">
     <h1 id="page-title" class="section__title">{{ page.title }}</h1>
     {% if page.collection == "teaching" %}<p class="page-meta">{% if page.code %}{{ page.code }}, {% endif %}{% if page.role %}{{ page.role }}, {% endif %}{{ page.type }}, <em>{{ page.venue }}</em>, {{ page.semester }}</p>{% endif %}
     <div class="prose">

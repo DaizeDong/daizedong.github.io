@@ -1,0 +1,30 @@
+{%- comment -%} Line icons for project cards: 24x24, stroke uses currentColor. {%- endcomment -%}
+{%- case include.name -%}
+{%- when "loop" -%}{%- capture d -%}<path d="M20 12a8 8 0 0 1-14.3 4.9"/><path d="M4 12A8 8 0 0 1 18.3 7.1"/><path d="M18.5 3v4.3h-4.3"/><path d="M5.5 21v-4.3h4.3"/>{%- endcapture -%}
+{%- when "hammer" -%}{%- capture d -%}<path d="M14 6l4 4"/><path d="M11.5 3.5l3 3-8.5 8.5-3-3z"/><path d="M13 12l7.5 7.5a1.4 1.4 0 0 1-2 2L11 14"/>{%- endcapture -%}
+{%- when "history" -%}{%- capture d -%}<path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3 4v4.5h4.5"/><path d="M12 7.5V12l3 2"/>{%- endcapture -%}
+{%- when "sync" -%}{%- capture d -%}<rect x="3" y="3.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13" width="7.5" height="7.5" rx="1.5"/><path d="M10.5 7.25h5a2 2 0 0 1 2 2V13"/><path d="M15.5 11l2 2 2-2"/>{%- endcapture -%}
+{%- when "clock" -%}{%- capture d -%}<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/>{%- endcapture -%}
+{%- when "shield" -%}{%- capture d -%}<path d="M12 3l7.5 3v5.5c0 4.5-3.2 8-7.5 9.5-4.3-1.5-7.5-5-7.5-9.5V6z"/><path d="M8.8 12l2.2 2.2 4.3-4.4"/>{%- endcapture -%}
+{%- when "ruler" -%}{%- capture d -%}<rect x="2.5" y="8" width="19" height="8" rx="1.5"/><path d="M6.5 8v3M10 8v4.5M13.5 8v3M17 8v4.5"/>{%- endcapture -%}
+{%- when "car" -%}{%- capture d -%}<path d="M4 16.5V12l2-5h12l2 5v4.5"/><path d="M3 12h18v4.5H3z"/><circle cx="7.5" cy="16.5" r="1.8"/><circle cx="16.5" cy="16.5" r="1.8"/>{%- endcapture -%}
+{%- when "cart" -%}{%- capture d -%}<path d="M3 4h2.5l2.2 10.5h10.6L20.5 7H6.6"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/>{%- endcapture -%}
+{%- when "mail" -%}{%- capture d -%}<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/>{%- endcapture -%}
+{%- when "bell" -%}{%- capture d -%}<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>{%- endcapture -%}
+{%- when "eye" -%}{%- capture d -%}<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>{%- endcapture -%}
+{%- when "chart" -%}{%- capture d -%}<path d="M4 4v16h16"/><path d="M7.5 15l3.5-4 3 2.5L19 7.5"/>{%- endcapture -%}
+{%- when "search" -%}{%- capture d -%}<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>{%- endcapture -%}
+{%- when "chat" -%}{%- capture d -%}<path d="M4 5.5h16v10H9.5L5 19.5v-4H4z"/><path d="M8 10.5h8"/>{%- endcapture -%}
+{%- when "target" -%}{%- capture d -%}<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>{%- endcapture -%}
+{%- when "radar" -%}{%- capture d -%}<circle cx="12" cy="12" r="8.5"/><path d="M12 12l5.5-5.5"/><path d="M12 7.5a4.5 4.5 0 1 0 4.5 4.5"/>{%- endcapture -%}
+{%- when "megaphone" -%}{%- capture d -%}<path d="M4 10v4h3l9 5V5L7 10z"/><path d="M7 14l1.5 5.5"/><path d="M19.5 9.5a3.5 3.5 0 0 1 0 5"/>{%- endcapture -%}
+{%- when "archive" -%}{%- capture d -%}<rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M4.5 9v9.5a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5V9"/><path d="M10 13h4"/>{%- endcapture -%}
+{%- when "paper" -%}{%- capture d -%}<path d="M6 3h8.5L19 7.5V21H6z"/><path d="M14 3v5h5"/><path d="M9 12.5h7M9 16h7"/>{%- endcapture -%}
+{%- when "grid" -%}{%- capture d -%}<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>{%- endcapture -%}
+{%- when "pen" -%}{%- capture d -%}<path d="M15.5 4.5l4 4L9 19H5v-4z"/><path d="M13 7l4 4"/>{%- endcapture -%}
+{%- when "wrench" -%}{%- capture d -%}<path d="M14.5 4a5 5 0 0 0 5.5 6.5l-9.5 9.5a2.1 2.1 0 0 1-3-3L17 7.5A5 5 0 0 1 14.5 4z"/>{%- endcapture -%}
+{%- when "book" -%}{%- capture d -%}<path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 2h13v-4"/><path d="M8.5 7.5h6"/>{%- endcapture -%}
+{%- when "network" -%}{%- capture d -%}<circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v5M12 12l-6 5.5M12 12l6 5.5"/>{%- endcapture -%}
+{%- else -%}{%- capture d -%}<rect x="4" y="4" width="16" height="16" rx="3"/>{%- endcapture -%}
+{%- endcase -%}
+<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{{ d }}</svg>
