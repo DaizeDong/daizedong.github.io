@@ -1,10 +1,14 @@
 # Daize Dong's Homepage
 
-Source of [daizedong.github.io](https://daizedong.github.io/), built with Jekyll and served by GitHub Pages. Every push to `master` is published automatically.
+Daize Dong's academic homepage features research on efficient neural networks, publications, and open-source Claude Code skills.
+
+Read the [publications](https://daizedong.github.io/publications/) or browse the [Claude Code skills and tools](https://daizedong.github.io/projects/#claude-code-skills-and-tools). For a skill that compares checkout prices across stores, see [Shopping Aggregator](https://github.com/DaizeDong/shopping-aggregator).
+
+English | [简体中文](README_CN.md)
 
 ## Editing Content
 
-Most content lives in data files, so updating the site rarely means touching HTML.
+The [site](https://daizedong.github.io/) uses Jekyll. GitHub Pages publishes each push to `master`. Most content lives in data files.
 
 | What | Where |
 | --- | --- |
