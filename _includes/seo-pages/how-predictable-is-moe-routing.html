@@ -1,0 +1,186 @@
+<meta name="author" content="Daize Dong">
+<meta name="author" content="Ximeng Sun">
+<meta name="author" content="Shwai He">
+<meta name="author" content="Huanwei Di">
+<meta name="author" content="Ang Li">
+<meta name="author" content="Hongyi Wang">
+<meta name="author" content="Jiang Liu">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Line chart of the share of Mixture-of-Experts routing variance fixed by the past against steps ahead, falling from 0.86 to 0.95 one step ahead to 0.12 to 0.33 at 64 steps ahead, with one line for each of sixteen MoE models">
+<meta property="article:tag" content="MoE routing predictability">
+<meta property="article:tag" content="expert prefetching">
+<meta property="article:tag" content="expert offloading">
+<meta property="article:tag" content="Mixture-of-Experts inference">
+<meta property="article:tag" content="Mixture-of-Experts">
+<meta property="article:tag" content="expert routing">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How Predictable Is Expert Routing in MoE Models?">
+<meta name="twitter:description" content="About 90% of next-token expert activation in MoE models is predictable from the past, falling to about 18% at 64 steps ahead. What it means for expert caching.">
+<meta name="twitter:image" content="https://daizedong.github.io/images/moe-routing-predictability-card.png">
+<meta name="twitter:image:alt" content="Line chart of the share of Mixture-of-Experts routing variance fixed by the past against steps ahead, falling from 0.86 to 0.95 one step ahead to 0.12 to 0.33 at 64 steps ahead, with one line for each of sixteen MoE models">
+<link rel="alternate" type="text/markdown" href="https://daizedong.github.io/files/moe-routing-predictability.md">
+<meta name="citation_title" content="How Predictable Is Expert Routing in MoE Models?">
+<meta name="citation_author" content="Daize Dong">
+<meta name="citation_author" content="Ximeng Sun">
+<meta name="citation_author" content="Shwai He">
+<meta name="citation_author" content="Huanwei Di">
+<meta name="citation_author" content="Ang Li">
+<meta name="citation_author" content="Hongyi Wang">
+<meta name="citation_author" content="Jiang Liu">
+<meta name="citation_publication_date" content="2026/12/08">
+<meta name="citation_abstract_html_url" content="https://daizedong.github.io/posts/2026/12/moe-routing-predictability/">
+<meta name="citation_pdf_url" content="https://daizedong.github.io/posts/2026/12/moe-routing-predictability/moe-routing-predictability.pdf">
+<meta name="citation_technical_report_institution" content="AMD">
+<meta name="citation_technical_report_institution" content="Rutgers University">
+<meta name="citation_technical_report_institution" content="University of Maryland">
+<meta name="citation_language" content="en">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "How Predictable Is Expert Routing in MoE Models?",
+  "name": "How Predictable Is Expert Routing in MoE Models?",
+  "description": "About 90% of next-token expert activation in MoE models is predictable from the past, falling to about 18% at 64 steps ahead. What it means for expert caching.",
+  "abstract": "We fork decoding states into sampled branches to measure how much of a Mixture-of-Experts (MoE) model's future expert routing is already decided by its past, across sixteen MoE models from ten labs (6.9B to 355B total parameters), and compare trained predictors and a prediction-driven expert cache against that ceiling.",
+  "url": "https://daizedong.github.io/posts/2026/12/moe-routing-predictability/",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://daizedong.github.io/posts/2026/12/moe-routing-predictability/"
+  },
+  "image": "https://daizedong.github.io/images/moe-routing-predictability-card.png",
+  "inLanguage": "en",
+  "datePublished": "2026-12-08",
+  "dateModified": "2026-12-08",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Daize Dong",
+      "url": "https://daizedong.github.io/",
+      "affiliation": [
+        {
+          "@type": "Organization",
+          "name": "AMD"
+        },
+        {
+          "@type": "Organization",
+          "name": "Rutgers University"
+        }
+      ],
+      "sameAs": [
+        "https://daizedong.github.io/",
+        "https://scholar.google.com/citations?user=WESZ8YkAAAAJ",
+        "https://github.com/DaizeDong",
+        "https://huggingface.co/DaizeDong",
+        "https://x.com/DaizeDongCS"
+      ]
+    },
+    {
+      "@type": "Person",
+      "name": "Ximeng Sun",
+      "affiliation": [
+        {
+          "@type": "Organization",
+          "name": "AMD"
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "name": "Shwai He",
+      "affiliation": [
+        {
+          "@type": "Organization",
+          "name": "University of Maryland"
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "name": "Huanwei Di",
+      "affiliation": [
+        {
+          "@type": "Organization",
+          "name": "Rutgers University"
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "name": "Ang Li",
+      "affiliation": [
+        {
+          "@type": "Organization",
+          "name": "University of Maryland"
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "name": "Hongyi Wang",
+      "affiliation": [
+        {
+          "@type": "Organization",
+          "name": "Rutgers University"
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "name": "Jiang Liu",
+      "affiliation": [
+        {
+          "@type": "Organization",
+          "name": "AMD"
+        }
+      ]
+    }
+  ],
+  "publisher": {
+    "@type": "Person",
+    "name": "Daize Dong",
+    "url": "https://daizedong.github.io/"
+  },
+  "about": [
+    {
+      "@type": "Thing",
+      "name": "Mixture of experts"
+    },
+    {
+      "@type": "Thing",
+      "name": "Expert routing"
+    },
+    {
+      "@type": "Thing",
+      "name": "Large language model inference"
+    }
+  ],
+  "isBasedOn": [
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "moe-routing-predictability",
+      "codeRepository": "https://github.com/DaizeDong/moe-routing-predictability",
+      "url": "https://github.com/DaizeDong/moe-routing-predictability",
+      "programmingLanguage": "Python",
+      "license": "https://opensource.org/licenses/MIT"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "MoE routing predictors",
+      "url": "https://huggingface.co/DaizeDong/moe-routing-predictors",
+      "applicationCategory": "Machine learning model"
+    },
+    {
+      "@type": "Dataset",
+      "name": "MoE routing predictor prompts",
+      "url": "https://huggingface.co/datasets/DaizeDong/moe-routing-predictor-prompts"
+    }
+  ],
+  "keywords": "MoE routing predictability, expert prefetching, expert offloading, Mixture-of-Experts inference, Mixture-of-Experts, expert routing, expert caching, expert activation prediction, cache eviction policy, on-device LLM inference, speculative decoding, expert parallelism load balancing, routing memory, top-k recall, router lens, LLM inference",
+  "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://daizedong.github.io/posts/2026/12/moe-routing-predictability/moe-routing-predictability.pdf",
+    "encodingFormat": "application/pdf"
+  }
+}
+</script>

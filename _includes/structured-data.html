@@ -7,9 +7,11 @@ SoftwareSourceCode records on /projects/.
 {%- assign a = site.author -%}
 {%- assign home = site.url | append: site.baseurl -%}
 {%- assign person_id = home | append: "/#person" -%}
+{%- unless page.header.image %}
 <meta property="og:image" content="{{ home }}/images/profile-280.jpg">
 <meta property="og:image:alt" content="{{ a.name }}">
 <meta name="twitter:card" content="summary">
+{%- endunless %}
 {%- unless page.date %}<meta property="og:type" content="{% if page.url == '/' %}profile{% else %}website{% endif %}">{% endunless %}
 {%- unless page.excerpt %}<meta property="og:description" content="{{ page.description | default: site.description | strip_html | strip_newlines | escape_once }}">{% endunless %}
 {%- if page.url == '/' %}

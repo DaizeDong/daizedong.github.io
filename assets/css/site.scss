@@ -1247,6 +1247,9 @@ a.pub__title:hover, a.pub__title:focus-visible { background-size: 100% 1px; }
 }
 h2:hover > .heading-anchor, h3:hover > .heading-anchor, .heading-anchor:focus-visible { opacity: 1; }
 
+/* Chart SVGs are drawn for a white page; give them a white panel in the dark theme. */
+[data-theme="dark"] .post__body img[src$=".svg"] { padding: 10px; background: #fff; border-radius: 6px; }
+
 /* Tables */
 .table-wrap { margin: 1.8em 0; overflow-x: auto; border: 1px solid var(--rule); border-radius: 8px; }
 .post__body table {
@@ -1261,7 +1264,7 @@ h2:hover > .heading-anchor, h3:hover > .heading-anchor, .heading-anchor:focus-vi
 }
 
 /* Math */
-.post__body .katex { font-size: 1.05em; }
+.post__body .katex { position: relative; font-size: 1.05em; }
 .post__body .katex-display { margin: 1.4em 0; overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
 
 /* Code */

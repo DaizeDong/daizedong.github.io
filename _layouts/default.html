@@ -21,6 +21,7 @@ layout: compress
       })();
     </script>
     {% include seo.html %}
+    {% if page.seo_head %}{% include {{ page.seo_head }} %}{% endif %}
     {% include structured-data.html %}
     <link href="{% if site.atom_feed.path %}{{ site.atom_feed.path }}{% else %}{{ base_path }}/feed.xml{% endif %}" type="application/atom+xml" rel="alternate" title="{{ site.title }} Feed">
     <link rel="preload" href="{{ base_path }}/assets/fonts/lato-400-normal.woff2" as="font" type="font/woff2" crossorigin>

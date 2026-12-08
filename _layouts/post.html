@@ -4,8 +4,10 @@ layout: default
 {% include base_path %}
 {%- comment -%}
 Blog post. Front matter: title, date, and optionally subtitle, authors (list of names),
-affiliation, tags (list), math (true loads KaTeX), toc (false hides the contents list),
-citation (false hides the BibTeX block), image (social card, path under /).
+affiliation, byline (HTML shown instead of the author list, e.g. with affiliation marks),
+tags (list), math (true loads KaTeX), toc (false hides the contents list),
+citation (false hides the BibTeX block), header.image (social card, path under /images/),
+seo_head (an include under _includes/ added to the page head).
 {%- endcomment -%}
 {%- assign words = content | strip_html | number_of_words -%}
 {%- assign minutes = words | divided_by: 220 | plus: 1 -%}
@@ -44,7 +46,7 @@ citation (false hides the BibTeX block), image (social card, path under /).
     <h1 class="post__title" itemprop="headline">{{ page.title }}</h1>
     {% if page.subtitle %}<p class="post__subtitle">{{ page.subtitle }}</p>{% endif %}
     <p class="post__byline">
-      <span itemprop="author">{% if authors.first %}{{ authors | join: ", " }}{% else %}{{ authors }}{% endif %}</span>{% if page.affiliation %}<span class="post__affil">{{ page.affiliation }}</span>{% endif %}
+      <span itemprop="author">{% if page.byline %}{{ page.byline }}{% elsif authors.first %}{{ authors | join: ", " }}{% else %}{{ authors }}{% endif %}</span>{% if page.affiliation %}<span class="post__affil">{{ page.affiliation }}</span>{% endif %}
     </p>
     {% if page.tags.size > 0 %}<ul class="tags post__tags" aria-label="Topics">{% for t in page.tags %}<li class="tag tag--{{ site.data.pub_tags[t] | default: 'blue' }}">{{ t }}</li>{% endfor %}</ul>{% endif %}
   </header>
