@@ -191,7 +191,7 @@ The same experts keep returning along a decoding path long after branches diverg
 
 ### 4.4 Window Ceiling
 
-Aggregating expert usage over a window of tokens restores predictability almost to the next-token ceiling. A prefetcher planning ahead needs every expert a branch uses anywhere in a window of $H$ tokens, and applying Eq. (2) to that set gives the **window ceiling**. Over a 64-token window, it lies between 0.89 and 0.96 on the five fully analyzed checkpoints, about as high as the next-token ceiling because per-step sampling noise averages out across tokens.
+Aggregating expert usage over a window of tokens restores predictability almost to the next-token ceiling. A prefetcher planning ahead needs every expert a branch uses anywhere in a window of $H$ tokens, and applying Eq. (2) to that set gives the **window ceiling**. Over a 64-token window, it lies between 0.89 and 0.95 on the five fully analyzed checkpoints, about as high as the next-token ceiling because per-step sampling noise averages out across tokens.
 
 A window also narrows the candidate set, especially on models with many experts. Within a 64-token window, one branch uses about a quarter of each layer's experts on Qwen3-Next-80B-A3B-Instruct, compared with nearly all on DeepSeek-V2-Lite-Chat (Figure 5c). Prior systems already keep working sets of this kind for neurons [14] and experts [48], and consecutive chain-of-thought stages activate coherent sets of experts [49].
 
