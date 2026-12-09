@@ -160,7 +160,7 @@ Past context tightly constrains expert routing one step ahead, and exact per-ste
 
 One step ahead, the past fixes most of the variation in expert activation across the sixteen MoE models. The median next-token ceiling $$\rho(1)$$ is about 0.90, and no chat model falls below 0.86. Measured by recall on the five fully analyzed checkpoints, a perfect predictor would identify about 95% of the selected experts one step ahead. Two estimates that err in opposite directions bracket this optimum. A plug-in estimate, which ranks experts by their frequency in the eight branches it is scored on, gives 94.3% to 96.4%, and holding out one branch at a time gives 93.2% to 95.7%.
 
-Beyond one step, exact route predictability drops at every lead on every model (Figure 3). The ceiling falls to a median $$\rho(64)$$ of 0.175, or about 18%, and even the most predictable chat model reaches only 0.33 at 64 steps ahead. Although consecutive tokens reuse experts [29], the exact route remains predictable only over a few dozen steps.
+Beyond one step, exact route predictability drops at every lead on every model (Figure 3). The ceiling falls to a median $$\rho(64)$$ of 0.176, or about 18%, and even the most predictable chat model reaches only 0.33 at 64 steps ahead. Although consecutive tokens reuse experts [29], the exact route remains predictable only over a few dozen steps.
 
 ![Ceiling Against Steps Ahead](/images/moe-routing/fig_ceiling.svg)
 
