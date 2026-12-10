@@ -100,7 +100,7 @@ $$
 \hat\rho = \frac{\hat\sigma_b^2}{\hat\sigma_b^2 + \hat\sigma_w^2}. \tag{4}
 $$
 
-The $$-\hat\sigma_w^2/K$$ term removes the sampling noise that eight branches leave in each branch mean. Without this correction, sampling noise would inflate the ceiling most at long leads. We estimate $$\kappa$$ on the same fork points. A predictor's squared error against the realized branches contains the irreducible noise $$\sigma_w^2$$, so we compare each prediction $$\hat q_j$$ with the branch mean $$\bar y_j$$ of its fork, whose own sampling error is independent of $$\hat q_j$$ and adds $$\sigma_w^2/K$$:
+The $$-\hat\sigma_w^2/K$$ term removes the sampling noise that eight branches leave in each branch mean. Without this correction, sampling noise would inflate the ceiling most at long leads. We estimate $$\kappa$$ on the test-prompt forks among these fork points. A predictor's squared error against the realized branches contains the irreducible noise $$\sigma_w^2$$, so we compare each prediction $$\hat q_j$$ with the branch mean $$\bar y_j$$ of its fork, whose own sampling error is independent of $$\hat q_j$$ and adds $$\sigma_w^2/K$$:
 
 $$
 \hat\kappa = 1 - \frac{\frac{1}{J}\sum_j \|\hat q_j - \bar y_j\|^2 - \hat\sigma_w^2/K}{\hat\sigma_b^2}. \tag{5}
@@ -176,7 +176,7 @@ $$
 
 where $$I_0$$ is the information at the fork point, $$I_\infty$$ is the part fixed by the prompt alone, and the **routing memory** $$\tau$$ is the number of steps needed for the information above that floor to fall by a factor of $$e$$.
 
-Within the gpt-oss, Qwen3, and GLM-4.5 families, larger models have longer routing memory, whereas rankings across labs do not follow model size (Figure 4). In the same family, gpt-oss-120b exceeds gpt-oss-20b, and Qwen3-Next-80B-A3B-Instruct exceeds the two Qwen3-30B-A3B checkpoints and reaches the longest routing memory at 15.5 steps. Across labs, Ling-mini-2.0, with 1.4B active parameters, has a longer routing memory than GLM-4.5 and MiMo-V2.6-Flash, joining the five fully analyzed checkpoints and Qwen3-Next-80B-A3B-Instruct in the longest-memory group. At the lower end, gpt-oss-20b, OLMoE-1B-7B-0125-Instruct, DeepSeek-V2-Lite-Chat, Inkling-2-Mini, and Kimi-Linear-48B-A3B-Instruct have the shortest routing memory, between 6.9 and 8.7 steps. The four largest chat models sit between the two groups.
+Within the gpt-oss and Qwen3 families, larger models have longer routing memory, whereas rankings across labs do not follow model size (Figure 4). In the same family, gpt-oss-120b exceeds gpt-oss-20b, and Qwen3-Next-80B-A3B-Instruct exceeds the two Qwen3-30B-A3B checkpoints and reaches the longest routing memory at 15.5 steps. Across labs, Ling-mini-2.0, with 1.4B active parameters, reaches 13.8 steps, longer than every model above 100B total parameters. The sixteen MoE models fall into three groups whose confidence intervals do not overlap. Qwen3-Next-80B-A3B-Instruct, Ling-mini-2.0, Qwen3-30B-A3B-Instruct-2507, Instella-MoE-16B-A3B-Think, and Qwen3-30B-A3B-Thinking-2507 keep routing memory for 12.1 to 15.5 steps. GLM-4.5-Air, MiMo-V2.6-Flash, GLM-4.5, Instella-MoE-16B-A3B-SFT, and Moonlight-16B-A3B-Instruct sit between 10.2 and 10.8 steps. The shortest routing memory, between 6.9 and 9.2 steps, belongs to gpt-oss-20b, OLMoE-1B-7B-0125-Instruct, DeepSeek-V2-Lite-Chat, Inkling-2-Mini, Kimi-Linear-48B-A3B-Instruct, and gpt-oss-120b.
 
 ![Per-Model Ceiling, Routing Memory, and Linear Captured Share](/images/moe-routing/fig_overview.svg)
 
@@ -188,18 +188,18 @@ Within the gpt-oss, Qwen3, and GLM-4.5 families, larger models have longer routi
 |---|---:|---:|---:|---:|---:|
 | OLMoE-1B-7B-0125-Instruct | 0.90 | 0.18 | 7.2 | 0.46 | 66% |
 | DeepSeek-V2-Lite-Chat | 0.86 | 0.12 | 7.4 | 0.33 | 53% |
-| DeepSeek-V3-Base | 0.79 | 0.10 | 4.4 | 0.17 | 33% |
-| DeepSeek-R1-Zero | 0.87 | 0.10 | 8.6 | 0.15 | 34% |
-| Instella-MoE-16B-A3B-SFT | 0.90 | 0.17 | 10.8 | 0.40 | 60% |
+| DeepSeek-V3-Base | 0.77 | 0.12 | 4.4 | 0.17 | 33% |
+| DeepSeek-R1-Zero | 0.87 | 0.09 | 8.6 | 0.15 | 34% |
+| Instella-MoE-16B-A3B-SFT | 0.90 | 0.16 | 10.8 | 0.40 | 60% |
 | Instella-MoE-16B-A3B-Think | 0.92 | 0.18 | 13.5 | 0.39 | 61% |
-| Moonlight-16B-A3B-Instruct | 0.91 | 0.27 | 10.8 | 0.52 | 69% |
+| Moonlight-16B-A3B-Instruct | 0.92 | 0.27 | 10.8 | 0.52 | 69% |
 | Kimi-Linear-48B-A3B-Instruct | 0.89 | 0.18 | 8.7 | 0.23 | 42% |
 | Ling-mini-2.0 | 0.94 | 0.25 | 13.8 | 0.27 | 46% |
 | gpt-oss-20b | 0.87 | 0.16 | 6.9 | 0.51 | 70% |
 | gpt-oss-120b | 0.90 | 0.15 | 9.2 | 0.33 | 53% |
 | Inkling-2-Mini | 0.88 | 0.17 | 7.7 | 0.36 | 60% |
 | Qwen3-30B-A3B-Instruct-2507 | 0.94 | 0.33 | 13.6 | 0.46 | 65% |
-| Qwen3-30B-A3B-Thinking-2507 | 0.93 | 0.22 | 12.1 | 0.49 | 67% |
+| Qwen3-30B-A3B-Thinking-2507 | 0.92 | 0.21 | 12.1 | 0.49 | 67% |
 | Qwen3-Next-80B-A3B-Instruct | 0.95 | 0.30 | 15.5 | 0.30 | 49% |
 | GLM-4.5-Air | 0.89 | 0.12 | 10.2 | 0.25 | 46% |
 | GLM-4.5 | 0.90 | 0.12 | 10.7 | 0.24 | 45% |
@@ -290,18 +290,18 @@ Per step, post-training lengthens routing memory across all six families that re
 | Instella-MoE-16B-A3B-Pretrain† | 0.87 | 0.23 | 7.0 | 0.40 |
 | Instella-MoE-16B-A3B-Midtrain† | 0.89 | 0.28 | 7.2 | 0.41 |
 | Instella-MoE-16B-A3B-Base† | 0.88 | 0.29 | 6.6 | 0.40 |
-| Instella-MoE-16B-A3B-SFT | 0.90 | 0.17 | 10.8 | 0.40 |
+| Instella-MoE-16B-A3B-SFT | 0.90 | 0.16 | 10.8 | 0.40 |
 | Instella-MoE-16B-A3B-DPO† | 0.91 | 0.17 | 10.6 | 0.35 |
 | Instella-MoE-16B-A3B-Think | 0.92 | 0.18 | 13.5 | 0.39 |
 | Moonlight-16B-A3B (Base)† | 0.89 | 0.35 | 7.2 | 0.45 |
-| Moonlight-16B-A3B-Instruct | 0.91 | 0.27 | 10.8 | 0.52 |
+| Moonlight-16B-A3B-Instruct | 0.92 | 0.27 | 10.8 | 0.52 |
 | Kimi-Linear-48B-A3B-Base | 0.83 | 0.21 | 5.4 | 0.27 |
 | Kimi-Linear-48B-A3B-Instruct | 0.89 | 0.18 | 8.7 | 0.23 |
 | Ling-mini-base-2.0 | 0.89 | 0.23 | 7.7 | 0.32 |
 | Ling-mini-2.0 | 0.94 | 0.25 | 13.8 | 0.27 |
 | Qwen3-30B-A3B-Base | 0.91 | 0.29 | 11.2 | 0.35 |
 | Qwen3-30B-A3B-Instruct-2507 | 0.94 | 0.33 | 13.6 | 0.46 |
-| Qwen3-30B-A3B-Thinking-2507 | 0.93 | 0.22 | 12.1 | 0.49 |
+| Qwen3-30B-A3B-Thinking-2507 | 0.92 | 0.21 | 12.1 | 0.49 |
 
 ## 6. Expert Caching and Batching with Predicted Routes
 
