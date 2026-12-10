@@ -20,9 +20,9 @@ Mixture-of-Experts (MoE) models have pushed the frontier of open language models
 
 **Key Takeaways**
 
-- **Most Next-Token Routing Is Fixed by the Past.** Across sixteen chat models, the decoding history fixes most of the variation in which experts the next token uses, and that share falls steadily over the next several dozen steps. On the eleven models whose decoding path was saved, the same experts still keep returning.
-- **Trained Predictors Recover About Half of the Predictability.** On the five fully analyzed checkpoints, our best predictor names about 70% of the selected experts one step ahead, where a perfect predictor would name about 95%. No larger predictor we tried closed the remainder, which hinges on the token that has not been sampled yet.
-- **Prediction Pays Off on the Edge and over Windows of Tokens.** Predicted routes cut modeled decode time when a single user caches experts over a slow link, compared with evicting the least recently or least frequently used expert. Batching gains little, because grouping requests by predicted routes barely improves load balance across GPUs.
+- **Most Next-Token Routing Is Fixed by the Past.** For the next token, the past fixes a median of about 90% of routing variance across the sixteen chat models, falling to about 18% at 64 steps ahead (Figure 1). On the eleven models whose decoding path was saved, the same experts keep returning long after the exact picks are lost. Across the nineteen checkpoints of six families that have released training stages (Table 3), post-training makes routing information persist longer.
+- **Trained Predictors Recover About Half of the Predictability.** On the five fully analyzed checkpoints, a trained predictor recovers about half of the next-token predictability and names about 70% of the selected experts one step ahead, where a perfect predictor would name about 95%. No larger predictor we tried closed the remainder, which depends on tokens not yet sampled.
+- **Prediction Pays Off on the Edge and over Windows of Tokens.** For a single user caching experts over a slow link, predicted routes save 12% to 14% of modeled decode time over evicting the least recently or least frequently used expert. Batching gains little, because grouping requests by predicted routes barely improves load balance across GPUs.
 
 The paper is on arXiv as [2612.13265](https://arxiv.org/abs/2612.13265). The code, results, and trained predictors are at [github.com/DaizeDong/moe-routing-predictability](https://github.com/DaizeDong/moe-routing-predictability).
 
