@@ -60,11 +60,6 @@ How far ahead routing is predictable remains unmeasured. Existing expert predict
 
 We separate predictor weakness from future sampling by decomposing routing variance across forked branches. A single *decoding path* shows only one of the futures a state could have produced, mixing a predictor's error with the randomness of sampling. By forking a decoding state into eight sampled *branches* that share their history and differ only in what they sample, we split routing variance into the part the past fixes and the part future sampling decides. The share fixed by the past is the *ceiling*, and the fraction of the ceiling a concrete predictor reaches is its *captured share* $$\kappa$$. We measure the ceiling and a linear predictor's captured share on eighteen MoE models, sixteen chat and two non-chat, and attribute the predictable part to signals by layer and by step on the five fully analyzed checkpoints and six further models.
 
-We report three findings.
-
-- **Near-Term Routing Is Tightly Fixed and Decays Sharply with Distance.** For the next token, the past fixes a median of about 90% of routing variance across the sixteen chat models, falling to about 18% at 64 steps ahead (Figure 1). On the eleven models whose decoding path was saved, the same experts recur long after the exact picks are lost. Across the nineteen checkpoints of six families that have released training stages (Table 3), post-training makes routing information persist longer in each family.
-- **Trained Predictors Recover About Half of the Next-Token Ceiling.** For five of the sixteen chat models, we carry out full predictor training and evaluation. On these five fully analyzed checkpoints, a trained predictor recovers about half of the next-token ceiling and identifies about 70% of the selected experts, compared with about 95% for a perfect predictor. No larger predictor closes the remainder. That portion depends on tokens not yet sampled.
-- **In Expert Loading, Prediction Pays Off on the Edge and over Windows of Tokens.** For a single user over a slow link, caching experts with predicted routes saves 12% to 14% of modeled decode time over evicting the least recently or least frequently used expert. Batching sees little gain from routing prediction.
 
 ## 2. Method
 
