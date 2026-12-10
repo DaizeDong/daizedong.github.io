@@ -102,14 +102,7 @@ The three neural predictors are trained as multi-label classifiers with binary c
 
 ## 3. Experimental Setup
 
-**Models.** We measure the ceiling across eighteen MoE models from ten labs (Table 1).
-
-- **Chat Models.** Sixteen are chat models spanning 6.9B to 355B total parameters.
-- **Non-Chat Models.** Two non-chat models, DeepSeek-V3-Base and DeepSeek-R1-Zero, extend the ceiling and linear-predictor analyses to 671B parameters.[^dsv3]
-- **Fully Analyzed Checkpoints.** Trained nonlinear predictors, the ceiling over a window of tokens, and the caching experiments run on five fully analyzed checkpoints. These are Instella-MoE-16B-A3B-SFT, Instella-MoE-16B-A3B-Think, Moonlight-16B-A3B-Instruct, Qwen3-30B-A3B-Instruct-2507, and Qwen3-30B-A3B-Thinking-2507.
-- **Batching Checkpoints.** The batching experiments use one checkpoint per family among them, namely Instella-MoE-16B-A3B-SFT, Moonlight-16B-A3B-Instruct, and Qwen3-30B-A3B-Thinking-2507.
-- **Further Models.** Applying later layers' routers to an earlier hidden state, refitting the linear predictor without one signal family, averaging the routes of hindsight branches, and the first steps of adding information from step $t+N$ also cover six further models. That group consists of OLMoE-1B-7B-0125-Instruct, DeepSeek-V2-Lite-Chat, Kimi-Linear-48B-A3B-Instruct, Ling-mini-2.0, gpt-oss-20b, and Inkling-2-Mini.
-- **Saved Decoding Paths.** Measuring how often experts return along a decoding path requires the full path, saved for the eleven chat models outside the five fully analyzed checkpoints.
+**Models.** We trace eighteen MoE models from ten labs (Table 1): sixteen chat models from 6.9B to 355B total parameters, and two non-chat models, DeepSeek-V3-Base and DeepSeek-R1-Zero, which extend the ceiling and linear-predictor analyses to 671B.[^dsv3] Trained nonlinear predictors, the ceiling over a window of tokens, and the caching experiments run on five fully analyzed checkpoints: Instella-MoE-16B-A3B-SFT, Instella-MoE-16B-A3B-Think, Moonlight-16B-A3B-Instruct, Qwen3-30B-A3B-Instruct-2507, and Qwen3-30B-A3B-Thinking-2507. Batching uses one of them per family. Applying later layers' routers to an earlier hidden state, refitting the linear predictor without one signal family, averaging the routes of hindsight branches, and the first steps of adding information from step $t+N$ also cover six further models: OLMoE-1B-7B-0125-Instruct, DeepSeek-V2-Lite-Chat, Kimi-Linear-48B-A3B-Instruct, Ling-mini-2.0, gpt-oss-20b, and Inkling-2-Mini. How often experts return along a decoding path is measured on the eleven chat models outside the five fully analyzed checkpoints, whose full decoding paths were saved.
 
 [^dsv3]: DeepSeek-V3-Base and DeepSeek-R1-Zero come from an earlier collection with its own prompt pool and split, with features stored after BF16 normalization.
 
