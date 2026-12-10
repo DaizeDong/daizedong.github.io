@@ -1,6 +1,6 @@
 # Home page "News" rows, newest first. text is Markdown.
 - date: "2026.12"
-  text: "New blog and technical report: [How Predictable Is Expert Routing in MoE Models?](/posts/2026/12/moe-routing-predictability/) We measure how much of future expert routing the past decides, across sixteen MoE models. [Code](https://github.com/DaizeDong/moe-routing-predictability)"
+  text: "New blog and technical report: [How Predictable Is Expert Routing in MoE Models?](/posts/2026/12/moe-routing-predictability/) We measure how much of future expert routing the past decides, across sixteen MoE models. [arXiv](https://arxiv.org/abs/2612.13265) [Code](https://github.com/DaizeDong/moe-routing-predictability)"
 - date: "2026.05"
   text: "Our new preprint [PR2: Predictive Routing Replay for MoE-Based LLM Reinforcement Learning](https://arxiv.org/abs/2606.00395) is available on arXiv."
 - date: "2026.05"

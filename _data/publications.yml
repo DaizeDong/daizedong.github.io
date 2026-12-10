@@ -3,6 +3,20 @@
 # venue_full is the citation line (Markdown); venue is the short form.
 # id names the paper for the "Ask AI" chat; arxiv is used to build its context.
 
+- title: "How Predictable Is Expert Routing in MoE Models?"
+  id: moe-routing-predictability
+  arxiv: "2612.13265"
+  authors: "Daize Dong, Ximeng Sun, Shwai He, Huanwei Di, Ang Li, Hongyi Wang, Jiang Liu"
+  venue: "arXiv 2026"
+  venue_full: "arXiv preprint, 2026"
+  kind: preprint
+  selected: true
+  tags: [Mixture-of-Experts, Efficient Inference]
+  links:
+    - { name: Paper, url: "https://arxiv.org/abs/2612.13265" }
+    - { name: Blog, url: "/posts/2026/12/moe-routing-predictability/" }
+    - { name: Code, url: "https://github.com/DaizeDong/moe-routing-predictability" }
+
 - title: "PR2: Predictive Routing Replay for MoE-Based LLM Reinforcement Learning"
   id: pr2
   arxiv: "2606.00395"
