@@ -58,7 +58,7 @@ Frontier open-weight models such as DeepSeek-V4, Kimi K3, Qwen3.8, GLM-5, and In
 
 How far ahead routing is predictable remains unmeasured. Existing expert predictors target the current token and see at most a few layers ahead, because once that token is known its experts are already fixed [25, 26, 27, 28]. Looking further ahead means predicting experts for tokens not yet generated, where part of the route remains open until future tokens are sampled. Prior studies show that consecutive tokens reuse experts [29, 30] and that future experts can be speculated from internal states [31, 32], confirming that some future routing signal exists. Those correlations do not reveal how much of the future route the past determines, leaving no way to distinguish a weak predictor from a route the past leaves open. We therefore ask *how much of a model's future computation is already decided by its past*.
 
-We separate predictor weakness from future sampling by decomposing routing variance across forked branches. A single *decoding path* shows only one of the futures a state could have produced, mixing a predictor's error with the randomness of sampling. By forking a decoding state into eight sampled *branches* that share their history and differ only in what they sample, we split routing variance into the part the past fixes and the part future sampling decides. The share fixed by the past is the *ceiling*, and the fraction of the ceiling a concrete predictor reaches is its *captured share* $$\kappa$$. We measure the ceiling and a linear predictor's captured share on eighteen MoE models, sixteen chat and two non-chat. We also evaluate trained predictors and caching on five fully analyzed checkpoints, attribute the predictable part to signals by layer and by step on those five and six further models, save decoding paths on eleven models, and compare nineteen checkpoints of six families that have released training stages.
+We separate predictor weakness from future sampling by decomposing routing variance across forked branches. A single *decoding path* shows only one of the futures a state could have produced, mixing a predictor's error with the randomness of sampling. By forking a decoding state into eight sampled *branches* that share their history and differ only in what they sample, we split routing variance into the part the past fixes and the part future sampling decides. The share fixed by the past is the *ceiling*, and the fraction of the ceiling a concrete predictor reaches is its *captured share* $$\kappa$$. We measure the ceiling and a linear predictor's captured share on eighteen MoE models, sixteen chat and two non-chat. We also evaluate trained predictors and caching on five fully analyzed checkpoints, attribute the predictable part to signals by layer and by step on those five and six further models, save the decoding paths of the eleven chat models outside those five, and compare nineteen checkpoints of six families that have released training stages.
 
 
 ## 2. Method
@@ -70,7 +70,7 @@ We decode with sampling, as chat models are served, making future expert routing
 Total routing variance splits into a part fixed by the past and a part created by future sampling. Under squared error, the best possible prediction is the conditional mean $$q = \mathbb{E}[y_{t+N} \mid \mathcal{F}_t]$$, the probability that each expert is selected given the past, averaged over future sampling. With $$\operatorname{Var}(v) = \mathbb{E}\,\|v - \mathbb{E}v\|^2$$ summed over all layers and experts and evaluated over decoding states and sampling, routing variance decomposes as
 
 $$
-\operatorname{Var}(y_{t+N}) = \underbrace{\operatorname{Var}(q)}_{\sigma_b^2:\ \text{fixed by the past}} + \underbrace{\mathbb{E}\,\|y_{t+N} - q\|^2}_{\sigma_w^2:\ \text{decided by future sampling}}. \tag{1}
+\operatorname{Var}(y_{t+N}) = \underbrace{\operatorname{Var}(q)}_{\sigma_b^2:\ \text{fixed by the past}} + \underbrace{\mathbb{E}\,\|y_{t+N} - q\|^2}_{\sigma_w^2:\ \text{decided by future sampling}} \tag{1}
 $$
 
 A predictor can in principle explain the first term, the variation in expected expert usage across decoding states. No predictor can account for $$\sigma_w^2$$, the spread created by future sampling from the same state. The ceiling is the share of routing variance fixed by the past,
@@ -99,7 +99,7 @@ $$
 \hat\rho = \frac{\hat\sigma_b^2}{\hat\sigma_b^2 + \hat\sigma_w^2}. \tag{4}
 $$
 
-The $$-\hat\sigma_w^2/K$$ term removes the sampling noise that eight branches leave in each branch mean. Without this correction, sampling noise would inflate the ceiling most at long leads. We estimate $$\kappa$$ on the test-prompt forks among these fork points. A predictor's squared error against the realized branches contains the irreducible noise $$\sigma_w^2$$, so we compare each prediction $$\hat q_j$$ with the branch mean $$\bar y_j$$ of its fork, whose own sampling error is independent of $$\hat q_j$$ and adds $$\sigma_w^2/K$$:
+The $$-\hat\sigma_w^2/K$$ term removes the sampling noise that eight branches leave in each branch mean. Without this correction, sampling noise would inflate the ceiling most at long leads. We estimate $$\kappa$$ on the forks of held-out test prompts (Section 3). A predictor's squared error against the realized branches contains the irreducible noise $$\sigma_w^2$$, so we compare each prediction $$\hat q_j$$ with the branch mean $$\bar y_j$$ of its fork, whose own sampling error is independent of $$\hat q_j$$ and adds $$\sigma_w^2/K$$:
 
 $$
 \hat\kappa = 1 - \frac{\frac{1}{J}\sum_j \|\hat q_j - \bar y_j\|^2 - \hat\sigma_w^2/K}{\hat\sigma_b^2}. \tag{5}
@@ -111,13 +111,13 @@ $$
 
 ### 2.3 Predictors
 
-Following ExpertFlow and Read-ME [26, 27], we test how much of the ceiling is recoverable by training all-layer predictors that read the state at step $$t$$ and score every expert of every layer in one pass, shifting the target from the current token to step $$t+N$$. Their inputs draw from five signal families, namely recent routing, the routers of later layers applied to an earlier hidden state, hidden states, attention, and the next-token distribution.
+Following ExpertFlow [27] and Read-ME [26], we test how much of the ceiling is recoverable by training all-layer predictors that read the state at step $$t$$ and score every expert of every layer in one pass, shifting the target from the current token to step $$t+N$$. Their inputs draw from five signal families, namely recent routing, the routers of later layers applied to an earlier hidden state, hidden states, attention, and the next-token distribution.
 
-Recent routing covers the current selection, moving averages at several time scales, and expert-to-expert transition tables from the target and other layers. The *router lens* applies the routers of later layers to an earlier hidden state. Hidden states are residual-stream states at several layers, with their projections onto each router's row space. Attention covers past routing weighted by attention and signals of individual attention heads. The next-token distribution contributes its 50 largest probabilities.
+Recent routing covers the current selection, moving averages at several time scales, and expert-to-expert transition tables from the target and other layers. The second family, the *router lens*, is named by analogy with the logit lens [33] and the tuned lens [34]. Hidden states are residual-stream states at several layers, with their projections onto each router's row space. Attention covers past routing weighted by attention and signals of individual attention heads. The next-token distribution contributes its 50 largest probabilities.
 
 We compare four predictors of increasing capacity over these five families. Each outputs, for every expert in every layer, the probability that the expert is selected at step $$t+N$$.
 
-- **Linear.** The simplest, called the *linear predictor*, applies ridge regression over all signals. Ridge regression minimizes squared error with an $$L_2$$ penalty.
+- **Linear Predictor.** The simplest, called the *linear predictor*, applies ridge regression over all signals. Ridge regression minimizes squared error with an $$L_2$$ penalty.
 - **Streaming Multilayer Perceptron.** A streaming Multilayer Perceptron (MLP) over the current state and recent routing.
 - **Streaming Transformer.** A one-layer streaming Transformer about the size of the Read-ME router. The streaming Transformer attends over the history of hidden states and their routing.
 - **Searched Transformer.** A searched Transformer whose shape is tuned for each model and lead. The searched Transformer is tuned stage by stage over depth, width, input layers, window length, and whether it reads the next-token distribution, and for the next token it settles on two or four layers and a width of 512 or 1024.
@@ -126,31 +126,31 @@ The three neural predictors are trained as multi-label classifiers with binary c
 
 ## 3. Experimental Setup
 
-**Models.** We trace eighteen MoE models from ten labs (Table 1): sixteen chat models from 6.9B to 355B total parameters, and two non-chat models, DeepSeek-V3-Base and DeepSeek-R1-Zero, which extend the ceiling and linear-predictor analyses to 671B.[^dsv3] Trained nonlinear predictors, the ceiling over a window of tokens, and the caching experiments run on five fully analyzed checkpoints: Instella-MoE-16B-A3B-SFT, Instella-MoE-16B-A3B-Think, Moonlight-16B-A3B-Instruct, Qwen3-30B-A3B-Instruct-2507, and Qwen3-30B-A3B-Thinking-2507. Batching uses one of them per family. Applying later layers' routers to an earlier hidden state, refitting the linear predictor without one signal family, averaging the routes of hindsight branches, and the first steps of adding information from step $$t+N$$ also cover six further models: OLMoE-1B-7B-0125-Instruct, DeepSeek-V2-Lite-Chat, Kimi-Linear-48B-A3B-Instruct, Ling-mini-2.0, gpt-oss-20b, and Inkling-2-Mini. We measure how often experts return along a decoding path on the eleven chat models outside the five fully analyzed checkpoints, whose full decoding paths were saved.
+**Models.** We trace eighteen MoE models from ten labs (Table 1): sixteen chat models from 6.9B to 355B total parameters, and two non-chat models, DeepSeek-V3-Base and DeepSeek-R1-Zero, which extend the ceiling and linear-predictor analyses to 671B.[^dsv3] Trained nonlinear predictors, the ceiling over a window of tokens, and the caching experiments run on five fully analyzed checkpoints: Instella-MoE-16B-A3B-SFT, Instella-MoE-16B-A3B-Think, Moonlight-16B-A3B-Instruct, Qwen3-30B-A3B-Instruct-2507, and Qwen3-30B-A3B-Thinking-2507. Batching uses one of them per family. The router lens, refitting the linear predictor without one signal family, averaging the routes of four other branches of the same fork, and adding the true tokens up to step $$t+N$$ to a predictor's inputs also cover six further models: OLMoE-1B-7B-0125-Instruct, DeepSeek-V2-Lite-Chat, Kimi-Linear-48B-A3B-Instruct, Ling-mini-2.0, gpt-oss-20b, and Inkling-2-Mini. We measure how often experts return along the decoding path that the forks branch from on the eleven chat models outside the five fully analyzed checkpoints, whose forking runs saved the routing along that path, while those of the five kept only its tokens.
 
 [^dsv3]: DeepSeek-V3-Base and DeepSeek-R1-Zero come from an earlier collection with its own prompt pool and split, with features stored after BF16 normalization.
 
-**Table 1. Models We Trace.** Models are grouped by lab and ordered by size. Instella-MoE-16B-A3B and Qwen3-30B-A3B each contribute two chat checkpoints, and DeepSeek-V3-Base and DeepSeek-R1-Zero share a row. Every later table and figure keeps this order and colors models by lab, drawing a lab's second model dashed or hatched and its third dotted.
+**Table 1. Models We Trace.** Models are grouped by lab and ordered by size. Every later table and figure keeps this order and colors models by lab, drawing a lab's second model dashed or hatched and its third dotted.
 
-| Model | Lab | Total / Active Params | MoE Layers | Experts $$E$$ | Active Experts $$k$$ |
+| Model | Lab | Total / Active Params | MoE Layers | Experts $$E$$ | Active $$k$$ |
 |---|---|---:|---:|---:|---:|
-| OLMoE-1B-7B-0125-Instruct [33] | Ai2 | 6.9B / 1.3B | 16 | 64 | 8 |
-| DeepSeek-V2-Lite-Chat [34] | DeepSeek | 15.7B / 2.4B | 26 | 64 | 6 |
-| DeepSeek-V3-Base, DeepSeek-R1-Zero [35, 36] | DeepSeek | 671B / 37B | 58 | 256 | 8 |
-| Instella-MoE-16B-A3B-SFT, Instella-MoE-16B-A3B-Think [37] | AMD | 16B / 2.8B | 26 | 64 | 6 |
-| Moonlight-16B-A3B-Instruct [38] | Moonshot AI | 16B / 3.0B | 26 | 64 | 6 |
-| Kimi-Linear-48B-A3B-Instruct [39] | Moonshot AI | 48B / 3.0B | 26 | 256 | 8 |
-| Ling-mini-2.0 [40] | inclusionAI | 16.3B / 1.4B | 19 | 256 | 8 |
-| gpt-oss-20b [41] | OpenAI | 21B / 3.6B | 24 | 32 | 4 |
-| gpt-oss-120b [41] | OpenAI | 117B / 5.1B | 36 | 128 | 4 |
-| Inkling-2-Mini [42] | Thinking Machines | 26.4B / 3.4B | 24 | 128 | 8 |
-| Qwen3-30B-A3B-Instruct-2507, Qwen3-30B-A3B-Thinking-2507 [43] | Qwen | 30.5B / 3.3B | 48 | 128 | 8 |
-| Qwen3-Next-80B-A3B-Instruct [44] | Qwen | 80B / 3B | 48 | 512 | 10 |
-| GLM-4.5-Air [45] | Z.ai | 106B / 12B | 45 | 128 | 8 |
-| GLM-4.5 [45] | Z.ai | 355B / 32B | 89 | 160 | 8 |
-| MiMo-V2.6-Flash [46] | Xiaomi | 309B / 15B | 47 | 256 | 8 |
+| OLMoE-1B-7B-0125-Instruct [35] | Ai2 | 6.9B / 1.3B | 16 | 64 | 8 |
+| DeepSeek-V2-Lite-Chat [36] | DeepSeek | 15.7B / 2.4B | 26 | 64 | 6 |
+| DeepSeek-V3-Base, DeepSeek-R1-Zero [37, 38] | DeepSeek | 671B / 37B | 58 | 256 | 8 |
+| Instella-MoE-16B-A3B-SFT, Instella-MoE-16B-A3B-Think [39] | AMD | 16B / 2.8B | 26 | 64 | 6 |
+| Moonlight-16B-A3B-Instruct [40] | Moonshot AI | 16B / 3.0B | 26 | 64 | 6 |
+| Kimi-Linear-48B-A3B-Instruct [41] | Moonshot AI | 48B / 3.0B | 26 | 256 | 8 |
+| Ling-mini-2.0 [42] | inclusionAI | 16.3B / 1.4B | 19 | 256 | 8 |
+| gpt-oss-20b [43] | OpenAI | 21B / 3.6B | 24 | 32 | 4 |
+| gpt-oss-120b [43] | OpenAI | 117B / 5.1B | 36 | 128 | 4 |
+| Inkling-2-Mini [44] | Thinking Machines | 26.4B / 3.4B | 24 | 128 | 8 |
+| Qwen3-30B-A3B-Instruct-2507, Qwen3-30B-A3B-Thinking-2507 [45] | Qwen | 30.5B / 3.3B | 48 | 128 | 8 |
+| Qwen3-Next-80B-A3B-Instruct [46] | Qwen | 80B / 3.0B | 48 | 512 | 10 |
+| GLM-4.5-Air [47] | Z.ai | 106B / 12B | 45 | 128 | 8 |
+| GLM-4.5 [47] | Z.ai | 355B / 32B | 89 | 160 | 8 |
+| MiMo-V2.6-Flash [48] | Xiaomi | 309B / 15B | 47 | 256 | 8 |
 
-**Prompts.** We draw 1,000 chat prompts with quotas by domain and language, including code, conversation, Chinese instructions, math, medical questions, and structured data, and evaluate each of the sixteen chat models on up to these 1,000 prompts. Predictors for models outside the five fully analyzed checkpoints use a 400-prompt subset, with 280 for training and 120 for testing. Prompts pass through each model's own chat template with its default settings.[^glm]
+**Prompts.** We draw 1,000 chat prompts with quotas by domain and language, including code, conversation, Chinese instructions, math, medical questions, and structured data, and evaluate each of the sixteen chat models on up to 1,000 of these prompts. Predictors for models outside the five fully analyzed checkpoints use a 400-prompt subset, with 280 for training and 120 for testing. Prompts pass through each model's own chat template with its default settings.[^glm]
 
 [^glm]: For GLM-4.5, those defaults mean thinking mode.
 
@@ -164,33 +164,11 @@ The three neural predictors are trained as multi-label classifiers with binary c
 
 ## 4. Routing Predictability Across Leads
 
-Past context tightly constrains expert routing one step ahead, and exact per-step predictability decays within dozens of steps. Over a longer window of tokens, the active set of experts is also predictable from the past. At the current token, routing is already nearly solved across adjacent layers. Applying the router of layer $$\ell+1$$ to the hidden state entering layer $$\ell$$, as speculative expert loading in Mixtral offloading does [7, 47], picks about 83% of the experts layer $$\ell+1$$ selects on the five fully analyzed checkpoints without any training, and 77% to 89% on the six further models. We call this probe a router lens, by analogy with the logit lens [48] and the tuned lens [49]. Our models share the cross-layer structure Read-ME observed in Mixtral [26], and next-layer preloading succeeds in deployed systems for this reason [8, 15, 25].
+Past context tightly constrains expert routing one step ahead, and exact per-step predictability decays within dozens of steps. Over a longer window of tokens, the active set of experts is also predictable from the past. At the current token, routing is already nearly solved across adjacent layers. The router lens of Section 2.3, applying the router of layer $$\ell+1$$ to the hidden state entering layer $$\ell$$ as speculative expert loading in Mixtral offloading does [7, 49], picks about 83% of the experts layer $$\ell+1$$ selects on the five fully analyzed checkpoints without any training, and 77% to 89% on the six further models. Our models share the cross-layer structure Read-ME observed in Mixtral [26], and next-layer preloading succeeds in deployed systems for this reason [8, 15, 25].
 
 ### 4.1 Next-Token Ceiling and Its Decay
 
 One step ahead, the past fixes most of the variation in expert activation across the sixteen chat models. The median next-token ceiling $$\rho(1)$$ is about 0.90, and no chat model falls below 0.86 (Table 2). Measured by recall on the five fully analyzed checkpoints, a perfect predictor would identify about 95% of the selected experts one step ahead. Two estimates that err in opposite directions bracket this optimum. A plug-in estimate, which ranks experts by their frequency in the eight branches it is scored on, gives 94.3% to 96.4%, and holding out one branch at a time gives 93.2% to 95.7%.
-
-Beyond one step, exact route predictability drops at every lead on each of the sixteen chat models (Figure 3). The ceiling falls to a median $$\rho(64)$$ of 0.176, or about 18%, and even the most predictable chat model reaches only 0.33 at 64 steps ahead. Although consecutive tokens reuse experts [29], the exact route remains predictable only over a few dozen steps.
-
-![Ceiling Against Steps Ahead](/images/moe-routing/fig_ceiling.svg)
-
-**Figure 3.** Each curve is one of the sixteen chat models, with $$N$$ on a log scale.
-
-### 4.2 Routing Memory
-
-Models differ mainly in how fast the ceiling decays. To compare decay rates on a scale with a natural floor, we estimate the mutual information between the decoding state at a fork point and each expert's activation at $$t+N$$. Each estimate uses activation frequencies across branches with a jackknife bias correction, and we sum over experts and average over layers. We fit
-
-$$
-I(N) \approx I_\infty + (I_0 - I_\infty)\, e^{-N/\tau}, \tag{6}
-$$
-
-where $$I_0$$ is the information at the fork point, $$I_\infty$$ is the part fixed by the prompt alone, and the *routing memory* $$\tau$$ is the number of steps needed for the information above that floor to fall by a factor of $$e$$.
-
-Within the gpt-oss and Qwen3 families, larger models have longer routing memory, whereas rankings across labs do not follow model size (Figure 4). In the same family, gpt-oss-120b exceeds gpt-oss-20b, and Qwen3-Next-80B-A3B-Instruct exceeds the two Qwen3-30B-A3B checkpoints and reaches the longest routing memory at 15.5 steps. Across labs, Ling-mini-2.0, with 1.4B active parameters, reaches 13.8 steps, longer than every model above 100B total parameters. The sixteen chat models fall into three groups whose confidence intervals do not overlap. Qwen3-Next-80B-A3B-Instruct, Ling-mini-2.0, Qwen3-30B-A3B-Instruct-2507, Instella-MoE-16B-A3B-Think, and Qwen3-30B-A3B-Thinking-2507 keep routing memory for 12.1 to 15.5 steps. GLM-4.5-Air, MiMo-V2.6-Flash, GLM-4.5, Instella-MoE-16B-A3B-SFT, and Moonlight-16B-A3B-Instruct sit between 10.2 and 10.8 steps. The shortest routing memory, between 6.9 and 9.2 steps, belongs to gpt-oss-20b, OLMoE-1B-7B-0125-Instruct, DeepSeek-V2-Lite-Chat, Inkling-2-Mini, Kimi-Linear-48B-A3B-Instruct, and gpt-oss-120b.
-
-![Per-Model Ceiling, Routing Memory, and Linear Captured Share](/images/moe-routing/fig_overview.svg)
-
-**Figure 4.** Ceiling at $$N = 1$$ and $$N = 64$$, routing memory, and linear captured share at $$N = 1$$ for all eighteen MoE models. Table 2 lists the values.
 
 **Table 2. Per-Model Results.** Ceiling at $$N = 1$$ and $$N = 64$$, routing memory $$\tau$$ in steps, and the linear predictor's captured share $$\kappa$$ and top-$$k$$ recall at $$N = 1$$.
 
@@ -215,9 +193,31 @@ Within the gpt-oss and Qwen3 families, larger models have longer routing memory,
 | GLM-4.5 | 0.90 | 0.12 | 10.7 | 0.24 | 45% |
 | MiMo-V2.6-Flash | 0.91 | 0.17 | 10.2 | 0.27 | 48% |
 
+Beyond one step, exact route predictability drops at every lead on each of the sixteen chat models (Figure 3). The ceiling falls to a median $$\rho(64)$$ of 0.176, or about 18%, and even the most predictable chat model reaches only 0.33 at 64 steps ahead. Although consecutive tokens reuse experts [29], the exact route remains predictable only over a few dozen steps.
+
+![Ceiling Against Steps Ahead](/images/moe-routing/fig_ceiling.svg)
+
+**Figure 3.** Each curve is one of the sixteen chat models, with $$N$$ on a log scale.
+
+### 4.2 Routing Memory
+
+Models differ mainly in how fast the ceiling decays. To compare decay rates on a scale with a natural floor, we estimate the mutual information between the decoding state at a fork point and each expert's activation at $$t+N$$. Each estimate uses activation frequencies across branches with a jackknife bias correction, and we sum over experts and average over layers. We fit
+
+$$
+I(N) \approx I_\infty + (I_0 - I_\infty)\, e^{-N/\tau}, \tag{6}
+$$
+
+where $$I_0$$ is the information at the fork point, $$I_\infty$$ is the part fixed by the prompt alone, and the *routing memory* $$\tau$$ is the number of steps needed for the information above that floor to fall by a factor of $$e$$.
+
+Within the gpt-oss and Qwen3 families, larger models have longer routing memory, whereas rankings across labs do not follow model size (Figure 4). In the same family, gpt-oss-120b exceeds gpt-oss-20b, and Qwen3-Next-80B-A3B-Instruct exceeds the two Qwen3-30B-A3B checkpoints and reaches the longest routing memory at 15.5 steps. Across labs, Ling-mini-2.0, with 1.4B active parameters, reaches 13.8 steps, longer than every model above 100B total parameters. The sixteen chat models fall into three groups whose confidence intervals do not overlap. Qwen3-Next-80B-A3B-Instruct, Ling-mini-2.0, Qwen3-30B-A3B-Instruct-2507, Instella-MoE-16B-A3B-Think, and Qwen3-30B-A3B-Thinking-2507 keep routing memory for 12.1 to 15.5 steps. GLM-4.5-Air, MiMo-V2.6-Flash, GLM-4.5, Instella-MoE-16B-A3B-SFT, and Moonlight-16B-A3B-Instruct sit between 10.2 and 10.8 steps. The shortest routing memory, between 6.9 and 9.2 steps, belongs to gpt-oss-20b, OLMoE-1B-7B-0125-Instruct, DeepSeek-V2-Lite-Chat, Inkling-2-Mini, Kimi-Linear-48B-A3B-Instruct, and gpt-oss-120b.
+
+![Per-Model Ceiling, Routing Memory, and Linear Captured Share](/images/moe-routing/fig_overview.svg)
+
+**Figure 4.** Ceiling at $$N = 1$$ and $$N = 64$$, routing memory, and linear captured share at $$N = 1$$ for all eighteen MoE models. Table 2 lists the values.
+
 ### 4.3 Expert Recurrence
 
-The same experts keep returning along a decoding path long after branches diverge on the exact route. We measure *return lift* as how many times more likely than chance an expert selected at step $$t$$ is to be selected again at step $$t+N$$ along the decoding path, and *branch agreement* as the share of experts chosen by any of a fork's eight branches that all eight select. At the median across the eleven models whose decoding path was saved, a selected expert is about 7 times as likely as chance to return one step later and still 3.9 times as likely 64 steps later, with lift above chance on each of these models (Figure 5a). Return lift is largest on models with many experts per layer, such as Qwen3-Next-80B-A3B-Instruct, where a random expert is rarely selected. By contrast, branch agreement starts at 69% to 85% right after a fork and nearly vanishes by 64 steps on all sixteen chat models, tracking the ceiling (Figure 5b).
+The same experts keep returning along a decoding path long after branches diverge on the exact route. We measure *return lift* as how many times more likely than chance an expert selected at step $$t$$ is to be selected again at step $$t+N$$ along the decoding path, and *branch agreement* as the share of experts chosen by any of a fork's eight branches that all eight select. At the median across the eleven models whose decoding path was saved, a selected expert is 7.0 times as likely as chance to return one step later and still 3.9 times as likely 64 steps later, with lift above chance on each of these models (Figure 5a). Return lift is largest on models with many experts per layer, such as Qwen3-Next-80B-A3B-Instruct, where a random expert is rarely selected. By contrast, branch agreement starts at 69% to 85% right after a fork and nearly vanishes by 64 steps on all sixteen chat models, tracking the ceiling (Figure 5b).
 
 ![Expert Recurrence, Branch Agreement, and Window Usage](/images/moe-routing/fig_experts.svg)
 
@@ -235,33 +235,33 @@ Trained predictors recover about half of the predictable routing variance one st
 
 ### 5.1 Best Predictor
 
-The best predictor captures its largest share one step ahead, while at 16 steps the linear predictor leads (Figure 6). On the five fully analyzed checkpoints, captured share is $$\kappa = 0.55$$ one step ahead, 0.39 at $$N = 2$$, 0.26 at $$N = 4$$, and 0.35 at $$N = 16$$. One step ahead, it identifies about 70% of selected experts, against a perfect-predictor recall of about 95%.
+The best predictor captures its largest share one step ahead, while at 16 steps the linear predictor leads (Section 5.2). On the five fully analyzed checkpoints, captured share is $$\kappa = 0.55$$ one step ahead, 0.39 at $$N = 2$$, 0.26 at $$N = 4$$, and 0.35 at $$N = 16$$ (Figure 6). One step ahead, it identifies about 70% of selected experts, against a perfect-predictor recall of about 95%.
 
 ![Routing Variance Split by the Best Predictor](/images/moe-routing/fig_captured.svg)
 
-**Figure 6.** Each bar splits routing variance at one lead into what the best predictor explains in coral, the predictable part it misses in violet, and what no predictor can explain in gray, with $$\kappa$$ above. Later figures keep coral for deployable predictors and violet for information from later steps.
+**Figure 6.** Each bar splits routing variance at one lead into what the best predictor explains in coral, the predictable part it misses in violet, and what no predictor can explain in gray, with $$\kappa$$ above. Figures 8, 10, and 13 keep coral for deployable predictors, and Figure 10 uses violet for information from later steps.
 
 Captured share varies across model families and changes little between instruction-tuned and reasoning-tuned checkpoints of the same family (Figure 7). One step ahead, the best predictor reaches about 0.6 on Moonlight-16B-A3B-Instruct and the two Qwen3-30B-A3B checkpoints, and about 0.45 on the two Instella-MoE-16B-A3B checkpoints.
 
 ![Best Predictor's Captured Share per Checkpoint](/images/moe-routing/fig_models_kappa.svg)
 
-**Figure 7.** Captured share of the best predictor at $$N = 1, 2, 4,$$ and $$16$$, from dark to light, on the five fully analyzed checkpoints.
+**Figure 7.** Captured share of the best predictor at $$N = 1, 2, 4,$$ and $$16$$ on the five fully analyzed checkpoints.
 
 How much of the routing the past fixes and how much a predictor recovers are separate properties of a model. One step ahead, the linear predictor captures only 0.23 to 0.30 on Kimi-Linear-48B-A3B-Instruct, GLM-4.5-Air, GLM-4.5, MiMo-V2.6-Flash, Ling-mini-2.0, and Qwen3-Next-80B-A3B-Instruct (Figure 4d). Yet the last two have among the highest ceilings. On OLMoE-1B-7B-0125-Instruct, Moonlight-16B-A3B-Instruct, gpt-oss-20b, and the two Qwen3-30B-A3B checkpoints, the linear predictor captures about half. Within the gpt-oss family, gpt-oss-120b has a longer routing memory than gpt-oss-20b yet a lower captured share, at 0.33 against 0.51. On DeepSeek-V3-Base and DeepSeek-R1-Zero, it captures only 0.15 to 0.17 despite DeepSeek-R1-Zero's typical ceiling. At 16 steps, its captured share on the five fully analyzed checkpoints and the six further models spans from 0.12 on DeepSeek-V2-Lite-Chat to 0.41 on Moonlight-16B-A3B-Instruct.
 
 ### 5.2 Effect of Data, Architecture, and Predictor Cost
 
-Past a minimum amount of training data, no change to data volume, predictor architecture, or input signals raises $$\kappa$$ on the five fully analyzed checkpoints by more than about 0.02 over the best predictor at either lead (Figure 8). Too little data hurts, as a predictor trained on 400 decoding paths per model for as many updates as the main runs overfits, whereas 1,400 decoding paths per model over the same updates recover the loss. Beyond that point, moving from 7k to 14k decoding paths in total under a fixed update budget leaves $$\kappa$$ unchanged, and 18.9k lower it slightly. Architecture and feature changes behave the same way. One step ahead, the searched Transformer gains 0.02 over the streaming Transformer before falling 0.02 to 0.04 below it at longer leads, while at 16 steps the linear predictor beats both. Output averaging, merged linear and nonlinear predictors, and signals from individual attention heads each stay within the same bound.
+Past a minimum amount of training data, no change to data volume, predictor architecture, or input signals raises $$\kappa$$ on the five fully analyzed checkpoints by more than about 0.02 over the best predictor at either lead (Figure 8). Too little data hurts, as a predictor trained on 400 decoding paths per model for as many updates as the main runs overfits, whereas 1,400 decoding paths per model over the same updates recover the loss. Beyond that point, moving from 7,000 to 14,000 decoding paths in total under a fixed update budget leaves $$\kappa$$ unchanged, and 18,922 lower it slightly. Architecture and feature changes behave the same way. One step ahead, the searched Transformer gains 0.02 over the streaming Transformer before falling 0.02 to 0.04 below it at longer leads, while at 16 steps the linear predictor beats both. Output averaging, merged linear and nonlinear predictors, and signals from individual attention heads each stay within the same bound.
 
 ![Effect of Training, Architecture, and Signal Changes](/images/moe-routing/fig_ablation.svg)
 
-**Figure 8.** Change in $$\kappa$$ at $$N = 1$$ in panel (a) and $$N = 16$$ in panel (b). A paired change compares the two configurations in its row, and a point estimate compares against the best predictor.
+**Figure 8.** Panel (a) shows the change in $$\kappa$$ at $$N = 1$$, and panel (b) at $$N = 16$$. A paired change compares the two configurations in its row, and a point estimate compares against the best predictor.
 
-Lightweight predictors required for cheap deployment keep much less of the captured share one step ahead while staying closer to their teachers at 16 steps. To test low-latency deployment, we distilled 120 students from the best nonlinear predictors of the five fully analyzed checkpoints. The top student, an MLP of width 8, reaches $$\kappa \approx 0.23$$ one step ahead against its teacher's 0.55, and 0.27 against 0.30 at 16 steps.
+Lightweight predictors required for cheap deployment keep much less of the captured share one step ahead while staying closer to their teachers at 16 steps. To test low-latency deployment, we distilled 120 students from the best nonlinear predictors of the five fully analyzed checkpoints. The top student, an MLP of width 8, reaches $$\kappa \approx 0.23$$ one step ahead against its teacher's 0.55, and 0.27 against its teacher's 0.30 at 16 steps, where the linear predictor reaches 0.35.
 
 ### 5.3 Contribution of Signal Families
 
-The next-token distribution drives one-step prediction as a proxy for the next token, and its contribution runs out at longer leads. To measure each signal family's contribution, we remove it from the linear predictor, refit on the remaining signals, and read the captured share lost. One step ahead, removing the next-token distribution costs 0.03 to 0.10 in captured share on each of the five fully analyzed checkpoints and six further models (Figure 9), along with about 5 points of recall. Dropping hidden states costs at most 0.05, on gpt-oss-20b, and dropping attention signals costs under 0.005. At $$N = 16$$, no signal family moves captured share by more than about 0.02. Architecture search confirms this shift, because the searched Transformer reads the next-token distribution at $$N = 1$$ on each of the five fully analyzed checkpoints and on none at $$N = 4$$ or $$N = 16$$.
+The next-token distribution drives one-step prediction as a proxy for the next token, and its contribution runs out at longer leads. To measure each signal family's contribution, we remove it from the linear predictor, refit on the remaining signals, and read the captured share lost. Recent routing forms the base of every refit and stays in, and the router lens is removed together with the hidden states it is computed from. One step ahead, removing the next-token distribution costs 0.03 to 0.10 in captured share on each of the five fully analyzed checkpoints and six further models (Figure 9), along with about 5 points of recall. Dropping hidden states costs at most 0.05, on gpt-oss-20b, and dropping attention signals costs under 0.005. At $$N = 16$$, no signal family moves captured share by more than about 0.02. Architecture search confirms this shift, because the searched Transformer reads the next-token distribution at $$N = 1$$ on each of the five fully analyzed checkpoints and on none at $$N = 4$$ or $$N = 16$$.
 
 ![Captured Share Lost When One Signal Family Is Removed](/images/moe-routing/fig_signals.svg)
 
@@ -269,13 +269,13 @@ The next-token distribution drives one-step prediction as a proxy for the next t
 
 ### 5.4 Information Missing Before Sampling
 
-An *information ladder* shows that the main missing piece far ahead is the target token itself, while one step ahead the target layer's own state matters far more. Because the model computes the route at $$t+N$$ deterministically once the $$N$$ tokens are sampled, we train separate predictors on progressively more of what the target layer sees as decoding unfolds, from features at step $$t$$ to the true token at $$t+N$$, earlier-layer states at $$t+N$$, and the hidden state entering the target layer. Sixteen steps ahead, the true target token lifts recall from 40% to 56% on the five fully analyzed checkpoints, the largest gain from any sampled token and consistent with routing depending largely on token identity [52] (Figure 10a). Across the five fully analyzed checkpoints and the six further models, recall at that lead spans 22% to 42% without the token and 40% to 66% with it. The other true tokens in the window add at most one point, and the target layer's own input state reaches 99.4%. One step ahead, the true next token adds only about one point on the five fully analyzed checkpoints and 1 to 3 points on the six further models because the next-token distribution already carries most of that signal, whereas the target layer's own state adds several times more.
+An *information ladder* shows that the main missing piece far ahead is the target token itself, while one step ahead the target layer's own state matters far more. Because the model computes the route at $$t+N$$ deterministically once the $$N$$ tokens are sampled, we train separate predictors on progressively more of what the target layer sees as decoding unfolds, from features at step $$t$$ to the true token at $$t+N$$, earlier-layer states at $$t+N$$, and the hidden state entering the target layer. Sixteen steps ahead, the true target token lifts recall from 40% to 56% on the five fully analyzed checkpoints, the largest gain from any sampled token and consistent with routing depending largely on token identity [52] (Figure 10a). Across the five fully analyzed checkpoints and the six further models, recall at that lead spans 22% to 42% without the token and 40% to 66% with it. The other true tokens between $$t$$ and $$t+N$$ add at most one point, and the target layer's own input state reaches 99.4%. One step ahead, the true next token adds only about one point on the five fully analyzed checkpoints and 1 to 3 points on the six further models because the next-token distribution already carries most of that signal, whereas the target layer's own state adds several times more.
 
 ![Information Ladder and Branch Averaging](/images/moe-routing/fig_ladder.svg)
 
-**Figure 10.** Panel (a) shows recall 16 steps ahead as each bar adds one piece of information from step $$t+N$$. Panel (b) compares the deployable predictor with an oracle that also averages the routes of four other branches.
+**Figure 10.** Panel (a) shows recall 16 steps ahead as each bar adds one piece of information from step $$t+N$$. Panel (b) compares the best nonlinear predictor with an oracle that also averages the routes of four other branches.
 
-Averaging hindsight branches confirms that tokens not yet sampled account for nearly the entire remainder. The optimal predictor is the conditional mean $$q$$, the expected route over all branches from a state, and a predictor at step $$t$$ can only approximate it without the future tokens themselves. To test this in hindsight, we average routes across four branches of a fork, disjoint from the four other branches used for scoring, and combine that average with the learned predictor. One step ahead, the four branches alone capture 0.96 to 0.98 of the ceiling on the five fully analyzed checkpoints and the six further models, and combining them with the predictor reaches $$\kappa = 0.98$$ (Figure 10b). At $$N = 16$$, the combination captures more than twice what the predictor alone reaches.
+Averaging hindsight branches confirms that tokens not yet sampled account for nearly the entire remainder. The optimal predictor is the conditional mean $$q$$, the expected route over all branches from a state, and a predictor at step $$t$$ can only approximate it without the future tokens themselves. To test this in hindsight, we average routes across four branches of a fork, disjoint from the four other branches used for scoring, and combine that average with the best nonlinear predictor. One step ahead, the four branches alone capture 0.96 to 0.98 of the ceiling on the five fully analyzed checkpoints and the six further models, and combining them with the predictor reaches $$\kappa = 0.98$$ (Figure 10b). At $$N = 16$$, the combination captures more than twice what the predictor alone reaches.
 
 ### 5.5 Predictability Across Training Stages
 
@@ -287,9 +287,9 @@ Request-level captured share barely changes across training stages, shifting by 
 
 In contrast to the stable captured share, a predictor fitted over a 256-token window transfers across stages only within post-training (Figure 11b). Preference tuning and RL preserve the mapping from prompt to experts, whereas the step from base to SFT breaks it. On Instella-MoE, a predictor fitted on SFT, DPO, or reasoning stays within 0.01 of a refit predictor on the other two stages. Predictors from any of the three pretraining-side stages drop to between 0.28 and 0.37 on post-trained stages, and those fitted after SFT perform worse than predicting the average on the base model. Qwen3-30B-A3B exhibits the same boundary, with instruct and thinking sharing most of the mapping at 0.66 against about 0.9 when refit, while neither transfers to the base model.
 
-Per step, post-training lengthens routing memory across the nineteen checkpoints of all six families that release multiple stages (Table 3). Alongside the three families above, these include OLMoE across base, SFT, DPO, and Reinforcement Learning with Verifiable Rewards (RLVR) stages, together with base and chat models from Kimi-Linear and Ling-mini-2.0. On Instella-MoE, routing memory nearly doubles from the checkpoints before post-training to the reasoning stage, with the main jump at SFT, whereas it grows least on Qwen3-30B-A3B, whose base model already reaches 11.2 steps. Across all six families, the next-token ceiling climbs from the base model to the first post-trained stage and then holds, while the linear predictor's captured share follows no common direction.
+Per step, post-training lengthens routing memory across the nineteen checkpoints of all six families that release multiple stages (Table 3). Alongside the three families above, these include OLMoE across base, SFT, DPO, and Reinforcement Learning with Verifiable Rewards (RLVR) stages, together with base and chat models from Kimi-Linear and Ling-mini-2.0. The checkpoints marked † in Table 3 fail our generation-quality check. The four of them before post-training loop or drift, although their forked branches repeat only 5% to 8% of their 4-grams, and Instella-MoE-16B-A3B-DPO makes systematic errors in its Chinese explanations. On Instella-MoE, routing memory nearly doubles from the checkpoints before post-training to the reasoning stage, with the main jump at SFT, whereas it grows least on Qwen3-30B-A3B, whose base model already reaches 11.2 steps. Across all six families, the next-token ceiling climbs from the base model to the first post-trained stage and then holds, while the linear predictor's captured share follows no common direction.
 
-**Table 3. Per-Step Results for Every Released Training Stage.** The linear captured share of rows outside the five fully analyzed checkpoints comes from the 400-prompt subset. A † marks a checkpoint that failed our generation-quality check. The four flagged checkpoints before post-training loop or drift, although their forked branches repeat only 5% to 8% of their 4-grams, and the flagged DPO checkpoint makes systematic errors in its Chinese explanations.
+**Table 3. Per-Step Results for Every Released Training Stage.** The linear captured share of rows outside the five fully analyzed checkpoints comes from the 400-prompt subset. A † marks a checkpoint that failed our generation-quality check.
 
 | Model and Stage | Ceiling $$\rho(1)$$ | Ceiling $$\rho(64)$$ | Routing Memory $$\tau$$ (Steps) | Linear $$\kappa$$ |
 |---|---:|---:|---:|---:|
@@ -331,7 +331,7 @@ These gains concentrate in the slow-link regime of edge inference. Local inferen
 
 ![Modeled Decode Time Under Each Eviction Policy](/images/moe-routing/fig_cache.svg)
 
-**Figure 13.** Modeled decode time per step at batch size 1 in panel (a) and 8 in panel (b) under LRU, LFU, and prediction-driven eviction with the next-step predictor, counting expert compute, expert loading, and predictor cost. Labels give the saving over the better of LRU and LFU.
+**Figure 13.** Panel (a) shows modeled decode time per step at batch size 1, and panel (b) at batch size 8, under LRU, LFU, and prediction-driven eviction with the next-step predictor. Each time counts expert compute, expert loading, and predictor cost, and labels give the saving over the better of LRU and LFU.
 
 ### 6.2 Planning over Windows of Tokens
 
@@ -341,9 +341,9 @@ Ranking experts near the cache boundary matters more for eviction than scoring e
 
 ### 6.3 Larger Batch Sizes
 
-Batching gains little from route prediction. At batch size 8, on the five fully analyzed checkpoints, the cache saving falls to 1.6% to 2.3% with the next-step predictor (Figure 13b) and 0.7% to 1.4% with the 16-step predictor. On the three checkpoints used for batching, composing batches of 32 requests by predicted demand cuts the busiest rank's load by only 1.2% to 1.5% against random batches.
+Batching gains little from route prediction. At batch size 8, on the five fully analyzed checkpoints, the cache saving falls to 1.6% to 2.3% with the next-step predictor (Figure 13b) and 0.7% to 1.4% with the 16-step predictor. On the three checkpoints used for batching, composing batches of 32 requests by predicted demand cuts the busiest GPU's load by only 1.2% to 1.5% against random batches.
 
-Random batches already balance load well as batch size grows. In a random batch of $$B$$ requests, the random part of each rank's load grows like $$\sqrt{B}$$ while the mean grows like $$B$$, causing the busiest rank's excess over the mean to shrink as $$B^{-1/2}$$. Replaying recorded routing on 8 ranks under DeepSeek's Expert Parallelism Load Balancer (EPLB) [19] with $$B$$ from 8 to 128 gives log-log slopes of $$-0.50$$ to $$-0.53$$. Measured kernel times shrink the gain further, because on an MI250X an expert's kernel time stays flat up to about 280 to 450 tokens. A router trained for locality gains more by changing the router itself. In Read-ME's model, 2,921 of 4,096 tokens keep the previous token's expert, against 850 in Mixtral [26].
+Random batches already balance load well as batch size grows. In a random batch of $$B$$ requests, the random part of each GPU's load grows like $$\sqrt{B}$$ while the mean grows like $$B$$, causing the busiest GPU's excess relative to the mean to shrink as $$B^{-1/2}$$. Replaying recorded routing on 8 GPUs under DeepSeek's Expert Parallelism Load Balancer (EPLB) [19] with $$B$$ from 8 to 128 gives log-log slopes of $$-0.50$$ to $$-0.53$$. Measured kernel times shrink the gain further, because on an MI250X an expert's kernel time stays flat up to about 280 to 450 tokens. A router trained for locality gains more by changing the router itself. In Read-ME's model, 2,921 of 4,096 tokens keep the previous token's expert, against 850 in Mixtral [26].
 
 ## 7. Related Work
 
@@ -355,7 +355,7 @@ Random batches already balance load well as batch size grows. In a random batch 
 
 ## 8. Conclusion
 
-How far ahead an MoE model's computation is decided is a measurable property that varies across models and grows with post-training. Prediction error alone conflates how much of future routing is knowable with how much a predictor recovers, whereas splitting routing variance into what the past fixes and what sampling decides separates the two. Across sixteen chat models, the past fixes most of next-token routing and a steadily shrinking share further ahead. On the eleven whose decoding path was saved, the same experts keep returning. On the five fully analyzed checkpoints, the best predictor captures about half of the next-token ceiling. Neither more data nor more capacity raises that share, leaving the remainder tied to tokens not yet sampled. In expert loading, batching gains little from routing prediction. Predicted routes save modeled decode time where a single user waits on a slow link and pay off most when planned over windows of tokens.
+How far ahead an MoE model's computation is decided is a measurable property that varies across models and grows with post-training. Prediction error alone conflates how much of future routing is knowable with how much a predictor recovers, whereas splitting routing variance into what the past fixes and what sampling decides separates the two. Across sixteen chat models, the past fixes most of next-token routing and a steadily shrinking share further ahead. On the eleven models whose decoding path was saved, the same experts keep returning. On the five fully analyzed checkpoints, the best predictor captures about half of the next-token ceiling. Neither more data nor more capacity raises that share, leaving the remainder tied to tokens not yet sampled. In expert loading, batching gains little from routing prediction. Predicted routes save modeled decode time where a single user waits on a slow link and pay off most when planned over windows of tokens.
 
 ## 9. Discussion
 
@@ -363,7 +363,7 @@ How far ahead an MoE model's computation is decided is a measurable property tha
 
 **Serving and RL.** Request-level captured share barely shifts across training stages. That stability is consistent with how MoE-GPS plans expert replicas from aggregate routing statistics [20]. Routing replay [23] and route-driven load balancing [24] in RL act on the same request-level routing.
 
-**Routing Design.** On the eleven models whose decoding path was saved, the same experts keep returning across decoding steps, about 7 times as often as chance one step later and still 3.9 times as often 64 steps later. Within a 64-token window, one branch uses only part of each layer's experts on most of the sixteen chat models. This reuse points to redundancy, with a request drawing repeatedly on a small working set while other experts stay idle. A router or architecture that spreads a request's routing over more experts across a window of tokens puts more of the model's capacity to work, and return lift and window usage measure how far a design moves in that direction. Such designs pull against the locality that Read-ME and Sticky Routing train for [26, 57] to make experts easier to cache. Where the balance between routing diversity and locality lies, for quality and for cost, remains open.
+**Routing Design.** On the eleven models whose decoding path was saved, the same experts keep returning across decoding steps, 7.0 times as often as chance one step later and still 3.9 times as often 64 steps later. Within a 64-token window, one branch uses only part of each layer's experts on most of the sixteen chat models. This reuse points to redundancy, with a request drawing repeatedly on a small working set while other experts stay idle. A router or architecture that spreads a request's routing over more experts across a window of tokens puts more of the model's capacity to work, and return lift and the share of experts one branch uses within a window measure how far a design moves in that direction. Such designs pull against the locality that Read-ME and Sticky Routing train for [26, 57] to make experts easier to cache. Where the balance between routing diversity and locality lies, for quality and for cost, remains open.
 
 ## References
 
@@ -381,7 +381,7 @@ How far ahead an MoE model's computation is decided is a measurable property tha
 12. Hanfei Yu et al. [Taming Latency-Memory Trade-Off in MoE-Based LLM Serving via Fine-Grained Expert Offloading](https://arxiv.org/abs/2502.05370). EuroSys, 2026.
 13. Shiyi Cao et al. [MoE-Lightning: High-Throughput MoE Inference on Memory-Constrained GPUs](https://arxiv.org/abs/2411.11217). ASPLOS, 2025.
 14. Keivan Alizadeh et al. [LLM in a Flash: Efficient Large Language Model Inference with Limited Memory](https://arxiv.org/abs/2312.11514). ACL, 2024.
-15. Rongjie Yi et al. [EdgeMoE: Empowering Sparse Large Language Models on Mobile Devices](https://arxiv.org/abs/2308.14352). arXiv, 2023.
+15. Rongjie Yi et al. [EdgeMoE: Empowering Sparse Large Language Models on Mobile Devices](https://arxiv.org/abs/2308.14352). IEEE Transactions on Mobile Computing, 2025.
 16. Zhenliang Xue et al. [PowerInfer-2: Fast Large Language Model Inference on a Smartphone](https://arxiv.org/abs/2406.06282). arXiv, 2024.
 17. Haodong Wang et al. [D²MoE: Dual Routing and Dynamic Scheduling for Efficient On-Device MoE-Based LLM Serving](https://arxiv.org/abs/2504.15299). MobiCom, 2025.
 18. Guoying Zhu et al. [SMoE: An Algorithm-System Co-Design for Pushing MoE to the Edge via Expert Substitution](https://arxiv.org/abs/2508.18983). ISCA, 2026.
@@ -389,42 +389,42 @@ How far ahead an MoE model's computation is decided is a measurable property tha
 20. Haiyue Ma et al. [MoE-GPS: Guidlines for Prediction Strategy for Dynamic Expert Duplication in MoE Load Balancing](https://arxiv.org/abs/2506.07366). arXiv, 2025.
 21. Liangkun Chen et al. [SP-MoE: Speculative Decoding and Prefetching for Accelerating MoE-Based Model Inference](https://arxiv.org/abs/2510.10302). arXiv, 2025.
 22. Bradley McDanel et al. [MoE-Spec: Expert Budgeting for Efficient Speculative Decoding](https://arxiv.org/abs/2602.16052). arXiv, 2026.
-23. Wenhan Ma et al. [Stabilizing MoE Reinforcement Learning by Aligning Training and Inference Routers](https://arxiv.org/abs/2510.11370). arXiv, 2025.
+23. Wenhan Ma et al. [Stabilizing MoE Reinforcement Learning by Aligning Training and Inference Routers](https://arxiv.org/abs/2510.11370). ICML, 2026.
 24. Chao Jin et al. [ReLibra: Routing-Replay-Guided Load Balancing for MoE Training in Reinforcement Learning](https://arxiv.org/abs/2605.08639). arXiv, 2026.
 25. OpenBMB. [MiniCPM-V 4.7 (35B-A3B)](https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B). Model card, 2026.
 26. Ruisi Cai et al. [Read-ME: Refactorizing LLMs as Router-Decoupled Mixture of Experts with System Co-Design](https://arxiv.org/abs/2410.19123). NeurIPS, 2024.
-27. Xin He et al. [ExpertFlow: Efficient Mixture-of-Experts Inference via Predictive Expert Caching and Token Scheduling](https://arxiv.org/abs/2410.17954). arXiv, 2024.
+27. Xin He et al. [ExpertFlow: Efficient Mixture-of-Experts Inference via Predictive Expert Caching and Token Scheduling](https://arxiv.org/abs/2410.17954). DAC, 2026.
 28. Zhixu Du et al. [SiDA-MoE: Sparsity-Inspired Data-Aware Serving for Efficient and Scalable Large Mixture-of-Experts Models](https://arxiv.org/abs/2310.18859). MLSys, 2024.
-29. Jingcong Liang et al. [Not All Models Suit Expert Offloading: On Local Routing Consistency of Mixture-of-Expert Models](https://arxiv.org/abs/2505.16056). arXiv, 2025.
+29. Jingcong Liang et al. [Not All Models Suit Expert Offloading: On Local Routing Consistency of Mixture-of-Expert Models](https://arxiv.org/abs/2505.16056). ICLR, 2026.
 30. Yingnan Zhao et al. [A Spatio-Temporal Expert Prefetching Framework for Efficient MoE-Based LLM Inference](https://arxiv.org/abs/2606.15453). arXiv, 2026.
 31. Vivan Madan et al. [Speculating Experts Accelerates Inference for Mixture-of-Experts](https://arxiv.org/abs/2603.19289). arXiv, 2026.
-32. Duc Hoang et al. [SpecMD: A Comprehensive Study on Speculative Expert Prefetching](https://arxiv.org/abs/2602.03921). arXiv, 2026.
-33. Niklas Muennighoff et al. [OLMoE: Open Mixture-of-Experts Language Models](https://arxiv.org/abs/2409.02060). arXiv, 2024.
-34. DeepSeek-AI. [DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model](https://arxiv.org/abs/2405.04434). arXiv, 2024.
-35. DeepSeek-AI. [DeepSeek-V3 Technical Report](https://arxiv.org/abs/2412.19437). arXiv, 2024.
-36. DeepSeek-AI. [DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning](https://arxiv.org/abs/2501.12948). arXiv, 2025.
-37. AMD. [Instella-MoE-16B-A3B](https://huggingface.co/amd/Instella-MoE-16B-A3B-SFT). Model card, 2026.
-38. Jingyuan Liu et al. [Muon Is Scalable for LLM Training](https://arxiv.org/abs/2502.16982). arXiv, 2025.
-39. Kimi Team. [Kimi Linear: An Expressive, Efficient Attention Architecture](https://arxiv.org/abs/2510.26692). arXiv, 2025.
-40. inclusionAI. [Ling-mini-2.0](https://huggingface.co/inclusionAI/Ling-mini-2.0). Model card, 2025.
-41. OpenAI. [gpt-oss-120b & gpt-oss-20b Model Card](https://arxiv.org/abs/2508.10925). arXiv, 2025.
-42. Thinking Machines Lab. [Inkling-2-Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini). Model card, 2026.
-43. Qwen Team. [Qwen3 Technical Report](https://arxiv.org/abs/2505.09388). arXiv, 2025.
-44. Qwen Team. [Qwen3-Next-80B-A3B-Instruct](https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct). Model card, 2025.
-45. GLM-4.5 Team. [GLM-4.5: Agentic, Reasoning, and Coding (ARC) Foundation Models](https://arxiv.org/abs/2508.06471). arXiv, 2025.
-46. Xiaomi MiMo Team. [MiMo-V2.6-Flash](https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL). Model card, 2026.
-47. Albert Q. Jiang et al. [Mixtral of Experts](https://arxiv.org/abs/2401.04088). arXiv, 2024.
-48. nostalgebraist. [Interpreting GPT: The Logit Lens](https://www.lesswrong.com/posts/AcKRB8wDpdaN6v6ru/interpreting-gpt-the-logit-lens). LessWrong, 2020.
-49. Nora Belrose et al. [Eliciting Latent Predictions from Transformers with the Tuned Lens](https://arxiv.org/abs/2303.08112). arXiv, 2023.
+32. Duc Hoang et al. [SpecMD: A Comprehensive Study on Speculative Expert Prefetching](https://arxiv.org/abs/2602.03921). ICML, 2026.
+33. nostalgebraist. [Interpreting GPT: The Logit Lens](https://www.lesswrong.com/posts/AcKRB8wDpdaN6v6ru/interpreting-gpt-the-logit-lens). LessWrong, 2020.
+34. Nora Belrose et al. [Eliciting Latent Predictions from Transformers with the Tuned Lens](https://arxiv.org/abs/2303.08112). arXiv, 2023.
+35. Niklas Muennighoff et al. [OLMoE: Open Mixture-of-Experts Language Models](https://arxiv.org/abs/2409.02060). ICLR, 2025.
+36. DeepSeek-AI. [DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model](https://arxiv.org/abs/2405.04434). arXiv, 2024.
+37. DeepSeek-AI. [DeepSeek-V3 Technical Report](https://arxiv.org/abs/2412.19437). arXiv, 2024.
+38. DeepSeek-AI. [DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning](https://arxiv.org/abs/2501.12948). arXiv, 2025.
+39. AMD. [Instella-MoE-16B-A3B](https://huggingface.co/amd/Instella-MoE-16B-A3B-SFT). Model card, 2026.
+40. Jingyuan Liu et al. [Muon Is Scalable for LLM Training](https://arxiv.org/abs/2502.16982). arXiv, 2025.
+41. Kimi Team. [Kimi Linear: An Expressive, Efficient Attention Architecture](https://arxiv.org/abs/2510.26692). arXiv, 2025.
+42. inclusionAI. [Ling-mini-2.0](https://huggingface.co/inclusionAI/Ling-mini-2.0). Model card, 2025.
+43. OpenAI. [gpt-oss-120b & gpt-oss-20b Model Card](https://arxiv.org/abs/2508.10925). arXiv, 2025.
+44. Thinking Machines Lab. [Inkling-2-Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini). Model card, 2026.
+45. Qwen Team. [Qwen3 Technical Report](https://arxiv.org/abs/2505.09388). arXiv, 2025.
+46. Qwen Team. [Qwen3-Next-80B-A3B-Instruct](https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct). Model card, 2025.
+47. GLM-4.5 Team. [GLM-4.5: Agentic, Reasoning, and Coding (ARC) Foundation Models](https://arxiv.org/abs/2508.06471). arXiv, 2025.
+48. Xiaomi MiMo Team. [MiMo-V2.6-Flash](https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL). Model card, 2026.
+49. Albert Q. Jiang et al. [Mixtral of Experts](https://arxiv.org/abs/2401.04088). arXiv, 2024.
 50. Rui Kong et al. [SwapMoE: Serving Off-the-Shelf MoE-Based Large Language Models with Tunable Memory Budget](https://arxiv.org/abs/2308.15030). ACL, 2024.
 51. Yujie Zhang et al. [SAEM: Stage-Aware Expert Management for Memory-Efficient MoE Inference in Chain-of-Thought Reasoning](https://arxiv.org/abs/2608.21614). DAC, 2026.
 52. Fuzhao Xue et al. [OpenMoE: An Early Effort on Open Mixture-of-Experts Language Models](https://arxiv.org/abs/2402.01739). ICML, 2024.
-53. L. A. Belady. [A Study of Replacement Algorithms for a Virtual-Storage Computer](https://doi.org/10.1147/sj.52.0078). IBM Systems Journal, 1966.
+53. Laszlo A. Belady. [A Study of Replacement Algorithms for a Virtual-Storage Computer](https://doi.org/10.1147/sj.52.0078). IBM Systems Journal, 1966.
 54. Keisuke Kamahori et al. [Fiddler: CPU-GPU Orchestration for Fast Inference of Mixture-of-Experts Models](https://arxiv.org/abs/2402.07033). ICLR, 2025.
 55. Kwanhee Kyung et al. [SSD Offloading for LLM Mixture-of-Experts Weights Considered Harmful in Energy Efficiency](https://arxiv.org/abs/2508.06978). IEEE Computer Architecture Letters, 2025.
-56. Xudong Lu et al. [Not All Experts Are Equal: Efficient Expert Pruning and Skipping for Mixture-of-Experts Large Language Models](https://arxiv.org/abs/2402.14800). arXiv, 2024.
+56. Xudong Lu et al. [Not All Experts Are Equal: Efficient Expert Pruning and Skipping for Mixture-of-Experts Large Language Models](https://arxiv.org/abs/2402.14800). ACL, 2024.
 57. Ali Kayyam. [Sticky Routing: Training MoE Models for Memory-Efficient Inference](https://arxiv.org/abs/2607.08780). arXiv, 2026.
 58. Thodoris Lykouris and Sergei Vassilvitskii. [Competitive Caching with Machine Learned Advice](https://arxiv.org/abs/1802.05399). ICML, 2018.
-59. Spyros Angelopoulos et al. [Cache Management for Mixture-of-Experts LLMs](https://arxiv.org/abs/2509.02408). arXiv, 2025.
+59. Spyros Angelopoulos et al. [Cache Management for Mixture-of-Experts LLMs](https://arxiv.org/abs/2509.02408). Euro-Par, 2025.
 60. Byeongju Kim et al. [CECAR: Cache & Expert Co-Aware Routing Accelerates On-Device Inference of MoE LLMs](https://arxiv.org/abs/2611.20119). NeurIPS, 2026.
 
