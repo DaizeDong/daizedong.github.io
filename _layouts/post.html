@@ -46,7 +46,7 @@ seo_head (an include under _includes/ added to the page head).
     <h1 class="post__title" itemprop="headline">{{ page.title }}</h1>
     {% if page.subtitle %}<p class="post__subtitle">{{ page.subtitle }}</p>{% endif %}
     <p class="post__byline">
-      <span itemprop="author">{% if page.byline %}{{ page.byline }}{% elsif authors.first %}{{ authors | join: ", " }}{% else %}{{ authors }}{% endif %}</span>{% if page.affiliation %}<span class="post__affil">{{ page.affiliation }}</span>{% endif %}
+      {% if authors.first %}{% for au in authors %}<meta itemprop="author" content="{{ au | escape }}">{% endfor %}{% endif %}<span{% unless authors.first %} itemprop="author"{% endunless %}>{% if page.byline %}{{ page.byline }}{% elsif authors.first %}{{ authors | join: ", " }}{% else %}{{ authors }}{% endif %}</span>{% if page.affiliation %}<span class="post__affil">{{ page.affiliation }}</span>{% endif %}
     </p>
     {% if page.tags.size > 0 %}<ul class="tags post__tags" aria-label="Topics">{% for t in page.tags %}<li class="tag tag--{{ site.data.pub_tags[t] | default: 'blue' }}">{{ t }}</li>{% endfor %}</ul>{% endif %}
   </header>

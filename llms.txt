@@ -34,7 +34,7 @@ Daize Dong received a B.E. in Computer Science and Mathematics from the Universi
 ## Publications
 {% for p in site.data.publications %}
 {%- assign m = site.data.paper_meta.papers[p.id] %}
-- [{{ p.title }}]({% if m %}{{ home }}/papers/{{ p.id }}/{% else %}{{ p.links[0].url }}{% endif %}). {{ p.authors | remove: "*" }}. {{ p.venue }}.{% if m.citations and m.citations > 0 %} Cited {{ m.citations }} times.{% endif %}{% for l in p.links %}{% if l.name == "Code" %} Code: {{ l.url }}{% endif %}{% endfor %}
+- [{{ p.title }}]({% if m %}{{ home }}/papers/{{ p.id }}/{% else %}{{ p.links[0].url }}{% endif %}). {{ p.authors | remove: "*" }}. {{ p.venue }}.{% if p.arxiv %} arXiv: [{{ p.arxiv }}](https://arxiv.org/abs/{{ p.arxiv }}).{% endif %}{% if m.citations and m.citations > 0 %} Cited {{ m.citations }} times.{% endif %}{% for l in p.links %}{% if l.name == "Code" %} Code: {{ l.url }}{% endif %}{% endfor %}
 {%- endfor %}
 
 ## Open-Source Projects
