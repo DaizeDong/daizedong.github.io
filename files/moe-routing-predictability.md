@@ -16,18 +16,6 @@ Mixture-of-Experts (MoE) models have pushed the frontier of open language models
 
 </div>
 
-<div class="takeaways" markdown="1">
-
-**Key Takeaways**
-
-- **Most Next-Token Routing Is Fixed by the Past.** For the next token, the past fixes a median of about 90% of routing variance across the sixteen chat models, falling to about 18% at 64 steps ahead (Figure 1). On the eleven models whose decoding path was saved, the same experts keep returning long after the exact picks are lost. Across the nineteen checkpoints of six families that have released training stages (Table 3), post-trained checkpoints keep routing information longer than their base models.
-- **Trained Predictors Recover About Half of the Predictability.** On the five fully analyzed checkpoints, a trained predictor recovers about half of the next-token predictability and names about 70% of the selected experts one step ahead, where a perfect predictor would name about 95%. No larger predictor we tried closed the remainder, which depends on tokens not yet sampled.
-- **Prediction Pays Off on the Edge and over Windows of Tokens.** For a single user caching experts over a slow link, predicted routes save 12% to 14% of modeled decode time over evicting the least recently or least frequently used expert. Batching gains little, because grouping requests by predicted routes barely improves load balance across GPUs.
-
-The paper is on arXiv as [2612.13265](https://arxiv.org/abs/2612.13265). The code, results, and trained predictors are at [github.com/DaizeDong/moe-routing-predictability](https://github.com/DaizeDong/moe-routing-predictability).
-
-</div>
-
 ## 1. Introduction
 
 Frontier open-weight models such as DeepSeek-V4, Kimi K3, Qwen3.8, GLM-5, and Inkling [1, 2, 3, 4, 5] activate only about 3% to 6% of their parameters per token through Mixture-of-Experts (MoE) routing [6]. Several parts of an MoE system need to know which experts belong to that active subset before the router selects them. Offloading engines and on-device systems store most experts in slower memory and prefetch them to overlap transfers with computation [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]. Expert-parallel serving places replicas and balances load from expected routing [19, 20], speculative decoding drafts future tokens whose experts the verifier will need [21, 22], and Reinforcement Learning (RL) training replays or rebalances routes across rollouts [23, 24].
@@ -36,6 +24,17 @@ How far ahead routing is predictable remains unmeasured. Most existing expert pr
 
 We separate predictor weakness from future sampling by decomposing routing variance across forked branches. A single *decoding path* shows only one of the futures a state could have produced, mixing a predictor's error with the randomness of sampling. By forking a decoding state into eight sampled *branches* that share their history and differ only in what they sample, we split routing variance into the part the past fixes and the part future sampling decides. The share fixed by the past is the *ceiling*, and the fraction of the ceiling a concrete predictor reaches is its *captured share* $\kappa$. We measure the ceiling and a linear predictor's captured share on eighteen MoE models, sixteen chat and two non-chat. We also evaluate trained predictors and caching on five fully analyzed checkpoints, attribute the predictable part to signals by layer and by step on those five and six further models, save the decoding paths of the eleven chat models outside those five, and compare nineteen checkpoints of six families that have released training stages.
 
+We report three findings.
+
+- **Most Next-Token Routing Is Fixed by the Past.** For the next token, the past fixes a median of about 90% of routing variance across the sixteen chat models, falling to about 18% at 64 steps ahead (Figure 1). On the eleven models whose decoding path was saved, the same experts keep returning long after the exact picks are lost. Across the nineteen checkpoints of six families that have released training stages (Table 3), post-trained checkpoints keep routing information longer than their base models.
+- **Trained Predictors Recover About Half of the Predictability.** On the five fully analyzed checkpoints, a trained predictor recovers about half of the next-token predictability and names about 70% of the selected experts one step ahead, where a perfect predictor would name about 95%. No larger predictor we tried closed the remainder, which depends on tokens not yet sampled.
+- **Prediction Pays Off on the Edge and over Windows of Tokens.** For a single user caching experts over a slow link, predicted routes save 12% to 14% of modeled decode time over evicting the least recently or least frequently used expert. Batching gains little, because grouping requests by predicted routes barely improves load balance across GPUs.
+
+<div class="web-only" markdown="1">
+
+The paper is on arXiv as [2612.13265](https://arxiv.org/abs/2612.13265). The code, results, and trained predictors are at [github.com/DaizeDong/moe-routing-predictability](https://github.com/DaizeDong/moe-routing-predictability).
+
+</div>
 
 ## 2. Method
 
@@ -241,7 +240,7 @@ The next-token distribution drives one-step prediction as a proxy for the next t
 
 ![Captured Share Lost When One Signal Family Is Removed](https://daizedong.github.io/images/moe-routing/fig_signals.svg)
 
-**Figure 9.** Captured share lost at $N = 1$ (a) and $N = 16$ (b) when one signal family is dropped and the linear predictor is refit, on the five fully analyzed checkpoints and the six further models.
+**Figure 9.** Captured share lost at $N = 1$ (bars) and $N = 16$ (dark ticks) when one signal family is dropped and the linear predictor is refit, on the five fully analyzed checkpoints and the six further models.
 
 ### 5.4 Information Missing Before Sampling
 
