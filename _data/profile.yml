@@ -2,7 +2,7 @@
 hero_lines:
   - "Ph.D. Student in Computer Science"
   - "Rutgers University, New Brunswick"
-cv_url: "/files/cv/Official__Daize_Dong_s_Curriculum_Vitae_20261126_full.pdf"
+cv_url: "/files/cv/Official__Daize_Dong_s_Curriculum_Vitae_20261215_full.pdf"
 # Paper chat backend (worker/); remove to hide the "Ask AI" buttons.
 chat_endpoint: "https://daize-paper-chat.trxabe9a453.workers.dev/chat"
 # Profiles that are the same person, for search engines (schema.org sameAs).
