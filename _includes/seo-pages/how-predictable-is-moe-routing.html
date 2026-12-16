@@ -16,7 +16,7 @@
 <meta property="article:tag" content="expert routing">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="How Predictable Is Expert Routing in MoE Models?">
-<meta name="twitter:description" content="About 90% of next-token expert activation in MoE models is predictable from the past, falling to about 18% at 64 steps ahead. What it means for expert caching.">
+<meta name="twitter:description" content="About 90% of next-token expert activation in MoE models is predictable from the past, falling to about 17% at 64 steps ahead. What it means for expert caching.">
 <meta name="twitter:image" content="https://daizedong.github.io/images/moe-routing-predictability-card.png">
 <meta name="twitter:image:alt" content="Line chart of the share of Mixture-of-Experts routing variance fixed by the past against steps ahead, falling from 0.86 to 0.95 one step ahead to 0.12 to 0.33 at 64 steps ahead, with one line for each of the sixteen chat models">
 <link rel="alternate" type="text/markdown" href="https://daizedong.github.io/files/moe-routing-predictability.md">
@@ -42,7 +42,7 @@
   "@type": "ScholarlyArticle",
   "headline": "How Predictable Is Expert Routing in MoE Models?",
   "name": "How Predictable Is Expert Routing in MoE Models?",
-  "description": "About 90% of next-token expert activation in MoE models is predictable from the past, falling to about 18% at 64 steps ahead. What it means for expert caching.",
+  "description": "About 90% of next-token expert activation in MoE models is predictable from the past, falling to about 17% at 64 steps ahead. What it means for expert caching.",
   "abstract": "We fork decoding states into sampled branches to measure how much of a Mixture-of-Experts (MoE) model's future expert routing is already decided by its past, across eighteen MoE models from ten labs (6.9B to 671B total parameters), and compare trained predictors and a prediction-driven expert cache against that ceiling.",
   "url": "https://daizedong.github.io/posts/2026/12/moe-routing-predictability/",
   "mainEntityOfPage": {
