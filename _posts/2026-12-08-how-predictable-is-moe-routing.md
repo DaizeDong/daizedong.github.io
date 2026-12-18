@@ -13,8 +13,7 @@ authors:
   - Ang Li
   - Hongyi Wang
   - Jiang Liu
-byline: "Daize Dong<sup>1,2</sup>, Ximeng Sun<sup>1</sup>, Shwai He<sup>3</sup>, Huanwei Di<sup>2</sup>, Ang Li<sup>3</sup>, Hongyi Wang<sup>2</sup>, Jiang Liu<sup>1</sup>"
-affiliation: "<sup>1</sup>AMD &nbsp; <sup>2</sup>Rutgers University &nbsp; <sup>3</sup>University of Maryland"
+byline: "Daize Dong, Ximeng Sun, Shwai He, Huanwei Di, Ang Li, Hongyi Wang, Jiang Liu"
 header:
   image: moe-routing-predictability-card.png
 tags:

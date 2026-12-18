@@ -1,6 +1,6 @@
 # How Predictable Is Expert Routing in MoE Models?
 
-Daize Dong (AMD, Rutgers University), Ximeng Sun (AMD), Shwai He (University of Maryland), Huanwei Di (Rutgers University), Ang Li (University of Maryland), Hongyi Wang (Rutgers University), Jiang Liu (AMD). December 8, 2026.
+Daize Dong (), Ximeng Sun (), Shwai He (), Huanwei Di (), Ang Li (), Hongyi Wang (), Jiang Liu (). December 8, 2026.
 
 Web version: https://daizedong.github.io/posts/2026/12/moe-routing-predictability/ . arXiv: https://arxiv.org/abs/2612.13265 . Code and data: https://github.com/DaizeDong/moe-routing-predictability .
 
