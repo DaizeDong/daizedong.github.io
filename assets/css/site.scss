@@ -1131,16 +1131,16 @@ a.pub__title:hover, a.pub__title:focus-visible { background-size: 100% 1px; }
 /* Link cards under the header: paper, code, models, data, report. */
 .post-links {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(124px, 1fr));
   gap: 10px;
   margin: 22px 0 0;
 }
 .post-link {
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 10px;
   min-width: 0;
-  padding: 11px 13px;
+  padding: 10px 12px;
   border: 1px solid var(--rule);
   border-radius: 10px;
   background: var(--paper);
@@ -1154,8 +1154,8 @@ a.pub__title:hover, a.pub__title:focus-visible { background-size: 100% 1px; }
   flex: none;
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   border-radius: 8px;
   color: var(--lake);
   background: var(--tag-teal-bg);
@@ -1164,9 +1164,9 @@ a.pub__title:hover, a.pub__title:focus-visible { background-size: 100% 1px; }
 .post-link--model .post-link__icon, .post-link--data .post-link__icon { color: var(--tag-plum-ink); background: var(--tag-plum-bg); }
 .post-link__icon svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .post-link__text { display: flex; flex-direction: column; min-width: 0; }
-.post-link__label { color: var(--muted); font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.post-link__label { overflow: hidden; color: var(--muted); font-size: 12.5px; font-weight: 700; letter-spacing: 0.02em; text-overflow: ellipsis; white-space: nowrap; }
 .post-link__title { overflow: hidden; font-size: 15px; font-weight: 700; line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; }
-@media (max-width: 480px) { .post-links { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .post-links { grid-template-columns: 1fr; gap: 8px; } }
 
 .post__layout { max-width: 720px; margin: 0 auto; }
 
