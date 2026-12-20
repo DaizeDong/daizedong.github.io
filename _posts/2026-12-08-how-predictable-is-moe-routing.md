@@ -22,10 +22,29 @@ tags:
   - Expert Offloading
   - Expert Caching
   - Routing Prediction
+links:
+  - kind: arxiv
+    label: arXiv
+    title: "2612.13265"
+    url: https://arxiv.org/abs/2612.13265
+  - kind: pdf
+    label: Technical Report
+    title: PDF
+    url: /posts/2026/12/moe-routing-predictability/moe-routing-predictability.pdf
+  - kind: code
+    label: Code and Results
+    title: GitHub
+    url: https://github.com/DaizeDong/moe-routing-predictability
+  - kind: model
+    label: Trained Predictors
+    title: Hugging Face
+    url: https://huggingface.co/DaizeDong/moe-routing-predictors
+  - kind: data
+    label: Prompts
+    title: Hugging Face
+    url: https://huggingface.co/datasets/DaizeDong/moe-routing-predictor-prompts
 seo_head: "seo-pages/how-predictable-is-moe-routing.html"
 ---
-
-*arXiv: [2612.13265](https://arxiv.org/abs/2612.13265). Code and results: [GitHub](https://github.com/DaizeDong/moe-routing-predictability). Trained predictors: [Hugging Face](https://huggingface.co/DaizeDong/moe-routing-predictors). Prompts: [Hugging Face](https://huggingface.co/datasets/DaizeDong/moe-routing-predictor-prompts). Technical report: [PDF](/posts/2026/12/moe-routing-predictability/moe-routing-predictability.pdf).*
 
 ![Forking Setup and Routing Predictability Across Leads](/images/moe-routing/fig_hero.svg)
 

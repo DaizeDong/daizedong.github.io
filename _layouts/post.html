@@ -5,7 +5,7 @@ layout: default
 {%- comment -%}
 Blog post. Front matter: title, date, and optionally subtitle, authors (list of names),
 affiliation, byline (HTML shown instead of the author list, e.g. with affiliation marks),
-tags (list), math (true loads KaTeX), toc (false hides the contents list),
+tags (list), links (cards for the paper, code and data; see _includes/post-links.html), math (true loads KaTeX), toc (false hides the contents list),
 citation (false hides the BibTeX block), header.image (social card, path under /images/),
 seo_head (an include under _includes/ added to the page head).
 {%- endcomment -%}
@@ -49,6 +49,7 @@ seo_head (an include under _includes/ added to the page head).
       {% if authors.first %}{% for au in authors %}<meta itemprop="author" content="{{ au | escape }}">{% endfor %}{% endif %}<span{% unless authors.first %} itemprop="author"{% endunless %}>{% if page.byline %}{{ page.byline }}{% elsif authors.first %}{{ authors | join: ", " }}{% else %}{{ authors }}{% endif %}</span>{% if page.affiliation %}<span class="post__affil">{{ page.affiliation }}</span>{% endif %}
     </p>
     {% if page.tags.size > 0 %}<ul class="tags post__tags" aria-label="Topics">{% for t in page.tags %}<li class="tag tag--{{ site.data.pub_tags[t] | default: 'blue' }}">{{ t }}</li>{% endfor %}</ul>{% endif %}
+    {% include post-links.html %}
   </header>
 
   <div class="post__layout">
