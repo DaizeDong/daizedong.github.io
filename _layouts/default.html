@@ -28,7 +28,7 @@ layout: compress
     <link rel="preload" href="{{ base_path }}/assets/fonts/lato-700-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" as="image" href="{{ base_path }}/images/hero/hero-bg.webp" type="image/webp" media="(min-width: 1001px)" fetchpriority="high">
     <link rel="preload" as="image" href="{{ base_path }}/images/hero/hero-bg-1000.webp" type="image/webp" media="(max-width: 1000px)" fetchpriority="high">
-    <link rel="stylesheet" href="{{ base_path }}/assets/css/site.css">
+    <link rel="stylesheet" href="{{ base_path }}/assets/css/site.css?v={{ site.time | date: '%s' }}">
     {% if page.math %}<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">{% endif %}
     <link rel="apple-touch-icon" sizes="180x180" href="{{ base_path }}/images/apple-touch-icon-180x180.png">
     <link rel="icon" type="image/svg+xml" href="{{ base_path }}/images/favicon.svg">
@@ -50,6 +50,6 @@ layout: compress
 
     {% include site-footer.html %}
     {% if content contains 'pub__ask' %}{% include paper-chat.html %}{% endif %}
-    <script src="{{ base_path }}/assets/js/site.js" defer></script>
+    <script src="{{ base_path }}/assets/js/site.js?v={{ site.time | date: '%s' }}" defer></script>
   </body>
 </html>
