@@ -23,26 +23,9 @@ tags:
   - Expert Caching
   - Routing Prediction
 links:
-  - kind: arxiv
-    label: arXiv
-    title: "2612.13265"
-    url: https://arxiv.org/abs/2612.13265
-  - kind: pdf
-    label: Report
-    title: PDF
-    url: /posts/2026/12/moe-routing-predictability/moe-routing-predictability.pdf
-  - kind: code
-    label: Code
-    title: GitHub
-    url: https://github.com/DaizeDong/moe-routing-predictability
-  - kind: model
-    label: Predictors
-    title: Hugging Face
-    url: https://huggingface.co/DaizeDong/moe-routing-predictors
-  - kind: data
-    label: Prompts
-    title: Hugging Face
-    url: https://huggingface.co/datasets/DaizeDong/moe-routing-predictor-prompts
+  arxiv: https://arxiv.org/abs/2612.13265
+  code: https://github.com/DaizeDong/moe-routing-predictability
+  model: https://huggingface.co/DaizeDong/moe-routing-predictors
 seo_head: "seo-pages/how-predictable-is-moe-routing.html"
 ---
 

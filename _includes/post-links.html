@@ -1,32 +1,30 @@
 {%- comment -%}
-Link cards under a post's header. Front matter:
+Link buttons under a post's header. Front matter gives only URLs; the order and labels are fixed here.
+One Paper button links arxiv when given, else pdf:
   links:
-    - kind: arxiv          # arxiv, code, model, data, pdf, video, slides or web (picks the icon)
-      label: arXiv         # small caps line
-      title: "2612.13265"  # main line
-      url: https://arxiv.org/abs/2612.13265
+    arxiv: https://arxiv.org/abs/...
+    pdf: /posts/.../paper.pdf      (only for a paper without arXiv)
+    code: https://github.com/...
+    model: https://huggingface.co/...
+    data: ...      demo: ...      slides: ...      video: ...
 {%- endcomment -%}
-{%- if page.links.size > 0 -%}
-<nav class="post-links" aria-label="Paper, code and data">
-  {%- for l in page.links -%}
-  {%- assign external = l.url | slice: 0, 4 -%}
-  <a class="post-link post-link--{{ l.kind | default: 'web' }}" href="{{ l.url }}"{% if external == 'http' %} rel="noopener"{% endif %}>
-    <span class="post-link__icon" aria-hidden="true">
-      {%- case l.kind -%}
-      {%- when 'arxiv' -%}<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg>
-      {%- when 'code' -%}<svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg>
-      {%- when 'model' -%}<svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>
-      {%- when 'data' -%}<svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg>
-      {%- when 'pdf' -%}<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M12 11v6M9.5 14.5L12 17l2.5-2.5"/></svg>
-      {%- when 'video' -%}<svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>
-      {%- when 'slides' -%}<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M12 16v4M8 20h8"/></svg>
-      {%- else -%}<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
-      {%- endcase -%}
-    </span>
-    <span class="post-link__text">
-      <span class="post-link__label">{{ l.label }}</span>
-      <span class="post-link__title">{{ l.title }}</span>
-    </span>
+{%- if page.links -%}
+{%- assign kinds = "paper,code,model,data,demo,slides,video" | split: "," -%}
+<nav class="post-links" aria-label="Links">
+  {%- for k in kinds -%}
+  {%- if k == 'paper' -%}{%- assign url = page.links.arxiv | default: page.links.pdf -%}{%- else -%}{%- assign url = page.links[k] -%}{%- endif -%}
+  {%- unless url -%}{%- continue -%}{%- endunless -%}
+  {%- assign external = url | slice: 0, 4 -%}
+  <a class="post-link" href="{{ url }}"{% if external == 'http' %} rel="noopener"{% endif %}>
+    {%- case k -%}
+    {%- when 'paper' -%}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg>Paper
+    {%- when 'code' -%}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>Code
+    {%- when 'model' -%}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>Models
+    {%- when 'data' -%}<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg>Data
+    {%- when 'demo' -%}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>Demo
+    {%- when 'slides' -%}<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M12 16v4M8 20h8"/></svg>Slides
+    {%- when 'video' -%}<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>Video
+    {%- endcase -%}
   </a>
   {%- endfor -%}
 </nav>

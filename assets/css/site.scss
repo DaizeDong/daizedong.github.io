@@ -1128,49 +1128,25 @@ a.pub__title:hover, a.pub__title:focus-visible { background-size: 100% 1px; }
 .post__affil { margin-left: 10px; padding-left: 10px; border-left: 1px solid var(--rule); color: var(--muted); }
 .post__tags { margin-top: 14px; }
 
-/* Link cards under the header: paper, code, models, data, report. */
-.post-links {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(124px, 1fr));
-  gap: 10px;
-  margin: 22px 0 0;
-}
+/* Link buttons under the header: arXiv, PDF, Code, Models and the like. */
+.post-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
 .post-link {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 9px;
-  min-width: 0;
-  padding: 10px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px 5px 10px;
   border: 1px solid var(--rule);
-  border-radius: 10px;
-  background: var(--paper);
+  border-radius: 999px;
   color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
   text-decoration: none;
-  transition: border-color 0.18s var(--ease-out), background 0.18s var(--ease-out), transform 0.18s var(--ease-out);
+  transition: border-color 0.15s var(--ease-out), color 0.15s var(--ease-out), background 0.15s var(--ease-out);
 }
-.post-link:hover { border-color: var(--lake); background: var(--mist); transform: translateY(-1px); }
+.post-link:hover { border-color: var(--lake); color: var(--lake); background: var(--mist); }
 .post-link:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.post-link__icon {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  color: var(--lake);
-  background: var(--tag-teal-bg);
-}
-.post-link--arxiv .post-link__icon, .post-link--pdf .post-link__icon { color: var(--tag-rust-ink); background: var(--tag-rust-bg); }
-.post-link--model .post-link__icon, .post-link--data .post-link__icon { color: var(--tag-plum-ink); background: var(--tag-plum-bg); }
-.post-link__icon svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.post-link__text { display: flex; flex-direction: column; min-width: 0; max-width: 100%; }
-.post-link__label { overflow: hidden; color: var(--muted); font-size: 12.5px; font-weight: 700; letter-spacing: 0.02em; text-overflow: ellipsis; white-space: nowrap; }
-.post-link__title { overflow: hidden; font-size: 15px; font-weight: 700; line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; }
-@media (max-width: 560px) {
-  .post-links { grid-template-columns: 1fr; gap: 8px; }
-  .post-link { flex-direction: row; align-items: center; gap: 10px; }
-}
+.post-link svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 .post__layout { max-width: 720px; margin: 0 auto; }
 
