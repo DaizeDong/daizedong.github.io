@@ -6,7 +6,7 @@ layout: default
 Blog post. Front matter: title, date, and optionally subtitle, authors (list of names),
 affiliation, byline (HTML shown instead of the author list, e.g. with affiliation marks),
 tags (list), links (arxiv or pdf for one Paper button, then code, model, data, demo, slides or video URLs; see _includes/post-links.html), math (true loads KaTeX), toc (false hides the contents list),
-citation (false hides the BibTeX block), header.image (social card, path under /images/),
+citation (false hides the BibTeX block), bibtex (the paper's own BibTeX, shown as written; without it a post with links.arxiv gets an arXiv entry, others a web-page entry), header.image (social card, path under /images/),
 seo_head (an include under _includes/ added to the page head).
 {%- endcomment -%}
 {%- assign words = content | strip_html | number_of_words -%}
@@ -70,8 +70,23 @@ seo_head (an include under _includes/ added to the page head).
     {%- assign surname = first_author | split: " " | last | downcase -%}
     {%- assign first_word = page.title | split: " " | first | downcase | remove: ":" | remove: "," -%}
     <section class="cite" aria-labelledby="cite-title">
-      <h2 id="cite-title" class="cite__title">Cite This Post</h2>
+      <h2 id="cite-title" class="cite__title">{% if page.bibtex or page.links.arxiv %}Cite This Paper{% else %}Cite This Post{% endif %}</h2>
       <div class="cite__box">
+        {%- if page.bibtex -%}
+        <pre class="cite__bib" tabindex="0" aria-label="BibTeX"><code>{{ page.bibtex | strip | escape }}</code></pre>
+        {%- elsif page.links.arxiv -%}
+        {%- assign arxiv_id = page.links.arxiv | split: "/" | last -%}
+        {%- capture bib_authors -%}{%- for au in authors -%}{%- assign parts = au | split: " " -%}{{ parts | last }}, {{ parts | pop | join: " " }}{% unless forloop.last %} and {% endunless %}{%- endfor -%}{%- endcapture -%}
+        <pre class="cite__bib" tabindex="0" aria-label="BibTeX"><code>@article{ {{- surname }}{{ page.date | date: "%Y" }}{{ first_word }},
+  title         = { {{- page.title -}} },
+  author        = { {{- bib_authors -}} },
+  journal       = {arXiv preprint arXiv:{{ arxiv_id }}},
+  year          = { {{- page.date | date: "%Y" -}} },
+  url           = { {{- page.links.arxiv -}} },
+  eprint        = { {{- arxiv_id -}} },
+  archivePrefix = {arXiv}
+}</code></pre>
+        {%- else -%}
         <pre class="cite__bib" tabindex="0" aria-label="BibTeX"><code>@misc{ {{- surname }}{{ page.date | date: "%Y" }}{{ first_word }},
   title  = { {{- page.title -}} },
   author = { {%- if authors.first -%}{{ authors | join: " and " }}{%- else -%}{{ authors }}{%- endif -%} },
@@ -79,6 +94,7 @@ seo_head (an include under _includes/ added to the page head).
   month  = { {{- page.date | date: "%b" -}} },
   url    = { {{- page.url | absolute_url -}} }
 }</code></pre>
+        {%- endif -%}
         <button class="cite__copy" type="button">Copy</button>
       </div>
     </section>
