@@ -28,13 +28,13 @@
   }
 
   /* Wide tables scroll inside their own box instead of the page. */
-  body.querySelectorAll('table').forEach(function (t) {
+  body.querySelectorAll('table').forEach(function (t, i) {
     if (t.parentElement.classList.contains('table-wrap')) return;
     var w = document.createElement('div');
     w.className = 'table-wrap';
     w.tabIndex = 0;
     w.setAttribute('role', 'region');
-    w.setAttribute('aria-label', 'Table');
+    w.setAttribute('aria-label', 'Table ' + (i + 1));
     t.parentNode.insertBefore(w, t);
     w.appendChild(t);
   });

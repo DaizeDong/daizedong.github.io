@@ -7,7 +7,8 @@ layout: default
     <h1 id="page-title" class="section__title">{{ page.title }}</h1>
     {% if page.collection == "teaching" %}<p class="page-meta">{% if page.code %}{{ page.code }}, {% endif %}{% if page.role %}{{ page.role }}, {% endif %}{{ page.type }}, <em>{{ page.venue }}</em>, {{ page.semester }}</p>{% endif %}
     <div class="prose">
-      {{ content }}
+      {%- comment -%} kramdown marks footnotes with roles that are deprecated or not allowed on sup. {%- endcomment -%}
+      {{ content | replace: ' role="doc-noteref"', '' | replace: ' role="doc-endnotes"', '' | replace: ' role="doc-endnote"', '' }}
     </div>
   </div>
 </section>
